@@ -3,7 +3,7 @@
 `@references/04-page-and-asset-production/motion-and-interaction-recipes(motion, interaction, scroll, spring, accessibility)`
 
 ## Intent & Definition
-Index and composition guide for all 20 motion and interaction patterns under `motion-and-interaction/`. Use these recipes to pair compositor-friendly transforms, damped spring physics, and `prefers-reduced-motion` fallbacks.
+Index and composition guide for all 28 motion and interaction patterns under `motion-and-interaction/`. Use these recipes to pair compositor-friendly transforms, damped spring physics, and `prefers-reduced-motion` fallbacks.
 
 ## Formula & Procedural Algorithm
 Compositor-safe motion targets $T(t) = \text{translate3d}(x(t), y(t), 0)\,\text{scale}(s(t))$ with damped spring integration $a = \frac{-k(x - x_{\text{target}}) - c v}{m}$ and reduced-motion override $\Delta \vec{x} \to \vec{0}$.
@@ -38,6 +38,14 @@ else:
 18. [Drag-and-Reorder Spring Snap](./motion-and-interaction/drag-and-reorder-spring-snap/index.md) — Allows users to grab and drag list or grid items while neighboring items smoothly spring into their swapped slots based on bounding-box midpoints.
 19. [Accordion Height Spring Collapse](./motion-and-interaction/accordion-height-spring-collapse/index.md) — Expands and collapses disclosure panels smoothly between `0` and `auto` intrinsic height using CSS Grid row-track interpolation or `interpolate-size`.
 20. [Reduced Motion Graceful Fallback](./motion-and-interaction/reduced-motion-graceful-fallback/index.md) — Detects the user's OS-level reduced-motion preference and replaces spatial translations, parallax, and continuous loops with instant state changes or gentle opacity cross-fades.
+21. [Jitter Frame Title Sequence](./motion-and-interaction/jitter-frame-title-sequence/index.md) — Cycles display typography or title lockups through discrete, quantized micro-offsets and slight rotational perturbations at a fixed low frame rate to evoke hand-inked animation cels or physical print registration jitter.
+22. [Variable Font Continuous Morph](./motion-and-interaction/variable-font-continuous-morph/index.md) — Continuously interpolates OpenType variable font variation axes in response to time, scroll progress, or pointer proximity without swapping font files or triggering text reflow shocks.
+23. [CRT Scanline Flicker Pulse](./motion-and-interaction/crt-scanline-flicker-pulse/index.md) — Simulates cathode-ray tube phosphor persistence and horizontal scanline sweeps over a visual container using a composite-only repeating-gradient overlay and bounded low-amplitude opacity modulation.
+24. [Glitch Slice Horizontal Tear](./motion-and-interaction/glitch-slice-horizontal-tear/index.md) — Briefly fractures a visual or typographic element into horizontal `clip-path` bands that displace laterally in opposite directions with optional channel separation.
+25. [Poster Radial Kinetic Burst](./motion-and-interaction/poster-radial-kinetic-burst/index.md) — Radiates surrounding graphic badges, callout chips, or typographic rays outward along polar vectors from a central focal anchor on entrance or interaction.
+26. [Retro Marquee Ticker Scroll](./motion-and-interaction/retro-marquee-ticker-scroll/index.md) — Drives a continuous or discretely stepped broadcast-style information strip across a bordered ticker bar with crisp delimiter tokens and optional pixel quantization.
+27. [Stepped Stop-Motion Frame Snap](./motion-and-interaction/stepped-stop-motion-frame-snap/index.md) — Replaces smooth continuous interpolation on state transitions or sprite sequences with a quantized `steps()` timing function for a tactile stop-motion cadence.
+28. [Glossy Aero Ripple Hover](./motion-and-interaction/glossy-aero-ripple-hover/index.md) — Projects a translucent radial specular highlight and expanding concentric ripple ring from the pointer entry coordinate across glossy, glass-like surfaces on hover or press.
 
 ## Grounded References & Standards
 - W3C Scroll-driven Animations Module Level 1.

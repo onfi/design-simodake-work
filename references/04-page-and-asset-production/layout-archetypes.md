@@ -1,4 +1,4 @@
-# Per-Page Layout Archetypes (Master Index — 20 Patterns)
+# Per-Page Layout Archetypes (Master Index — 32 Patterns)
 
 Select the optimal layout archetype **per page or print spread** using Phase 2's global shell, color system, and typography. **Read the corresponding Tier-2 deep-dive file** under `layouts/` before composing the page.
 
@@ -35,6 +35,25 @@ Select the optimal layout archetype **per page or print spread** using Phase 2's
 | **Changelog and Roadmap Timeline** | Chronology | Vertical spine anchoring dated release badges and release notes | [layouts/changelog-and-roadmap-timeline/index.md](layouts/changelog-and-roadmap-timeline/index.md) |
 | **Archival Catalog Table Layout** | Data | High-density monospace-aligned table with sticky column headers | [layouts/archival-catalog-table-layout/index.md](layouts/archival-catalog-table-layout/index.md) |
 | **Editorial Colophon Mega-Footer** | Footer | Multi-column closing band with colophon statement and nav groups | [layouts/editorial-colophon-mega-footer/index.md](layouts/editorial-colophon-mega-footer/index.md) |
+
+---
+
+## Expressive, Print & Archival Layout Techniques (12 Patterns)
+
+| Technique | Category | When to Choose | Deep-Dive Reference |
+| :--- | :--- | :--- | :--- |
+| **Diagonal Poster Agitation** | Poster | Oblique typographic beams and photographic wedges along an acute diagonal axis | [layouts/diagonal-poster-agitation-layout/index.md](layouts/diagonal-poster-agitation-layout/index.md) |
+| **Suprematist Floating Plane** | Spatial | Non-objective geometric planes suspended in asymmetric negative space | [layouts/suprematist-floating-plane-layout/index.md](layouts/suprematist-floating-plane-layout/index.md) |
+| **Dada Anti-Grid Cutout** | Collage | Fragmented multi-scale cutouts with bounded angular jitter and anti-grid energy | [layouts/dada-anti-grid-cutout-layout/index.md](layouts/dada-anti-grid-cutout-layout/index.md) |
+| **Typophoto Asymmetric Spread** | Spread | Dual-page spread fusing halftone plates with cross-gutter typographic rules | [layouts/typophoto-asymmetric-spread/index.md](layouts/typophoto-asymmetric-spread/index.md) |
+| **Upside-Down Vernacular Poster** | Poster | Subversive $180^\circ$-inverted primary display zone paired with upright footer metadata | [layouts/upside-down-vernacular-poster-layout/index.md](layouts/upside-down-vernacular-poster-layout/index.md) |
+| **Mandala Radial Editorial Spread** | Radial | Concentric polar rings radiating from a central emblem across symmetric sectors | [layouts/mandala-radial-editorial-spread/index.md](layouts/mandala-radial-editorial-spread/index.md) |
+| **Sleeve Square Obi Band** | Packaging | $1:1$ square sleeve overlaid with a high-contrast vertical or horizontal belly band | [layouts/sleeve-square-obi-band-layout/index.md](layouts/sleeve-square-obi-band-layout/index.md) |
+| **Hyper-Annotated Marginalia Spread** | Scholarly | Compact primary text surrounded by multi-tier cross-referenced commentary rails | [layouts/hyper-annotated-marginalia-spread/index.md](layouts/hyper-annotated-marginalia-spread/index.md) |
+| **Theatrical Broadsheet Dense Bill** | Broadsheet | Edge-to-edge stacked display banners, mixed-width tiers, and hairline billing rules | [layouts/theatrical-broadsheet-dense-bill/index.md](layouts/theatrical-broadsheet-dense-bill/index.md) |
+| **Fixed 800px Web 1.0 Table Shell** | Retro Web | Centered $760\text{–}800\text{px}$ nested-cell frame with 1px structural borders | [layouts/fixed-800px-web1-table-shell/index.md](layouts/fixed-800px-web1-table-shell/index.md) |
+| **Surrealist One-Point Perspective Stage** | Spatial | Deep architectural stage converging toward a single vanishing point and horizon | [layouts/surrealist-one-point-perspective-stage/index.md](layouts/surrealist-one-point-perspective-stage/index.md) |
+| **Specimen Observation Dossier** | Archival | Numbered specimen plate with perimeter scale ticks and tabular taxonomy matrix | [layouts/specimen-observation-dossier-layout/index.md](layouts/specimen-observation-dossier-layout/index.md) |
 
 ---
 

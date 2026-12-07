@@ -14,7 +14,7 @@ Generate deterministic, infinitely scalable vector graphics, icons, generative t
 
 ---
 
-## 2. Master Selection Index (16 Procedural & Vector Patterns)
+## 2. Master Selection Index (32 Procedural & Vector Patterns)
 
 | Family | Patterns Covered | When to Choose | Deep-Dive Reference |
 | :--- | :--- | :--- | :--- |
@@ -34,6 +34,22 @@ Generate deterministic, infinitely scalable vector graphics, icons, generative t
 | **Curved Connector Flow Arrows** | $C^1$-continuous cubic Bézier connectors with `<marker>` arrows | Linking diagram nodes, flowcharts, annotated callouts | [vectors/curved-connector-flow-arrows/index.md](vectors/curved-connector-flow-arrows/index.md) |
 | **Custom Icon Optical Grid (24px)** | $24\times 24$ viewBox with $20\times 20$ live area and volume keylines | Authoring cohesive custom UI icon sets | [vectors/custom-icon-optical-grid-24px/index.md](vectors/custom-icon-optical-grid-24px/index.md) |
 | **Generative Lissajous & Guilloché** | Coupled harmonic oscillators and polar rosette modulation | Ornamental borders, mathematical hero illustrations, motion paths | [vectors/generative-lissajous-and-guilloche/index.md](vectors/generative-lissajous-and-guilloche/index.md) |
+| **Constructivist Wedge and Circle** | Piercing diagonal wedge, circular disc, and orthogonal bar | Editorial hero marks, poster-inspired callouts, bold anchors | [vectors/constructivist-wedge-and-circle/index.md](vectors/constructivist-wedge-and-circle/index.md) |
+| **Vorticist Razor Diagonal Rays** | Convergent off-center fan of tapered angular shards | Kinetic hero backdrops, split-screen transitions, dynamic frames | [vectors/vorticist-razor-diagonal-rays/index.md](vectors/vorticist-razor-diagonal-rays/index.md) |
+| **Postmodern Geometric Squiggle & Confetti** | Seamless toroidal tile of sinusoidal squiggles and primitive confetti | Playful card textures, high-energy badges, patterned backdrops | [vectors/memphis-squiggle-confetti-pattern/index.md](vectors/memphis-squiggle-confetti-pattern/index.md) |
+| **Wireframe 3D Mesh Horizon** | Pinhole-projected 3D ground grid with heightfield modulation | Spatial depth stages, digital topography, retro-futurist vistas | [vectors/wireframe-3d-mesh-horizon/index.md](vectors/wireframe-3d-mesh-horizon/index.md) |
+| **Organic Whiplash Border Frame** | Quadrant-mirrored $C^1$ cubic Bézier whiplash corner tendrils | Editorial covers, decorative plaques, botanical frame borders | [vectors/psychedelic-art-nouveau-frame/index.md](vectors/psychedelic-art-nouveau-frame/index.md) |
+| **Barcode and Warning Hazard Stripes** | Rotated periodic hazard pattern and deterministic 1D barcode strip | Technical metadata, caution boundaries, packaging motifs | [vectors/barcode-and-warning-hazard-stripes/index.md](vectors/barcode-and-warning-hazard-stripes/index.md) |
+| **Thick Geometric Rule Dividers** | Compound heavy/hairline rules, chamfered ends, central medallions | Editorial sectioning, typographic hierarchy, structural dividers | [vectors/thick-geometric-rule-dividers/index.md](vectors/thick-geometric-rule-dividers/index.md) |
+| **Halftone Radial Starburst** | Alternating polar starburst polygon with decaying halftone dot rings | Callout badges, promotional seals, energetic focal accents | [vectors/halftone-radial-starburst-burst/index.md](vectors/halftone-radial-starburst-burst/index.md) |
+| **Optical Illusion Tessellation Tile** | Boundary-fixed sinusoidal lattice warp with parity inversion | Kinetic backgrounds, optical art covers, geometric surfaces | [vectors/optical-illusion-tessellation-tile/index.md](vectors/optical-illusion-tessellation-tile/index.md) |
+| **Rubber Stamp and Seal Motif** | Serrated perimeter ring, concentric borders, curved `<textPath>` | Authenticity badges, archival labels, approval seals | [vectors/rubber-stamp-and-seal-motif/index.md](vectors/rubber-stamp-and-seal-motif/index.md) |
+| **Liquid Metal Star Ornament** | High-kurtosis concave Bézier astroid with specular lighting | Metallic sparkle accents, editorial stickers, chrome emblems | [vectors/acid-chrome-tribal-star-ornament/index.md](vectors/acid-chrome-tribal-star-ornament/index.md) |
+| **Classic Desktop OS 16px Pixel Icon** | RLE-merged $16\times 16$ crisp-edge matrix with 1px bevel shading | Nostalgic bitmap UI icons, crisp pixel badges at any DPI | [vectors/retro-os-pixel-icon-16px/index.md](vectors/retro-os-pixel-icon-16px/index.md) |
+| **Liquid Blob Organic Container** | Polar Fourier silhouette with closed Catmull-Rom Bézier splines | Fluid media masks, portrait frames, ambient organic shapes | [vectors/liquid-blob-organic-container/index.md](vectors/liquid-blob-organic-container/index.md) |
+| **Dotted Leader & Calligraphic Arrow** | Arc-length-spaced dotted curve with tangent-aligned barbed tip | UI callout annotations, diagram pointers, feature labels | [vectors/dotted-leader-and-calligraphic-arrow/index.md](vectors/dotted-leader-and-calligraphic-arrow/index.md) |
+| **Classic Column and Arch Silhouette** | Semicircular arch, capital molding, and fluted entasis column | Institutional headers, architectural framing, editorial plates | [vectors/classic-column-and-arch-silhouette/index.md](vectors/classic-column-and-arch-silhouette/index.md) |
+| **Glossy Water Droplet Orb** | Clipped refractive base, specular highlight crescent, caustic rim | Tactile UI orbs, luminous badges, glass/water droplet motifs | [vectors/glossy-aero-water-droplet-orb/index.md](vectors/glossy-aero-water-droplet-orb/index.md) |
 
 ---
 
