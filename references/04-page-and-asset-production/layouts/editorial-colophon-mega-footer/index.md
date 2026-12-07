@@ -13,19 +13,31 @@ Multi-column closing band combining an editorial colophon or brand statement acr
 | `pad_y` | length | $48\text{–}120\text{px}$ | `80px` | Top and bottom vertical padding |
 
 ## Formula & Procedural Algorithm
-On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$, $\tilde{g} = g / W$, and $\tilde{p}_y = \text{pad\_y} / H$, the unit column is $\tilde{u} = \frac{1 - \tilde{g}(C - 1)}{C}$. The colophon block and $C - s$ navigation columns occupy:
-$$R_{\text{colophon}} = [0, w_c] \times [\tilde{p}_y, 1 - \tilde{p}_y] \subset \Omega, \quad R_{\text{nav}, k} = [x_k, x_k + \tilde{u}] \times [\tilde{p}_y, 1 - \tilde{p}_y] \subset \Omega$$
-where $w_c = s\tilde{u} + (s - 1)\tilde{g}$, $x_k = k(\tilde{u} + \tilde{g})$ for $k \in \{s, \dots, C-1\}$, $\mu(R_{\text{colophon}}) = w_c(1 - 2\tilde{p}_y)$, and $\mu(R_{\text{nav}, k}) = \tilde{u}(1 - 2\tilde{p}_y)$.
+1. **Stage 1 — Cake-Cut Canvas Partition** (`@references/00-aesthetics/canvas-partition-hierarchy`): On $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$, $\tilde{g} = g / W$, $\tilde{p}_y = \text{pad\_y} / H$, and unit column $\tilde{u} = \frac{1 - \tilde{g}(C - 1)}{C}$, orthogonal boundary-to-boundary cuts $\Gamma_{\text{ortho}} = \{v = \tilde{p}_y,\, v = 1 - \tilde{p}_y,\, u = k(\tilde{u} + \tilde{g})\}$ ($k \in \{s, \dots, C-1\}$) slice $\Omega$ into the dominant colophon statement face $F_{\text{main}} = R_{\text{colophon}} = [0, w_c] \times [\tilde{p}_y, 1 - \tilde{p}_y]$ ($w_c = s\tilde{u} + (s-1)\tilde{g}$, $\mu(F_{\text{main}}) \in [0.45, 0.72]$) and $k \in [2, 5]$ subordinate faces ($C - s$ navigation columns $R_{\text{nav}, k}$ plus top/bottom legal & padding bands). Across consecutive scroll frames $\Omega_n, \Omega_{n+1}$, the $25\%$ overlap preserves vertical column seam continuity:
+   $$\Gamma_n \cap \{v = 1\} = \Gamma_{n+1} \cap \{v = 0\}$$
+2. **Stage 2 — Face Capacity & Content Packing** (`@references/00-aesthetics/face-capacity-and-content-packing`): `compute_face_capacity(F_i)` assigns `Paragraph+CTA` to $F_{\text{main}}$ (editorial colophon + newsletter capture), `Compact-Label+CTA` to navigation columns $R_{\text{nav}, k}$, and `Micro-Badge` to legal metadata bands.
+3. **Stage 3 — Geometry–Typography–Media Coupling** (`@references/00-aesthetics/geometry-typography-coupling`): Decouple $\mathcal{G} \perp \mathcal{P} \perp \mathcal{T}$: $\mathcal{G}$ holds top/bottom horizontal rules and column dividers; $\mathcal{P}$ holds optional clipped colophon emblem inside $F_{\text{main}}$; $\mathcal{T}$ places unboxed colophon prose and navigation lists (`fill=none, border=none`, `mode=horizontal`, $0^\circ$).
 
 ```text
-function layout_colophon_footer(W, H, C, s, g, pad_y):
-  g_norm = g / W
-  py = pad_y / H
+function layout_colophon_footer(W, H, C, s, g, pad_y, prev_exit_cuts = []):
+  # Stage 1: Orthogonal Cake-Cut Partition
+  g_norm, py = g / W, pad_y / H
   u_norm = (1 - g_norm * (C - 1)) / C
   wc = s * u_norm + (s - 1) * g_norm
-  R_colophon = omega_rect(0, wc, py, 1 - py)
-  R_nav = [omega_rect(k * (u_norm + g_norm), k * (u_norm + g_norm) + u_norm, py, 1 - py) for k in range(s, C)]
-  return (R_colophon, R_nav)
+  v_cuts = [k * (u_norm + g_norm) for k in range(s, C)]
+  cuts = ortho_cuts(Omega=[0,1]^2, h_cuts=[py, 1 - py], v_cuts=v_cuts, entry_cuts=prev_exit_cuts)
+  faces = planar_subdivision(Omega, cuts)
+  F_main = argmax(faces, key=area)   // mu(F_main) in [0.45, 0.72]
+
+  # Stage 2: Face Capacity & Role Assignment
+  capacities = { f.id: compute_face_capacity(f, W, H) for f in faces }
+
+  # Stage 3: G perpendicular P perpendicular T
+  G_rules = cuts
+  P_emblem = clip_media_to_faces([F_main], role="colophon_mark")
+  T_footer = couple_naked_typography(faces, mode="horizontal", fill=none, border=none)
+  exit_cuts = extract_bottom_boundary_intersections(cuts, v=1.0)
+  return { faces, capacities, G_rules, P_emblem, T_footer, exit_cuts }
 ```
 
 ## Grounded References & Standards

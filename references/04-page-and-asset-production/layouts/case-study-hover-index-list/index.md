@@ -13,21 +13,32 @@ Dense tabular index of project titles, years, and disciplines where pointer hove
 | `preview_aspect` | ratio | $4/3\text{–}16/9$ | `4/3` | Aspect ratio of the preview image |
 
 ## Formula & Procedural Algorithm
-On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$ and $\Delta y = H_{\text{row}} / H$, each index row $i$ and the floating preview frame occupy:
-$$R_{\text{row}, i} = [0, 1] \times [i\,\Delta y,\, (i+1)\Delta y] \subset \Omega, \quad R_{\text{prev}} = [x_p, x_p + w_p] \times [y_p, y_p + h_p] \subset \Omega$$
-where $w_p = W_{\text{preview}} / W$, $h_p = \frac{w_p W}{\text{preview\_aspect} \cdot H}$, $\mu(R_{\text{row}, i}) = \Delta y$, and $\mu(R_{\text{prev}}) = w_p h_p$ at aspect ratio $\text{preview\_aspect}$.
+1. **Stage 1 — Cake-Cut Canvas Partition** (`@references/00-aesthetics/canvas-partition-hierarchy`): On $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$ and $\Delta y = H_{\text{row}} / H$, orthogonal boundary-to-boundary cuts $\Gamma_{\text{ortho}} = \{u = u_0,\, v = v_{\text{head}},\, v = v_{\text{foot}}\}$ slice $\Omega$ into the dominant interactive index-list face $F_{\text{main}}$ ($\mu(F_{\text{main}}) \in [0.45, 0.72]$) and $k \in [2, 5]$ secondary faces ($F_1$ header/filter bar, $F_2$ pinned/floating preview stage $R_{\text{prev}}$ of width $w_p = W_{\text{preview}}/W$ and height $h_p = \frac{w_p W}{\text{preview\_aspect}\cdot H}$, $F_3$ index footer). Within $F_{\text{main}}$, horizontal row cuts $v = i\,\Delta y$ subdivide the list without vertical layout shift. Across consecutive scroll frames $\Omega_n, \Omega_{n+1}$, the $25\%$ vertical overlap preserves seam continuity:
+   $$\Gamma_n \cap \{v = 1\} = \Gamma_{n+1} \cap \{v = 0\}$$
+2. **Stage 2 — Face Capacity & Content Packing** (`@references/00-aesthetics/face-capacity-and-content-packing`): `compute_face_capacity(F_i)` assigns `Compact-Label+CTA` to each row slice inside $F_{\text{main}}$ (project title, year, discipline), `Compact-Label+CTA` to $F_1$, and `Micro-Badge` to $F_3$, while $F_2$ reserves its inscribed rectangle for the hover/focus preview.
+3. **Stage 3 — Geometry–Typography–Media Coupling** (`@references/00-aesthetics/geometry-typography-coupling`): Decouple $\mathcal{G} \perp \mathcal{P} \perp \mathcal{T}$: $\mathcal{G}$ renders hairline row dividers $v = i\,\Delta y$ and vertical column rules; $\mathcal{P}$ renders the clipped preview image at `preview_aspect` inside $R_{\text{prev}}$; $\mathcal{T}$ places unboxed index labels (`fill=none, border=none`, `mode=horizontal`, $0^\circ$) along each row baseline.
 
 ```text
-function resolve_hover_index(W, H, pointer_x, pointer_y, row_h, prev_w, aspect):
+function resolve_hover_index(W, H, pointer_x, pointer_y, row_h, prev_w, aspect, prev_exit_cuts = []):
+  # Stage 1: Orthogonal Cake-Cut Partition
   dy = row_h / H
-  v_ptr = pointer_y / H
-  u_ptr = pointer_x / W
-  idx = floor(v_ptr / dy)
+  cuts = ortho_cuts(Omega=[0,1]^2, v_cuts=[0.64], h_cuts=[0.10, 0.90], entry_cuts=prev_exit_cuts)
+  faces = planar_subdivision(Omega, cuts)
+  F_main = argmax(faces, key=area)   // mu(F_main) in [0.45, 0.72]
+
+  # Stage 2: Face Capacity & Hover Preview Bounds
+  capacities = { f.id: compute_face_capacity(f, W, H) for f in faces }
+  idx = floor((pointer_y / H) / dy)
   wp = prev_w / W
   hp = (wp * W) / (aspect * H)
-  x0 = u_ptr + 24 / W
-  y0 = v_ptr - hp / 2
-  return (idx, omega_rect(x0, x0 + wp, y0, y0 + hp))
+  R_prev = omega_rect(pointer_x / W + 24 / W, pointer_x / W + 24 / W + wp, pointer_y / H - hp / 2, pointer_y / H + hp / 2)
+
+  # Stage 3: G perpendicular P perpendicular T
+  G_lines = [cuts, row_dividers(F_main, dy)]
+  P_preview = clip_media(R_prev, aspect=aspect)
+  T_rows = couple_naked_typography(G_lines, mode="horizontal", fill=none, border=none)
+  exit_cuts = extract_bottom_boundary_intersections(cuts, v=1.0)
+  return { faces, capacities, idx, R_prev, G_lines, P_preview, T_rows, exit_cuts }
 ```
 
 ## Grounded References & Standards

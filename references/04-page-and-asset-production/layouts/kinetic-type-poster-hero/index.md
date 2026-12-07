@@ -13,16 +13,22 @@ Typographic-first hero treating oversized display letterforms as structural arch
 | `line_height` | unitless | $0.82\text{–}1.00$ | `0.88` | Tight vertical leading for poster-like density |
 
 ## Formula & Procedural Algorithm
-On the normalized unit canvas $\Omega = [0, 1]^2$ (mapped to physical dimensions via $(X, Y) = (uW, vH_{\text{vp}})$), define the full-bleed stage $R_{\text{stage}} = [0, 1] \times [0, 1] = \Omega$ ($\mu(R_{\text{stage}}) = 1$) and the kinetic display frame $R_{\text{type}} = [x_0, x_1] \times [y_0, y_1] \subset \Omega$ with area $\mu(R_{\text{type}}) = (x_1 - x_0)(y_1 - y_0)$. Under normalized scroll progress $s = \text{clamp}(y_{\text{scroll}} / H_{\text{vp}}, 0, 1)$, the frame undergoes horizontal translation $\mathbf{t}(s) = (k s, 0)$ with $\theta = 0^\circ$:
-$$R'_{\text{type}}(s) = R_{\text{type}} + \mathbf{t}(s), \quad S_{\text{font}} = \text{clamp}\!\left(S_{\min},\; \frac{\text{scale\_vw}}{100} \cdot W,\; S_{\max}\right), \quad \Delta v = \text{line\_height} \cdot \frac{S_{\text{font}}}{H_{\text{vp}}}$$
+On the normalized unit canvas $\Omega = [0, 1]^2$ (mapped to physical dimensions via $(X, Y) = (uW, vH_{\text{vp}})$), apply the 3-stage pipeline:
+1. **Stage 1 — Canvas Partition (`@references/00-aesthetics/canvas-partition-hierarchy`)**: Orthogonal cuts $\Gamma_{\text{ortho}} = \{v = v_1, v = v_2, u = u_1\}$ slice $\Omega$ boundary-to-boundary into dominant kinetic stage $F_{\text{main}}$ ($\mu(F_{\text{main}}) \in [0.45, 0.72]$) and $k \in [2, 5]$ peripheral faces $\{F_1, \dots, F_k\}$ (top index band, lateral counter, bottom CTA strip). Under normalized scroll progress $s = \text{clamp}(y_{\text{scroll}} / H_{\text{vp}}, 0, 1)$, the display frame translates horizontally by $\mathbf{t}(s) = (k_x s, 0)$ with $\theta = 0^\circ$:
+   $$R'_{\text{type}}(s) = F_{\text{main}} + \mathbf{t}(s), \quad S_{\text{font}} = \text{clamp}\!\left(S_{\min},\; \frac{\text{scale\_vw}}{100} \cdot W,\; S_{\max}\right), \quad \Delta v = \text{line\_height} \cdot \frac{S_{\text{font}}}{H_{\text{vp}}}$$
+   Web scroll-overlap ($25\%$) seam continuity holds: $\Gamma_n \cap \{v = 1\} = \Gamma_{n+1} \cap \{v = 0\}$ with matching tangents $\mathbf{t}_n(u_{\text{exit}}, 1) = \mathbf{t}_{n+1}(u_{\text{exit}}, 0)$.
+2. **Stage 2 — Face Capacity (`@references/00-aesthetics/face-capacity-and-content-packing`)**: For each $F_i \in \{F_{\text{main}}, F_1, \dots, F_k\}$, `compute_face_capacity(F_i, W, H_vp)` derives $R_{\text{in}}(F_i) \subset F_i^{\text{safe}}$ and assigns role tiers (`"Paragraph+CTA"`, `"Compact-Label+CTA"`, `"Micro-Badge"`, or `"Edge-Parallel-or-Icon-Only"`).
+3. **Stage 3 — $\mathcal{G} \perp \mathcal{P} \perp \mathcal{T}$ Coupling (`@references/00-aesthetics/geometry-typography-coupling`)**: Structural cut rules reside in $\mathcal{G}$, optional background media is clipped inside $F_{\text{main}}$ in $\mathcal{P}$, and all display/UI typography $T_j \in \mathcal{T}$ is unboxed ($\operatorname{fill} = \emptyset$, $\operatorname{border} = \emptyset$) with default `mode=horizontal` ($0^\circ$), tracking $\text{tracking}$, and APCA $|L^c| \ge 75$.
 
 ```text
-function compute_kinetic_type(W, H_vp, scroll_y, scale_vw, tracking, lh, k=0.08):
+function compute_kinetic_type(W, H_vp, scroll_y, scale_vw, tracking, lh, k_x=0.08, k=3, prev_exit_cuts=[]):
+  part = slice_canvas_like_cake(W, H_vp, cut_generator=ortho_cuts, main_share=0.62, k=k, prev_exit_cuts=prev_exit_cuts)
+  caps = { f: compute_face_capacity(f, W, H_vp) for f in [part.F_main] + part.F_subs }
   font_px = clamp(48, (scale_vw / 100.0) * W, 220)
   s = clamp(scroll_y / H_vp, 0.0, 1.0)
-  R_type = rect(0.05, 0.15, 0.90, 0.70)        # normalized in Omega = [0, 1]^2
-  R_prime = translate(R_type, dx=k * s, dy=0)
-  return text_frame(region=R_prime, px_rect=scale(R_prime, W, H_vp), size=font_px, tracking=tracking, leading=lh)
+  R_prime = translate(part.F_main, dx=k_x * s, dy=0)
+  T_disp = couple_naked_typography(R_prime, text_run, mode="horizontal", d0=0.018, tau_deg=0.0)
+  return { part: part, capacities: caps, display_rect: scale(R_prime, W, H_vp), size: font_px, tracking: tracking, leading: lh, T: T_disp }
 ```
 
 ## Grounded References & Standards

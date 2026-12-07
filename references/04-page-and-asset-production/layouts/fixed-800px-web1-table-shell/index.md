@@ -13,24 +13,30 @@ Early-web fixed-width ($760\text{–}800\text{px}$) nested-cell layout frame bou
 | `cell_pad` | length | $4\text{–}12\text{px}$ | `8px` | Uniform internal cell padding inside structural compartments |
 
 ## Formula & Procedural Algorithm
-On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW_{\text{vp}}, vH_{\text{vp}})$, let $w_s = \min(1, W_{\text{shell}} / W_{\text{vp}})$, $x_0 = \max\bigl(0,\, \tfrac{1 - w_s}{2}\bigr)$, $h_b = 90 / H_{\text{vp}}$, $w_n = W_{\text{nav}} / W_{\text{vp}}$, $\tilde{b}_x = b / W_{\text{vp}}$, $\tilde{b}_y = b / H_{\text{vp}}$, and $w_m = w_s - w_n - 3\tilde{b}_x$. The table shell partitions into:
-$$R_{\text{banner}} = [x_0,\, x_0 + w_s] \times [0, h_b] \subset \Omega, \quad R_{\text{nav}} = [x_0,\, x_0 + w_n] \times [h_b + \tilde{b}_y, 1] \subset \Omega$$
-$$R_{\text{main}} = [x_0 + w_n + \tilde{b}_x,\, x_0 + w_n + \tilde{b}_x + w_m] \times [h_b + \tilde{b}_y, 1] \subset \Omega$$
-with $\mu(R_{\text{banner}}) = w_s h_b$, $\mu(R_{\text{nav}}) = w_n(1 - h_b - \tilde{b}_y)$, and $\mu(R_{\text{main}}) = w_m(1 - h_b - \tilde{b}_y)$.
+1. **Stage 1 — Cake-Cut Canvas Partition** (`@references/00-aesthetics/canvas-partition-hierarchy`): On $\Omega = [0, 1]^2$ with $(X, Y) = (uW_{\text{vp}}, vH_{\text{vp}})$, let $w_s = \min(1, W_{\text{shell}} / W_{\text{vp}})$, $x_0 = \max\bigl(0,\, \tfrac{1 - w_s}{2}\bigr)$, $h_b = 90 / H_{\text{vp}}$, $w_n = W_{\text{nav}} / W_{\text{vp}}$, $\tilde{b}_x = b / W_{\text{vp}}$, $\tilde{b}_y = b / H_{\text{vp}}$, and $w_m = w_s - w_n - 3\tilde{b}_x$. Orthogonal boundary-to-boundary cuts $\Gamma_{\text{ortho}} = \{u = x_0,\, u = x_0 + w_n + \tilde{b}_x,\, u = x_0 + w_s,\, v = h_b + \tilde{b}_y\}$ slice $\Omega$ into the dominant content pane $F_{\text{main}} = R_{\text{main}}$ ($\mu(F_{\text{main}}) \in [0.45, 0.72]$) and $k \in [2, 5]$ subordinate faces ($F_1 = R_{\text{banner}}$, $F_2 = R_{\text{nav}}$, and outer viewport margin flanks $F_3, F_4$ when $W_{\text{vp}} > W_{\text{shell}}$). Across consecutive scroll frames $\Omega_n, \Omega_{n+1}$, the $25\%$ overlap preserves vertical shell-column continuity:
+   $$\Gamma_n \cap \{v = 1\} = \Gamma_{n+1} \cap \{v = 0\}$$
+2. **Stage 2 — Face Capacity & Content Packing** (`@references/00-aesthetics/face-capacity-and-content-packing`): `compute_face_capacity(F_i, inset_px=cell_pad)` assigns `Paragraph+CTA` to $F_{\text{main}}$ (hyperlinked content pane), `Compact-Label+CTA` to $F_1$ (banner) and $F_2$ (navigation directory), and intentional empty margin to $F_3, F_4$.
+3. **Stage 3 — Geometry–Typography–Media Coupling** (`@references/00-aesthetics/geometry-typography-coupling`): Decouple $\mathcal{G} \perp \mathcal{P} \perp \mathcal{T}$: $\mathcal{G}$ renders the 1px structural table borders and bevel dividers; $\mathcal{P}$ holds optional banner or inline graphics clipped to $F_1, F_{\text{main}}$; $\mathcal{T}$ places unboxed directory links and body copy (`fill=none, border=none`, `mode=horizontal`, $0^\circ$) inset by `cell_pad`.
 
 ```text
-function layout_web1_table_shell(W_vp, H_vp, shell_w, nav_w, cell_pad, border=1):
+function layout_web1_table_shell(W_vp, H_vp, shell_w, nav_w, cell_pad, border=1, prev_exit_cuts = []):
+  # Stage 1: Orthogonal Cake-Cut Partition
   ws = min(1.0, shell_w / W_vp)
   x0 = max(0.0, (1.0 - ws) / 2)
-  hb = 90 / H_vp
-  wn = nav_w / W_vp
-  bx = border / W_vp
-  by = border / H_vp
-  wm = ws - wn - 3 * bx
-  R_banner = omega_rect(x0, x0 + ws, 0, hb)
-  R_nav = omega_rect(x0, x0 + wn, hb + by, 1.0)
-  R_main = omega_rect(x0 + wn + bx, x0 + wn + bx + wm, hb + by, 1.0)
-  return (inset(R_banner, cell_pad), inset(R_nav, cell_pad), inset(R_main, cell_pad))
+  hb, wn, bx, by = 90 / H_vp, nav_w / W_vp, border / W_vp, border / H_vp
+  cuts = ortho_cuts(Omega=[0,1]^2, v_cuts=[x0, x0 + wn + bx, x0 + ws], h_cuts=[hb + by], entry_cuts=prev_exit_cuts)
+  faces = planar_subdivision(Omega, cuts)
+  F_main = argmax(faces, key=area)   // mu(F_main) in [0.45, 0.72]
+
+  # Stage 2: Face Capacity & Cell-Pad Packing
+  capacities = { f.id: compute_face_capacity(f, W_vp, H_vp, inset_px=cell_pad) for f in faces }
+
+  # Stage 3: G perpendicular P perpendicular T
+  G_borders = cuts
+  P_graphics = clip_media_to_faces([F_main], role="banner_or_inline")
+  T_shell = couple_naked_typography(faces, mode="horizontal", fill=none, border=none)
+  exit_cuts = extract_bottom_boundary_intersections(cuts, v=1.0)
+  return { faces, capacities, G_borders, P_graphics, T_shell, exit_cuts }
 ```
 
 ## Grounded References & Standards
