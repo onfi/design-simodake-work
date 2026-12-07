@@ -1,21 +1,21 @@
 # Visual Direction Archetypes (Master Index & Selection Guide)
 
-Select **3–5 orthogonal directions** across **distinct aesthetic families** in a single round using the **Progressive Randomness Ramp** (Proposal 1 = 100% LLM-curated $\rightarrow$ Proposals 2–5 progressively drawn via host-runtime lottery, never repeating `shownStyles`), then **read the dedicated Tier-2 deep-dive file** under `styles/*/index.md` for each chosen direction before generating previews.
+Select **3–5 orthogonal directions** across **distinct aesthetic families** in a single round using the **Progressive Randomness Ramp** (Proposal 1 = 100% LLM-curated $\\rightarrow$ Proposals 2–5 progressively drawn via host-runtime lottery across the 12 balanced families, never repeating `shownStyles`), then **read the dedicated Tier-2 deep-dive file** under `styles/*/index.md` for each chosen direction before generating previews.
 
 ---
 
 ## 8D Parametric Style Vector & Progressive Randomness Selection
-$$\vec{V} = (\text{Whitespace},\ \text{Radius},\ \text{Border},\ \text{ShadowBlur},\ \text{Chroma},\ \text{TypeRatio},\ \text{MediaWeight},\ \text{MotionIntensity})$$
+$$\\vec{V} = (\\text{Whitespace},\\ \\text{Radius},\\ \\text{Border},\\ \\text{ShadowBlur},\\ \\text{Chroma},\\ \\text{TypeRatio},\\ \\text{MediaWeight},\\ \\text{MotionIntensity})$$
 
 ```text
-function select_ph2_progressive(families_8, shown_styles, n_proposals = 4):
+function select_ph2_progressive(families_12, shown_styles, n_proposals = 4):
   // Proposal 1: 100% LLM-curated to Phase 1 brief
   F1 = agent_select_best_family(phase1_brief)
   S1 = agent_select_best_fit(F1.styles - shown_styles)
   chosen = [S1]
 
   // Proposals 2..n_proposals: progressively increase mechanical lottery across remaining families
-  remaining_families = families_8 - {F1}
+  remaining_families = families_12 - {F1}
   for k in 2..n_proposals:
     F_k = host_runtime_lottery(remaining_families, count = 1)
     remaining_families = remaining_families - {F_k}
@@ -28,56 +28,104 @@ function select_ph2_progressive(families_8, shown_styles, n_proposals = 4):
 
 ## Master Selection Index
 
-| Family | Archetype | When to Choose | $\vec{V}$ Summary (`WS / Rad / Chroma / Media / Motion`) | Deep-Dive Reference |
+| Family | Archetype | Summary | $\\vec{V}$ Summary (`WS / Rad / Chroma / Media / Motion`) | Deep-Dive Reference |
 | :--- | :--- | :--- | :--- | :--- |
-| **Minimal & Editorial** | **Minimalism** | High-trust B2B, luxury utility, zero-noise clarity | `0.55 / 4px / 0.04 / 0.25 / 0.15` | [styles/minimalism](styles/minimalism/index.md) |
-| **Minimal & Editorial** | **Editorial / Magazine** | Long-form storytelling, luxury commerce, Web+Print brands | `0.45 / 2px / 0.08 / 0.45 / 0.20` | [styles/editorial-magazine](styles/editorial-magazine/index.md) |
-| **Minimal & Editorial** | **Japanese Editorial Grid** | Calm functional restraint, structured Japanese editorial grids | `0.52 / 2px / 0.05 / 0.35 / 0.15` | [styles/japanese-editorial-grid](styles/japanese-editorial-grid/index.md) |
-| **Minimal & Editorial** | **Wabi-Sabi Organic Minimal** | Asymmetric natural balance, muted mineral tones, calm negative space | `0.56 / 4px / 0.05 / 0.45 / 0.15` | [styles/wabi-sabi-organic-minimal](styles/wabi-sabi-organic-minimal/index.md) |
-| **Minimal & Editorial** | **Monochrome High Contrast** | Editorial manifestos, architecture, stark black-and-white | `0.48 / 0px / 0.00 / 0.35 / 0.15` | [styles/monochrome-high-contrast](styles/monochrome-high-contrast/index.md) |
-| **Minimal & Editorial** | **Luxury Fashion Lookbook** | High-whitespace serif + full-bleed editorial photography | `0.55 / 0px / 0.04 / 0.80 / 0.20` | [styles/luxury-fashion-lookbook](styles/luxury-fashion-lookbook/index.md) |
-| **Structural & Grid** | **Swiss (International)** | Architecture, dev specs, objective mathematical precision | `0.45 / 0px / 0.22 / 0.20 / 0.10` | [styles/swiss-international](styles/swiss-international/index.md) |
-| **Structural & Grid** | **Bento Modular** | Feature-dense SaaS showcases, modular product overviews | `0.25 / 20px / 0.12 / 0.45 / 0.35` | [styles/bento-modular](styles/bento-modular/index.md) |
-| **Structural & Grid** | **Corporate / Enterprise** | B2B portals, fintech, high-density admin reliability | `0.35 / 8px / 0.12 / 0.25 / 0.20` | [styles/corporate-enterprise](styles/corporate-enterprise/index.md) |
-| **Structural & Grid** | **Archival Index** | Cultural institutions, design studios, research catalogs | `0.42 / 0px / 0.05 / 0.40 / 0.15` | [styles/archival-index](styles/archival-index/index.md) |
-| **Structural & Grid** | **Newspaper Broadsheet Grid** | Multi-column rules, drop caps, classic masthead hierarchy | `0.24 / 0px / 0.06 / 0.40 / 0.10` | [styles/newspaper-broadsheet-grid](styles/newspaper-broadsheet-grid/index.md) |
-| **Structural & Grid** | **Academic Scientific Monograph** | Margin-annotated monograph, dense typographic precision | `0.44 / 0px / 0.06 / 0.25 / 0.05` | [styles/academic-scientific-monograph](styles/academic-scientific-monograph/index.md) |
-| **Tactile & Craft** | **Neumorphism / Soft UI** | Tactile hardware-like controls, extruded relief surfaces | `0.36 / 18px / 0.06 / 0.20 / 0.25` | [styles/neumorphism-soft-ui](styles/neumorphism-soft-ui/index.md) |
-| **Tactile & Craft** | **Organic / Claymorphic** | Wellness, education, friendly consumer AI onboarding | `0.38 / 24px / 0.12 / 0.40 / 0.45` | [styles/organic-claymorphic](styles/organic-claymorphic/index.md) |
-| **Tactile & Craft** | **Tactile Material Realism** | Physical paper, linen, ink, and craft-forward surfaces | `0.34 / 4px / 0.10 / 0.50 / 0.20` | [styles/tactile-material-realism](styles/tactile-material-realism/index.md) |
-| **Tactile & Craft** | **Industrial Hardware Tactile** | Tactile rotary/switch metaphors, precision grids, utility palette | `0.30 / 6px / 0.20 / 0.25 / 0.35` | [styles/industrial-hardware-tactile](styles/industrial-hardware-tactile/index.md) |
-| **Tactile & Craft** | **Warm Craft Artisan Shop** | Linen/paper textures, serif warmth, tactile product framing | `0.40 / 4px / 0.10 / 0.65 / 0.15` | [styles/warm-craft-artisan-shop](styles/warm-craft-artisan-shop/index.md) |
-| **Tactile & Craft** | **Hand-Drawn / Collage** | Indie creators, zines, tactile anti-corporate craft | `0.25 / 2px / 0.18 / 0.65 / 0.35` | [styles/hand-drawn-collage](styles/hand-drawn-collage/index.md) |
-| **Atmospheric & Light** | **Glassmorphism** | Layered overlays over vivid gradients, futuristic UI | `0.38 / 16px / 0.16 / 0.35 / 0.35` | [styles/glassmorphism](styles/glassmorphism/index.md) |
-| **Atmospheric & Light** | **Liquid Glass Refraction** | Specular translucent panes, spatial depth layering | `0.40 / 22px / 0.14 / 0.30 / 0.45` | [styles/liquid-glass-refraction](styles/liquid-glass-refraction/index.md) |
-| **Atmospheric & Light** | **Aurora / Mesh Gradient** | AI/creative SaaS needing calm futuristic depth without 3D | `0.40 / 14px / 0.19 / 0.15 / 0.55` | [styles/aurora-mesh-gradient](styles/aurora-mesh-gradient/index.md) |
-| **Atmospheric & Light** | **Spatial Floating Panes** | Floating translucent depth panes, specular edges, optical layering | `0.42 / 24px / 0.12 / 0.35 / 0.45` | [styles/spatial-floating-panes](styles/spatial-floating-panes/index.md) |
-| **Atmospheric & Light** | **Dark Luxury Obsidian** | Deep obsidian surfaces, hairline metallic accents, restrained glow | `0.48 / 4px / 0.08 / 0.40 / 0.25` | [styles/dark-luxury-obsidian](styles/dark-luxury-obsidian/index.md) |
-| **Atmospheric & Light** | **Solarpunk Biophilic Tech** | Botanical greens, sunlit warmth, clean sustainable tech | `0.42 / 16px / 0.16 / 0.45 / 0.35` | [styles/solarpunk-biophilic-tech](styles/solarpunk-biophilic-tech/index.md) |
-| **Graphic & Print** | **Duotone Graphic** | Unifying mixed imagery into a bold 2-pole graphic identity | `0.35 / 4px / 0.22 / 0.55 / 0.25` | [styles/duotone-graphic](styles/duotone-graphic/index.md) |
-| **Graphic & Print** | **Bauhaus Primary Geometry** | Primary colors, geometric blocks, diagonal constructivist rhythm | `0.34 / 0px / 0.28 / 0.25 / 0.30` | [styles/bauhaus-primary-geometry](styles/bauhaus-primary-geometry/index.md) |
-| **Graphic & Print** | **Art Deco Gilded Symmetry** | Symmetrical linework, metallic gold accents, stepped geometry | `0.40 / 0px / 0.18 / 0.30 / 0.20` | [styles/art-deco-gilded-symmetry](styles/art-deco-gilded-symmetry/index.md) |
-| **Graphic & Print** | **Mid-Century Modern Atomic** | Warm vintage palette, organic boomerang and starburst geometry | `0.36 / 12px / 0.20 / 0.40 / 0.30` | [styles/mid-century-modern-atomic](styles/mid-century-modern-atomic/index.md) |
-| **Graphic & Print** | **Stencil Overprint Indie Zine** | Halftone overprint, spot inks, tactile paper grain | `0.26 / 2px / 0.24 / 0.55 / 0.25` | [styles/stencil-overprint-indie-zine](styles/stencil-overprint-indie-zine/index.md) |
-| **Graphic & Print** | **Pop-Art Comic Halftone** | Bold ink outlines, halftone dots, high-energy graphic panels | `0.20 / 0px / 0.28 / 0.60 / 0.45` | [styles/pop-art-comic-halftone](styles/pop-art-comic-halftone/index.md) |
-| **Technical & Data** | **Cyberpunk / Terminal** | Security, CLIs, AI infra, dark-mode-first power tools | `0.30 / 4px / 0.24 / 0.30 / 0.55` | [styles/cyberpunk-terminal](styles/cyberpunk-terminal/index.md) |
-| **Technical & Data** | **Blueprint CAD Schematic** | Technical drafting lines, cyan/indigo grid, callout annotations | `0.38 / 0px / 0.14 / 0.30 / 0.20` | [styles/blueprint-cad-schematic](styles/blueprint-cad-schematic/index.md) |
-| **Technical & Data** | **Developer CLI Docs Minimal** | Precision dark/light technical documentation and developer tools | `0.42 / 6px / 0.10 / 0.20 / 0.20` | [styles/developer-cli-docs-minimal](styles/developer-cli-docs-minimal/index.md) |
-| **Technical & Data** | **Futuristic HUD Telemetry** | Data-dense cockpit overlays, fine reticles, live telemetry aesthetics | `0.26 / 2px / 0.22 / 0.30 / 0.60` | [styles/futuristic-hud-telemetry](styles/futuristic-hud-telemetry/index.md) |
-| **Technical & Data** | **Retro / Y2K / Pixel** | Games, nostalgia campaigns, creative retro-computing tools | `0.25 / 2px / 0.20 / 0.45 / 0.40` | [styles/retro-y2k-pixel](styles/retro-y2k-pixel/index.md) |
-| **Technical & Data** | **Vaporwave Synth Horizon** | Chrome gradients, perspective grids, retro-futuristic neon | `0.28 / 4px / 0.26 / 0.45 / 0.60` | [styles/vaporwave-synth-horizon](styles/vaporwave-synth-horizon/index.md) |
-| **Expressive & Culture** | **Neo-Brutalism** | Disruptive indie tools, bold expressive counter-culture | `0.28 / 2px / 0.25 / 0.30 / 0.40` | [styles/neo-brutalism](styles/neo-brutalism/index.md) |
-| **Expressive & Culture** | **Maximalism** | Music, youth culture, dense expressive personality | `0.15 / 8px / 0.24 / 0.70 / 0.60` | [styles/maximalism-mixed-media](styles/maximalism-mixed-media/index.md) |
-| **Expressive & Culture** | **Anti-Design / Experimental** | Avant-garde portfolios, music festivals, convention-breaking | `0.18 / 0px / 0.26 / 0.60 / 0.70` | [styles/anti-design-experimental](styles/anti-design-experimental/index.md) |
-| **Expressive & Culture** | **Wa-Modern / Tategaki** | Japanese cultural brands, hospitality, vertical editorial | `0.46 / 2px / 0.08 / 0.45 / 0.20` | [styles/wa-modern-tategaki](styles/wa-modern-tategaki/index.md) |
-| **Expressive & Culture** | **Playful Gamified Pop** | Chunky rounded controls, vivid saturated accents, bouncy springs | `0.28 / 20px / 0.26 / 0.40 / 0.65` | [styles/playful-gamified-pop](styles/playful-gamified-pop/index.md) |
-| **Expressive & Culture** | **Illustration-Led** | Conceptual explainers, onboarding, story-driven SaaS | `0.40 / 12px / 0.16 / 0.55 / 0.40` | [styles/illustration-led](styles/illustration-led/index.md) |
-| **Motion, Media & Spatial** | **Kinetic / Motion-Led** | Interactive tutorials, agencies, physics-driven showcases | `0.35 / 8px / 0.18 / 0.25 / 0.90` | [styles/kinetic-motion](styles/kinetic-motion/index.md) |
-| **Motion, Media & Spatial** | **Kinetic Poster Typography** | Oversized kinetic display poster web compositions | `0.30 / 0px / 0.18 / 0.20 / 0.85` | [styles/kinetic-poster-typography](styles/kinetic-poster-typography/index.md) |
-| **Motion, Media & Spatial** | **Scrollytelling / Cinematic** | Long-form interactive narratives, flagship product stories | `0.38 / 6px / 0.14 / 0.70 / 0.80` | [styles/scrollytelling-cinematic](styles/scrollytelling-cinematic/index.md) |
-| **Motion, Media & Spatial** | **3D / WebGL Spatial** | Flagship launches, interactive volumetric centerpieces | `0.35 / 12px / 0.16 / 0.65 / 0.75` | [styles/3d-webgl-spatial](styles/3d-webgl-spatial/index.md) |
-| **Motion, Media & Spatial** | **Interactive Canvas Generative** | Procedural shader/canvas background as living hero artwork | `0.38 / 8px / 0.18 / 0.20 / 0.85` | [styles/interactive-canvas-generative](styles/interactive-canvas-generative/index.md) |
-| **Motion, Media & Spatial** | **Photography-Led** | Hospitality, hardware, fashion, human-centric authenticity | `0.35 / 2px / 0.10 / 0.75 / 0.25` | [styles/photography-led](styles/photography-led/index.md) |
+| **Minimal & Editorial** | **Minimalism** | Generalized minimal & editorial visual direction | `0.55 / 4px / 0.04 / 0.25 / 0.15` | [styles/minimalism](styles/minimalism/index.md) |
+| **Minimal & Editorial** | **Editorial & Magazine** | Generalized minimal & editorial visual direction | `0.45 / 2px / 0.08 / 0.45 / 0.20` | [styles/editorial-magazine](styles/editorial-magazine/index.md) |
+| **Minimal & Editorial** | **Japanese Editorial Grid** | Generalized minimal & editorial visual direction | `0.48 / 0px / 0.04 / 0.35 / 0.15` | [styles/japanese-editorial-grid](styles/japanese-editorial-grid/index.md) |
+| **Minimal & Editorial** | **Wabi-Sabi Organic Minimal** | Generalized minimal & editorial visual direction | `0.62 / 12px / 0.04 / 0.45 / 0.15` | [styles/wabi-sabi-organic-minimal](styles/wabi-sabi-organic-minimal/index.md) |
+| **Minimal & Editorial** | **Monochrome High-Contrast** | Generalized minimal & editorial visual direction | `0.44 / 0px / 0.00 / 0.40 / 0.25` | [styles/monochrome-high-contrast](styles/monochrome-high-contrast/index.md) |
+| **Minimal & Editorial** | **Luxury Fashion Lookbook** | Generalized minimal & editorial visual direction | `0.45 / 0px / 0.04 / 0.65 / 0.30` | [styles/luxury-fashion-lookbook](styles/luxury-fashion-lookbook/index.md) |
+| **Minimal & Editorial** | **Nocturnal Aesthetic Sleeve** | Generalized minimal & editorial visual direction | `0.36 / 0px / 0.08 / 0.55 / 0.15` | [styles/nocturnal-aesthetic-sleeve](styles/nocturnal-aesthetic-sleeve/index.md) |
+| **Minimal & Editorial** | **Expressive Calligraphic Cover** | Generalized minimal & editorial visual direction | `0.42 / 0px / 0.08 / 0.35 / 0.20` | [styles/expressive-calligraphic-cover](styles/expressive-calligraphic-cover/index.md) |
+| **Structural & Grid** | **Swiss (International Typographic Style)** | Generalized structural & grid visual direction | `0.45 / 0px / 0.22 / 0.20 / 0.10` | [styles/swiss-international](styles/swiss-international/index.md) |
+| **Structural & Grid** | **Bento Modular** | Generalized structural & grid visual direction | `0.25 / 20px / 0.12 / 0.45 / 0.35` | [styles/bento-modular](styles/bento-modular/index.md) |
+| **Structural & Grid** | **Corporate & Enterprise** | Generalized structural & grid visual direction | `0.35 / 8px / 0.12 / 0.25 / 0.20` | [styles/corporate-enterprise](styles/corporate-enterprise/index.md) |
+| **Structural & Grid** | **Archival Index** | Generalized structural & grid visual direction | `0.42 / 0px / 0.05 / 0.40 / 0.15` | [styles/archival-index](styles/archival-index/index.md) |
+| **Structural & Grid** | **Newspaper Broadsheet Grid** | Generalized structural & grid visual direction | `0.24 / 0px / 0.02 / 0.35 / 0.05` | [styles/newspaper-broadsheet-grid](styles/newspaper-broadsheet-grid/index.md) |
+| **Structural & Grid** | **Academic & Scientific Monograph** | Generalized structural & grid visual direction | `0.48 / 0px / 0.03 / 0.25 / 0.05` | [styles/academic-scientific-monograph](styles/academic-scientific-monograph/index.md) |
+| **Structural & Grid** | **Asymmetric New Typography** | Generalized structural & grid visual direction | `0.40 / 0px / 0.16 / 0.25 / 0.20` | [styles/asymmetric-new-typography](styles/asymmetric-new-typography/index.md) |
+| **Structural & Grid** | **Archival Specimen Observation** | Generalized structural & grid visual direction | `0.34 / 0px / 0.06 / 0.45 / 0.05` | [styles/archival-specimen-observation](styles/archival-specimen-observation/index.md) |
+| **Avant-Garde & Constructivist** | **Futurist Kinetic Type** | Generalized avant-garde & constructivist visual direction | `0.20 / 0px / 0.20 / 0.20 / 0.80` | [styles/futurist-kinetic-type](styles/futurist-kinetic-type/index.md) |
+| **Avant-Garde & Constructivist** | **Vorticist Diagonal Blast** | Generalized avant-garde & constructivist visual direction | `0.22 / 0px / 0.22 / 0.25 / 0.55` | [styles/vorticist-diagonal-blast](styles/vorticist-diagonal-blast/index.md) |
+| **Avant-Garde & Constructivist** | **Constructivist Diagonal Poster** | Generalized avant-garde & constructivist visual direction | `0.25 / 0px / 0.24 / 0.35 / 0.45` | [styles/constructivist-diagonal-poster](styles/constructivist-diagonal-poster/index.md) |
+| **Avant-Garde & Constructivist** | **Suprematist Floating Geometry** | Generalized avant-garde & constructivist visual direction | `0.55 / 0px / 0.20 / 0.15 / 0.35` | [styles/suprematist-floating-geometry](styles/suprematist-floating-geometry/index.md) |
+| **Avant-Garde & Constructivist** | **Neoplastic Primary Grid** | Generalized avant-garde & constructivist visual direction | `0.38 / 0px / 0.24 / 0.10 / 0.15` | [styles/neoplastic-primary-grid](styles/neoplastic-primary-grid/index.md) |
+| **Avant-Garde & Constructivist** | **Central Euro Typophoto** | Generalized avant-garde & constructivist visual direction | `0.30 / 0px / 0.14 / 0.50 / 0.30` | [styles/central-euro-typophoto](styles/central-euro-typophoto/index.md) |
+| **Avant-Garde & Constructivist** | **Prewar Tokyo Constructivist** | Generalized avant-garde & constructivist visual direction | `0.26 / 0px / 0.22 / 0.35 / 0.40` | [styles/prewar-tokyo-constructivist](styles/prewar-tokyo-constructivist/index.md) |
+| **Avant-Garde & Constructivist** | **Concrete Spatial Poetry** | Generalized avant-garde & constructivist visual direction | `0.62 / 0px / 0.04 / 0.05 / 0.25` | [styles/concrete-spatial-poetry](styles/concrete-spatial-poetry/index.md) |
+| **Tactile & Craft** | **Neumorphism (Soft Extruded UI)** | Generalized tactile & craft visual direction | `0.34 / 18px / 0.04 / 0.25 / 0.30` | [styles/neumorphism-soft-ui](styles/neumorphism-soft-ui/index.md) |
+| **Tactile & Craft** | **Organic & Claymorphic** | Generalized tactile & craft visual direction | `0.38 / 24px / 0.12 / 0.40 / 0.45` | [styles/organic-claymorphic](styles/organic-claymorphic/index.md) |
+| **Tactile & Craft** | **Tactile Material Realism** | Generalized tactile & craft visual direction | `0.32 / 12px / 0.14 / 0.50 / 0.45` | [styles/tactile-material-realism](styles/tactile-material-realism/index.md) |
+| **Tactile & Craft** | **Industrial Hardware Tactile** | Generalized tactile & craft visual direction | `0.30 / 6px / 0.16 / 0.30 / 0.30` | [styles/industrial-hardware-tactile](styles/industrial-hardware-tactile/index.md) |
+| **Tactile & Craft** | **Warm Craft & Artisan Shop** | Generalized tactile & craft visual direction | `0.44 / 6px / 0.09 / 0.60 / 0.20` | [styles/warm-craft-artisan-shop](styles/warm-craft-artisan-shop/index.md) |
+| **Tactile & Craft** | **Hand-Drawn & Scrapbook / Collage** | Generalized tactile & craft visual direction | `0.25 / 2px / 0.18 / 0.65 / 0.35` | [styles/hand-drawn-collage](styles/hand-drawn-collage/index.md) |
+| **Tactile & Craft** | **Woodcut Symbolic Folk** | Generalized tactile & craft visual direction | `0.28 / 0px / 0.14 / 0.55 / 0.10` | [styles/woodcut-symbolic-folk](styles/woodcut-symbolic-folk/index.md) |
+| **Tactile & Craft** | **Ironic Vernacular & Everyday Ephemera** | Generalized tactile & craft visual direction | `0.34 / 2px / 0.24 / 0.48 / 0.15` | [styles/ironic-vernacular-everyday](styles/ironic-vernacular-everyday/index.md) |
+| **Atmospheric & Light** | **Glassmorphism** | Generalized atmospheric & light visual direction | `0.38 / 16px / 0.16 / 0.35 / 0.35` | [styles/glassmorphism](styles/glassmorphism/index.md) |
+| **Atmospheric & Light** | **Liquid Glass Refraction** | Generalized atmospheric & light visual direction | `0.36 / 24px / 0.18 / 0.40 / 0.55` | [styles/liquid-glass-refraction](styles/liquid-glass-refraction/index.md) |
+| **Atmospheric & Light** | **Aurora & Mesh Gradient** | Generalized atmospheric & light visual direction | `0.40 / 14px / 0.19 / 0.15 / 0.55` | [styles/aurora-mesh-gradient](styles/aurora-mesh-gradient/index.md) |
+| **Atmospheric & Light** | **Spatial Floating Panes** | Generalized atmospheric & light visual direction | `0.42 / 20px / 0.08 / 0.40 / 0.45` | [styles/spatial-floating-panes](styles/spatial-floating-panes/index.md) |
+| **Atmospheric & Light** | **Dark Luxury Obsidian** | Generalized atmospheric & light visual direction | `0.44 / 2px / 0.03 / 0.45 / 0.25` | [styles/dark-luxury-obsidian](styles/dark-luxury-obsidian/index.md) |
+| **Atmospheric & Light** | **Solarpunk Biophilic Tech** | Generalized atmospheric & light visual direction | `0.40 / 16px / 0.14 / 0.40 / 0.35` | [styles/solarpunk-biophilic-tech](styles/solarpunk-biophilic-tech/index.md) |
+| **Atmospheric & Light** | **Grainy Aurora Tactile** | Generalized atmospheric & light visual direction | `0.40 / 16px / 0.24 / 0.52 / 0.40` | [styles/grainy-aurora-tactile](styles/grainy-aurora-tactile/index.md) |
+| **Atmospheric & Light** | **Glossy Aero Eco-Tech** | Generalized atmospheric & light visual direction | `0.38 / 20px / 0.22 / 0.58 / 0.45` | [styles/glossy-aero-eco-tech](styles/glossy-aero-eco-tech/index.md) |
+| **Graphic & Print** | **Duotone Graphic** | Generalized graphic & print visual direction | `0.35 / 4px / 0.22 / 0.55 / 0.25` | [styles/duotone-graphic](styles/duotone-graphic/index.md) |
+| **Graphic & Print** | **Bauhaus Primary Geometry** | Generalized graphic & print visual direction | `0.35 / 0px / 0.24 / 0.30 / 0.25` | [styles/bauhaus-primary-geometry](styles/bauhaus-primary-geometry/index.md) |
+| **Graphic & Print** | **Art Deco Gilded Symmetry** | Generalized graphic & print visual direction | `0.32 / 0px / 0.12 / 0.35 / 0.20` | [styles/art-deco-gilded-symmetry](styles/art-deco-gilded-symmetry/index.md) |
+| **Graphic & Print** | **Mid-Century Modern Atomic** | Generalized graphic & print visual direction | `0.38 / 12px / 0.18 / 0.35 / 0.30` | [styles/mid-century-modern-atomic](styles/mid-century-modern-atomic/index.md) |
+| **Graphic & Print** | **Stencil Overprint Indie Zine** | Generalized graphic & print visual direction | `0.22 / 0px / 0.25 / 0.45 / 0.20` | [styles/stencil-overprint-indie-zine](styles/stencil-overprint-indie-zine/index.md) |
+| **Graphic & Print** | **Pop-Art Comic Halftone** | Generalized graphic & print visual direction | `0.22 / 0px / 0.26 / 0.60 / 0.40` | [styles/pop-art-comic-halftone](styles/pop-art-comic-halftone/index.md) |
+| **Graphic & Print** | **Symbolic Painterly Poster** | Generalized graphic & print visual direction | `0.24 / 2px / 0.20 / 0.65 / 0.20` | [styles/symbolic-painterly-poster](styles/symbolic-painterly-poster/index.md) |
+| **Graphic & Print** | **Surrealist Symbolic Poster** | Generalized graphic & print visual direction | `0.30 / 4px / 0.16 / 0.60 / 0.35` | [styles/surrealist-symbolic-poster](styles/surrealist-symbolic-poster/index.md) |
+| **Japanese & Eastern Modern** | **Wa-Modern & Tategaki (和モダン・縦書き)** | Generalized japanese & eastern modern visual direction | `0.48 / 4px / 0.12 / 0.45 / 0.20` | [styles/wa-modern-tategaki](styles/wa-modern-tategaki/index.md) |
+| **Japanese & Eastern Modern** | **Japanese Geometric Illusion** | Generalized japanese & eastern modern visual direction | `0.40 / 0px / 0.18 / 0.45 / 0.30` | [styles/japanese-geometric-illusion](styles/japanese-geometric-illusion/index.md) |
+| **Japanese & Eastern Modern** | **Mandala Cosmic Editorial** | Generalized japanese & eastern modern visual direction | `0.24 / 9999px / 0.16 / 0.50 / 0.25` | [styles/mandala-cosmic-editorial](styles/mandala-cosmic-editorial/index.md) |
+| **Japanese & Eastern Modern** | **Hyper-Editorial Annotated Grid** | Generalized japanese & eastern modern visual direction | `0.24 / 0px / 0.08 / 0.30 / 0.15` | [styles/hyper-editorial-annotated-grid](styles/hyper-editorial-annotated-grid/index.md) |
+| **Japanese & Eastern Modern** | **Vernacular Psyche Collage** | Generalized japanese & eastern modern visual direction | `0.14 / 0px / 0.30 / 0.65 / 0.35` | [styles/vernacular-psyche-collage](styles/vernacular-psyche-collage/index.md) |
+| **Japanese & Eastern Modern** | **Underground Theatrical Woodblock** | Generalized japanese & eastern modern visual direction | `0.10 / 0px / 0.24 / 0.60 / 0.25` | [styles/underground-theatrical-woodblock](styles/underground-theatrical-woodblock/index.md) |
+| **Japanese & Eastern Modern** | **Theatrical High-Contrast Editorial** | Generalized japanese & eastern modern visual direction | `0.42 / 0px / 0.26 / 0.65 / 0.22` | [styles/theatrical-high-contrast-editorial](styles/theatrical-high-contrast-editorial/index.md) |
+| **Japanese & Eastern Modern** | **Retro Pop Curated Collage** | Generalized japanese & eastern modern visual direction | `0.26 / 6px / 0.28 / 0.62 / 0.32` | [styles/retro-pop-curated-collage](styles/retro-pop-curated-collage/index.md) |
+| **Postmodern & New Wave** | **Postmodern Geometric Pattern** | Generalized postmodern & new wave visual direction | `0.24 / 12px mixed / 0.30 / 0.40 / 0.50` | [styles/postmodern-geometric-pattern](styles/postmodern-geometric-pattern/index.md) |
+| **Postmodern & New Wave** | **Stepped New Wave Typography** | Generalized postmodern & new wave visual direction | `0.32 / 0px / 0.18 / 0.25 / 0.40` | [styles/stepped-new-wave-type](styles/stepped-new-wave-type/index.md) |
+| **Postmodern & New Wave** | **Layered Digital New Wave** | Generalized postmodern & new wave visual direction | `0.18 / 0px / 0.26 / 0.55 / 0.55` | [styles/layered-digital-new-wave](styles/layered-digital-new-wave/index.md) |
+| **Postmodern & New Wave** | **Layered Discourse Typography** | Generalized postmodern & new wave visual direction | `0.22 / 0px / 0.16 / 0.35 / 0.30` | [styles/layered-discourse-typography](styles/layered-discourse-typography/index.md) |
+| **Postmodern & New Wave** | **Modular Bitmap Editorial** | Generalized postmodern & new wave visual direction | `0.28 / 0px / 0.14 / 0.30 / 0.35` | [styles/modular-bitmap-editorial](styles/modular-bitmap-editorial/index.md) |
+| **Postmodern & New Wave** | **Neo-Constructivist Magazine** | Generalized postmodern & new wave visual direction | `0.26 / 0px / 0.24 / 0.45 / 0.40` | [styles/neo-constructivist-magazine](styles/neo-constructivist-magazine/index.md) |
+| **Postmodern & New Wave** | **Dutch Systematic Play** | Generalized postmodern & new wave visual direction | `0.30 / 2px / 0.28 / 0.42 / 0.38` | [styles/dutch-systematic-play](styles/dutch-systematic-play/index.md) |
+| **Postmodern & New Wave** | **New Wave Eclectic Sleeve** | Generalized postmodern & new wave visual direction | `0.28 / 0px / 0.30 / 0.55 / 0.28` | [styles/new-wave-eclectic-sleeve](styles/new-wave-eclectic-sleeve/index.md) |
+| **Punk, Collage & Grunge** | **Dada Anti-Order Collage** | Generalized punk, collage & grunge visual direction | `0.15 / 0px / 0.18 / 0.55 / 0.65` | [styles/dada-anti-order-collage](styles/dada-anti-order-collage/index.md) |
+| **Punk, Collage & Grunge** | **Détournement Collage Zine** | Generalized punk, collage & grunge visual direction | `0.20 / 0px / 0.22 / 0.55 / 0.25` | [styles/detournement-collage-zine](styles/detournement-collage-zine/index.md) |
+| **Punk, Collage & Grunge** | **Event-Score Broadsheet** | Generalized punk, collage & grunge visual direction | `0.34 / 0px / 0.04 / 0.20 / 0.15` | [styles/fluxus-score-broadsheet](styles/fluxus-score-broadsheet/index.md) |
+| **Punk, Collage & Grunge** | **Punk Ransom Collage** | Generalized punk, collage & grunge visual direction | `0.14 / 0px / 0.28 / 0.50 / 0.35` | [styles/punk-ransom-collage](styles/punk-ransom-collage/index.md) |
+| **Punk, Collage & Grunge** | **Grunge Deconstructed Editorial** | Generalized punk, collage & grunge visual direction | `0.16 / 0px / 0.12 / 0.50 / 0.30` | [styles/grunge-deconstructed-editorial](styles/grunge-deconstructed-editorial/index.md) |
+| **Punk, Collage & Grunge** | **Polemic Banner Photomontage** | Generalized punk, collage & grunge visual direction | `0.18 / 0px / 0.22 / 0.55 / 0.20` | [styles/polemic-banner-photomontage](styles/polemic-banner-photomontage/index.md) |
+| **Punk, Collage & Grunge** | **New Rave Stencil Collage** | Generalized punk, collage & grunge visual direction | `0.16 / 0px / 0.36 / 0.60 / 0.68` | [styles/new-rave-stencil-collage](styles/new-rave-stencil-collage/index.md) |
+| **Punk, Collage & Grunge** | **Rave Flyer High-Density** | Generalized punk, collage & grunge visual direction | `0.08 / 4px / 0.35 / 0.60 / 0.75` | [styles/rave-flyer-high-density](styles/rave-flyer-high-density/index.md) |
+| **Technical & Data** | **Cyberpunk & Terminal Dark-Tech** | Generalized technical & data visual direction | `0.30 / 2-6px / 0.24 / 0.30 / 0.55` | [styles/cyberpunk-terminal](styles/cyberpunk-terminal/index.md) |
+| **Technical & Data** | **Blueprint & CAD Schematic** | Generalized technical & data visual direction | `0.32 / 0px / 0.14 / 0.30 / 0.10` | [styles/blueprint-cad-schematic](styles/blueprint-cad-schematic/index.md) |
+| **Technical & Data** | **Developer CLI & Docs Minimal** | Generalized technical & data visual direction | `0.45 / 6px / 0.06 / 0.15 / 0.10` | [styles/developer-cli-docs-minimal](styles/developer-cli-docs-minimal/index.md) |
+| **Technical & Data** | **Futuristic HUD & Telemetry** | Generalized technical & data visual direction | `0.25 / 0px / 0.16 / 0.35 / 0.55` | [styles/futuristic-hud-telemetry](styles/futuristic-hud-telemetry/index.md) |
+| **Technical & Data** | **Retro, Y2K & Pixel Revival** | Generalized technical & data visual direction | `0.25 / 0-4px / 0.20 / 0.45 / 0.40` | [styles/retro-y2k-pixel](styles/retro-y2k-pixel/index.md) |
+| **Technical & Data** | **Vaporwave Synth Horizon** | Generalized technical & data visual direction | `0.28 / 4px / 0.28 / 0.50 / 0.55` | [styles/vaporwave-synth-horizon](styles/vaporwave-synth-horizon/index.md) |
+| **Technical & Data** | **Hyper-Technical Data Graphic** | Generalized technical & data visual direction | `0.18 / 0px / 0.18 / 0.30 / 0.35` | [styles/hyper-technical-data-graphic](styles/hyper-technical-data-graphic/index.md) |
+| **Technical & Data** | **Generative Glitch Data** | Generalized technical & data visual direction | `0.20 / 0px / 0.26 / 0.40 / 0.70` | [styles/generative-glitch-data](styles/generative-glitch-data/index.md) |
+| **Expressive & Culture** | **Neo-Brutalism** | Generalized expressive & culture visual direction | `0.28 / 0-4px / 0.25 / 0.30 / 0.40` | [styles/neo-brutalism](styles/neo-brutalism/index.md) |
+| **Expressive & Culture** | **Maximalism (Mixed Media)** | Generalized expressive & culture visual direction | `0.15 / 8px / 0.24 / 0.70 / 0.60` | [styles/maximalism-mixed-media](styles/maximalism-mixed-media/index.md) |
+| **Expressive & Culture** | **Anti-Design & Radical Experimental** | Generalized expressive & culture visual direction | `0.22 / 0px / 0.26 / 0.40 / 0.70` | [styles/anti-design-experimental](styles/anti-design-experimental/index.md) |
+| **Expressive & Culture** | **Playful Gamified Pop** | Generalized expressive & culture visual direction | `0.30 / 20px / 0.22 / 0.55 / 0.65` | [styles/playful-gamified-pop](styles/playful-gamified-pop/index.md) |
+| **Expressive & Culture** | **Illustration-Led** | Generalized expressive & culture visual direction | `0.40 / 12px / 0.16 / 0.55 / 0.40` | [styles/illustration-led](styles/illustration-led/index.md) |
+| **Expressive & Culture** | **Psychedelic Vibrating Poster** | Generalized expressive & culture visual direction | `0.08 / 24px organic / 0.34 / 0.65 / 0.45` | [styles/psychedelic-vibrating-poster](styles/psychedelic-vibrating-poster/index.md) |
+| **Expressive & Culture** | **Acid Distorted Typography** | Generalized expressive & culture visual direction | `0.16 / 0px / 0.34 / 0.45 / 0.60` | [styles/acid-distorted-typography](styles/acid-distorted-typography/index.md) |
+| **Expressive & Culture** | **Chrome Blob 3D Typography** | Generalized expressive & culture visual direction | `0.34 / 24px / 0.26 / 0.64 / 0.50` | [styles/chrome-blob-3d-typography](styles/chrome-blob-3d-typography/index.md) |
+| **Motion, Media & Spatial** | **Kinetic Typography & Motion-Led** | Generalized motion, media & spatial visual direction | `0.35 / 8px / 0.18 / 0.25 / 0.90` | [styles/kinetic-motion](styles/kinetic-motion/index.md) |
+| **Motion, Media & Spatial** | **Kinetic Poster Typography** | Generalized motion, media & spatial visual direction | `0.25 / 0px / 0.22 / 0.20 / 0.75` | [styles/kinetic-poster-typography](styles/kinetic-poster-typography/index.md) |
+| **Motion, Media & Spatial** | **Scrollytelling Cinematic** | Generalized motion, media & spatial visual direction | `0.35 / 12px / 0.16 / 0.65 / 0.90` | [styles/scrollytelling-cinematic](styles/scrollytelling-cinematic/index.md) |
+| **Motion, Media & Spatial** | **3D & WebGL Spatial** | Generalized motion, media & spatial visual direction | `0.35 / 12px / 0.16 / 0.65 / 0.75` | [styles/3d-webgl-spatial](styles/3d-webgl-spatial/index.md) |
+| **Motion, Media & Spatial** | **Interactive Canvas & Generative** | Generalized motion, media & spatial visual direction | `0.35 / 10px / 0.18 / 0.75 / 0.85` | [styles/interactive-canvas-generative](styles/interactive-canvas-generative/index.md) |
+| **Motion, Media & Spatial** | **Photography-Led (Cinematic / Editorial)** | Generalized motion, media & spatial visual direction | `0.35 / 2px / 0.10 / 0.75 / 0.25` | [styles/photography-led](styles/photography-led/index.md) |
+| **Motion, Media & Spatial** | **Jitter Cinematic Title Motion** | Generalized motion, media & spatial visual direction | `0.44 / 0px / 0.14 / 0.45 / 0.85` | [styles/jitter-cinematic-title-motion](styles/jitter-cinematic-title-motion/index.md) |
+| **Motion, Media & Spatial** | **Neon Layered Cyber-Editorial** | Generalized motion, media & spatial visual direction | `0.20 / 2px / 0.34 / 0.50 / 0.52` | [styles/neon-layered-cyber-editorial](styles/neon-layered-cyber-editorial/index.md) |
 
 ---
 

@@ -1,0 +1,30 @@
+# Style Deep-Dive: Vernacular Psyche Collage
+
+`@references/02-rough-visual-competition/styles/vernacular-psyche-collage(contrast_floor=75, radius_scale=1.0)`
+
+## Intent & Definition
+- **8D Vector $\vec{V}$**: `(Whitespace: 0.14, Radius: 0px, Border: 2px solid, Shadow: 4px offset, Chroma: 0.30, TypeRatio: 1.500, Media: 0.65, Motion: 0.35)`
+- Eclectic, anti-hierarchical collage style combining inverted/upside-down vernacular poster framing, vibrating complementary color clashes, radial sunbursts, and cut-and-paste found imagery.
+- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/layouts/upside-down-vernacular-poster-layout`, `@references/03-detailed-style-definition/color-systems/vibrating-complementary-psyche`, `@references/04-page-and-asset-production/vectors/radial-sunburst-and-concentric-rings`.
+
+## Parameters
+| Parameter | Type / Unit | Valid Range | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `contrast_floor` | APCA $\|L^c\|$ | $60$–$105$ | `75` | Minimum luminance contrast for overlaid display text |
+| `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (cut-paper collage favors `0px`) |
+
+## Formula & Procedural Algorithm
+Complementary hue opposition $\Delta h \approx 180^\circ$ with radial sunburst ray density $N_{\text{rays}}$ and inverted focal rotation $\theta = 180^\circ$:
+$$h_2 = (h_1 + 180^\circ) \bmod 360^\circ, \quad \theta_{\text{ray}}(i) = \frac{2\pi i}{N_{\text{rays}}}$$
+
+```text
+function compose_vernacular_collage(canvas, focal_cutout, base_hue = 35):
+  draw_radial_sunburst(rays = 24, hue_a = base_hue, hue_b = (base_hue + 180) % 360)
+  place_cutout(focal_cutout, rotation_deg = 180, shadow_offset = (4, 4))
+  scatter_vernacular_stamps(count = 5, mixed_type_scales = [1.0, 1.5, 2.25])
+  enforce_text_backing_plate(contrast_floor = 75)
+```
+
+## Grounded References & Standards
+- **Post-War Vernacular & Psychedelic Collage**, *Optical Complementary Vibration & Inverted Composition*.
+- **Gestalt Figure-Ground Separation**, *High-Contrast Backing Plates over Dense Collages*.

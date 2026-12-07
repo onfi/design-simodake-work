@@ -1,0 +1,32 @@
+# Style Deep-Dive: Dutch Systematic Play
+
+`@references/02-rough-visual-competition/styles/dutch-systematic-play(contrast_floor=75, radius_scale=0.5)`
+
+## Intent & Definition
+- **8D Vector $\vec{V}$**: `(Whitespace: 0.30, Radius: 2px, Border: 2px solid, Shadow: 0, Chroma: 0.28, TypeRatio: 1.333, Media: 0.42, Motion: 0.38)`
+- **Concept & Tone**: Irreverent yet rigorously engineered typographic playfulness: strict modular grids intentionally punctured by bright primary color blocks, rotated overlays, crisp geometric rules, and witty visual-verbal puns.
+- **Color & Polarity**: Bright archival paper (`oklch(0.97 0.006 95)`) and deep ink (`oklch(0.15 0.01 255)`) colliding with saturated primary/secondary blocks—signal red (`oklch(0.58 0.24 27)`), cobalt (`oklch(0.52 0.22 260)`), and canary (`oklch(0.88 0.19 98)`).
+- **Typography**: Crisp *Neo-Grotesque System* and *Condensed Compressed Headlines* that alternate between disciplined tabular columns and playful diagonal or stacked interventions.
+- **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/03-detailed-style-definition/color-systems/constructivist-red-black-white`.
+
+## Parameters
+| Parameter | Type / Unit | Valid Range | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `contrast_floor` | APCA $|L^c|$ | $60$–$100$ | `75` | Minimum luminance contrast for overlaid typographic blocks |
+| `radius_scale` | multiplier | $0.0$–$1.5$ | `0.5` | Corner radius multiplier for geometric punch-out badges |
+
+## Formula & Procedural Algorithm
+Systematic grid with controlled disruption ratio $\rho \in [0.15, 0.30]$ where $\rho$ fraction of modules receive an angular/color intervention $\theta_k \in \{-15^\circ, +15^\circ\}$:
+$$N_{\text{disrupt}} = \lfloor \rho \cdot N_{\text{modules}} \rfloor$$
+
+```text
+function render_systematic_play(cols = 12, rows = 8, disrupt_ratio = 0.22):
+  grid = build_modular_grid(cols, rows, gutter = 12)
+  draw_base_typography(grid, font = "neo-grotesque", align = "left")
+  for cell in sample_cells(grid, count = floor(disrupt_ratio * cols * rows)):
+    draw_color_punch(cell, fill = pick_primary_block(), rotate_deg = pick([-15, 15]))
+```
+
+## Grounded References & Standards
+- **Post-War European Graphic Systems**, *Modular Grids with Expressive Typographic Intervention*.
+- **WCAG 2.2 / APCA Contrast Standards**, *Maintaining Legibility Across Overlapping Color Blocks*.

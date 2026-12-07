@@ -1,0 +1,30 @@
+# Style Deep-Dive: Postmodern Geometric Pattern
+
+`@references/02-rough-visual-competition/styles/postmodern-geometric-pattern(contrast_floor=70, radius_scale=1.0)`
+
+## Intent & Definition
+- **8D Vector $\vec{V}$**: `(Whitespace: 0.24, Radius: 12px mixed, Border: 3px solid, Shadow: 6px hard-offset, Chroma: 0.30, TypeRatio: 1.414, Media: 0.40, Motion: 0.50)`
+- Playful anti-functionalist aesthetic combining pastel-and-primary color clashes, terrazzo/confetti surface patterns, squiggle ornaments, and asymmetrical geometric framing with hard offset shadows. Ideal for creative agencies, lifestyle brands, and interactive editorial features.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/pastel-postmodern-clash`, `@references/04-page-and-asset-production/vectors/memphis-squiggle-confetti-pattern`, `@references/04-page-and-asset-production/vectors/geometric-grids-and-tessellations`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`.
+
+## Parameters
+| Parameter | Type / Unit | Valid Range | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `contrast_floor` | APCA $|L^c|$ | $60$–$100$ | `70` | Minimum luminance contrast for foreground copy over patterned cards |
+| `radius_scale` | multiplier | $0.0$–$1.5$ | `1.0` | Corner radius multiplier for mixed geometric containers |
+
+## Formula & Procedural Algorithm
+Pattern density $\rho_{\text{motif}}$ is capped behind text containers to preserve legibility while maximizing decorative perimeter energy:
+$$\rho_{\text{motif, bg}} \le 0.35, \quad \rho_{\text{motif, card}} = 0, \quad |L^c|_{\text{card}} \ge \text{contrast\_floor}$$
+
+```text
+function render_postmodern_section(cards, palette):
+  draw_squiggle_confetti_backdrop(density = 0.28, colors = palette.pastels)
+  for c in cards:
+    draw_solid_card(c, border_px = 3, shadow_offset = 6, bg = palette.surface)
+    render_card_copy(c, min_apca = 70)
+```
+
+## Grounded References & Standards
+- **Postmodern Decorative Design Movements**, *Geometric Patterning & Asymmetric Ornament*.
+- **W3C**, *WCAG 2.2 AA* (solid card backing isolates text from busy background motifs).
