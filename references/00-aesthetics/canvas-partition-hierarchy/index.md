@@ -21,7 +21,7 @@ $$\mu(F_{\text{main}}) \in [0.45, 0.72], \qquad \mu(F_j) \in [0.04, 0.22], \qqua
 Styles differ solely in **how their cuts $\Gamma_{\text{style}}$ slice $\Omega$**:
 - **Orthogonal Cuts** ($\Gamma_{\text{ortho}}$): Axis-aligned guillotine lines $u = u_i$, $v = v_j$ slicing $\Omega$ into $k+1$ clean rectangles (Swiss, Mondrian/De Stijl).
 - **Oblique & Wedge Cuts** ($\Gamma_{\text{diag}}$): Diagonal chord(s) $L_1$ + acute ray pair (wedge) + optional circle $C_1$ slicing $\Omega$ into asymmetric triangular/curved faces (Avant-Garde, Constructivist).
-- **Radial / Polar Cuts** ($\Gamma_{\text{polar}}$): Central circle $C_1$ + $k$ rays from $\mathbf{c}$ at angles $\theta_j$ slicing the outer ring into $k$ wedge sectors (Futurist, Mandala).
+- **Radial / Polar Cuts** ($\Gamma_{\text{polar}}$): Central circle $C_1$ (forming an uncut core face $F_{\text{main}}$) + $k$ rays spanning from $\partial C_1$ outward to $\partial \Omega$ at angles $\theta_j$ slicing only the outer annular ring $\Omega \setminus C_1$ into $k$ wedge sectors (Futurist, Mandala).
 - **Strip / Obi Cut** ($\Gamma_{\text{strip}}$): Single primary cut at $u = r$ (landscape) or $v = 1 - r$ (portrait) + $k-1$ perpendicular sub-cuts inside the narrow band (Obi, Lookbook).
 
 **Web Scroll-Continuity Invariant ($25\%$ Overlap Window)**: For scrollable Web pages composed of stacked frames $\Omega_0, \Omega_1, \dots$, the bottom $25\%$ of $\Omega_n$ ($[0,1]\times[0.75, 1.0]$) becomes the top $25\%$ of the scrolled viewport $\Omega_{n+1}$ ($[0,1]\times[0.00, 0.25]$). Any cut exiting $\Omega_n$ at $(u_{\text{exit}}, 1)$ with tangent $\mathbf{t}$ must enter $\Omega_{n+1}$ at $(u_{\text{exit}}, 0)$ with matching tangent $\mathbf{t}$ (or terminate cleanly at a full-width horizontal seam cut $v = v_s$):
