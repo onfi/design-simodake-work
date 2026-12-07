@@ -14,7 +14,7 @@
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (`0px` for bars and wedges, `50%` for discs) |
 
 ## Formula & Procedural Algorithm
-All primary typographic and structural blocks rotate onto a unified diagonal axis $\theta_d \in [30^\circ, 45^\circ]$ with triadic OKLCH ink allocation:
+All primary typographic and structural blocks rotate onto a unified diagonal axis $\theta_d \in [30^\circ, 45^\circ]$ coupled via `@references/00-aesthetics/geometry-typography-coupling(mode=parallel, tau_deg=0.0)` ($|\theta_T - \theta_d| = 0^\circ$ or $\pm 90^\circ$ counter-axis) with triadic OKLCH ink allocation:
 $$C_{\text{signal}} = \text{oklch}(0.56, 0.24, 26), \quad C_{\text{paper}} = \text{oklch}(0.94, 0.02, 85), \quad C_{\text{ink}} = \text{oklch}(0.14, 0.01, 260)$$
 
 ```text
