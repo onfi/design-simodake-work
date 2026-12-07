@@ -1,14 +1,16 @@
 # Aesthetics: Geometry–Typography Spatial Coupling
 
-`@references/00-aesthetics/geometry-typography-coupling(mode=parallel, tau_deg=0.0, d0_norm=0.018)`
+`@references/00-aesthetics/geometry-typography-coupling(mode=horizontal, tau_deg=0.0, d0_norm=0.018)`
 
 ## Intent & Definition
-Establishes a strict separation between the **Geometric Layer** $\mathcal{G} = \{G_i\}$ (all borders, rules, bars, circles, triangles, and polygonal ridges), the **Photomontage / Media Layer** $\mathcal{P} = \{P_k\}$ (monochrome/duotone cutouts or geometrically clipped photography), and the **Unboxed Typographic Layer** $\mathcal{T} = \{T_j\}$ (naked glyph baselines with $\operatorname{fill}(T_j) = \emptyset$ and $\operatorname{border}(T_j) = \emptyset$). Treating a text container's border or background box as part of the text bundles geometry and typography together; instead, any box or border is an independent member of $\mathcal{G}$, and typography $T_j$ is positioned as a baseline curve $\mathbf{r}_j(s)$ responding to the local directional force of $G_i$ or $P_k$ in $\Omega = [0, 1]^2$, balanced by orthogonal ($0^\circ / 90^\circ$) functional anchors so the entire canvas never collapses into a single rigid tilt.
+Establishes a strict separation between the **Geometric Layer** $\mathcal{G} = \{G_i\}$ (all borders, rules, bars, circles, triangles, and polygonal ridges), the **Photomontage / Media Layer** $\mathcal{P} = \{P_k\}$ (monochrome/duotone cutouts or geometrically clipped photography), and the **Unboxed Typographic Layer** $\mathcal{T} = \{T_j\}$ (naked glyph baselines with $\operatorname{fill}(T_j) = \emptyset$ and $\operatorname{border}(T_j) = \emptyset$). Treating a text container's border or background box as part of the text bundles geometry and typography together; instead, any box or border is an independent member of $\mathcal{G}$, and typography $T_j$ is positioned as a baseline curve $\mathbf{r}_j(s)$ inside a sliced face $F_i \subset \Omega = [0, 1]^2$.
+
+**Default & Restraint Rule**: **Horizontal ($0^\circ$) is the universal default baseline** whenever no oblique/curved text orientation is explicitly specified. Non-horizontal modes (`edge_lerp`, oblique `parallel`, `tangent`, `radial`, `ridge`) are tricky expressive techniques—**do not select them in standard LLM-curated recommendations** unless the user explicitly requests them or a specifically non-orthogonal avant-garde style requires them.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | enum | `parallel \| edge_lerp \| orthogonal \| tangent \| radial \| ridge \| horizontal \| vertical` | `parallel` | Orientation operator derived from cut segments $\partial F_i$ or orthogonal axes ($0^\circ / 90^\circ$) |
+| `mode` | enum | `horizontal \| vertical \| parallel \| edge_lerp \| orthogonal \| tangent \| radial \| ridge` | `horizontal` | Orientation operator (`horizontal` $0^\circ$ is default; non-horizontal modes only when explicitly required) |
 | `lerp_t` | ratio $t$ | $0.0\text{–}1.0$ | `0.5` | Angular interpolation weight $\theta_T = (1-t)\theta_1 + t\theta_2$ between two cut edges $e_1, e_2 \subset \partial F_i$ |
 | `tau_deg` | degrees ($^\circ$) | $0.0\text{–}5.0$ | `0.0` | Maximum angular deviation $|\theta_{T_j} - \theta_{\text{target}}|$ for non-accidental alignment |
 | `d0_norm` | normalized $\Omega$ | $-0.08\text{–}0.08$ | `0.018` | Signed normal offset from geometric boundary $\gamma_i(s)$ along $\mathbf{n}_i(s)$ ($0$ = riding on contour) |
