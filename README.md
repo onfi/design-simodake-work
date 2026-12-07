@@ -28,10 +28,10 @@ npx skills add onfi/design-simodake-work
 2. **Abstract $\rightarrow$ Concrete 5-Phase Funnel**
    - Design decisions move strictly from abstract intent to concrete production:
      1. **Phase 1: Concept (`コンセプト`)**: Verbalize purpose, audience, positioning, KPIs, and IA before any visual work.
-     2. **Phase 2: Rough Visuals (`ラフビジュアル`)**: Diverge into 5–6 orthogonal rough visual directions (roughly half mainstream/approachable, 1–2 bold/edgy) for user selection.
+     2. **Phase 2: Rough Visuals (`ラフビジュアル`)**: Diverge into 3–5 orthogonal rough visual directions (balancing approachable mainstream directions with bold/edgy alternatives) for user selection.
      3. **Phase 3: Style (`スタイル`)**: Lock the site/publication-wide visual system (global shell, 6-role color, typography, spacing rhythm, tone/copy, logo & SVG craft, UI 8-state visuals, motion physics).
      4. **Phase 4: Page Design (`ページデザイン`)**: Compose individual pages/spreads and produce procedural vectors, DataViz, illustrations, photography, and print prepress assets, with optional PNG visual self-check.
-     5. **Phase 5: Export (`Export`)**: Export the approved deliverables into the host repository's actual structure and tech stack.
+     5. **Phase 5: Design System & Export (`Export`)**: By default, build a scale-adaptive, multi-page HTML Design System (with `data-ds-*` / `aria-*` LLM markers, stack-adapted `<code>` snippets defaulting to inline-`<style>` HTML, and Phase 3 comp attached); optionally export directly into the host repository.
 3. **Pure Design Scope (Framework-Agnostic)**
    - Focuses strictly on design principles, mathematical invariants, and language-agnostic drawing pseudocode—excluding engineering/implementation plumbing (such as token-build pipelines or framework code).
 4. **Convention over Configuration (CoC)**
@@ -49,10 +49,12 @@ npx skills add onfi/design-simodake-work
 
 ## 5-Phase Workflow (`references/`)
 
-- **`00-aesthetics/`** *(Cross-Phase)* — Mathematical & cognitive foundations of beauty: Birkhoff & Rigau–Feixas–Sbert ($M = O/C$), Berlyne–Wundt complexity curve, Schmidhuber compression progress, Ngo 14 interface measures, $G^2$ curvature & Gaussian visual mass
-- **`00-layout-primitives/`** *(Cross-Phase)* — Intrinsic inter-component composition primitives (*Every Layout*, *Intrinsic Web Design*, *OOCSS Media Object*): `Stack`, `Box`, `Center`, `Cluster`, `Sidebar`, `Switcher`, `Grid`, `Reel`, `Cover`, `Frame`, `Imposter`, `Icon`
-1. **`01-inception-and-strategy/`** — Discovery (CoC baselines), requirements definition, Mark & Pearson Brand Archetypes (`brand-archetypes/`), Web/Print project archetypes, HEART/GSM KPIs, IA topology, Phase 1 rubric
+- **`00-aesthetics/`** *(Cross-Phase)* — Mathematical & cognitive foundations of beauty: Birkhoff & Rigau–Feixas–Sbert ($M = O/C$), Berlyne–Wundt complexity curve, Schmidhuber compression progress, Ngo 14 interface measures, $G^2$ curvature & Gaussian visual mass, Gestalt grouping, perceptual color harmony, kinematic motion
+- **`00-layout-primitives/`** *(Cross-Phase)* — Intrinsic inter-component composition primitives (*Every Layout*, *Intrinsic Web Design*, *OOCSS Media Object*): `Stack`, `Box`, `Center`, `Cluster`, `Sidebar`, `Switcher`, `Media Object`, `Grid`, `Reel`, `Cover`, `Frame`, `Imposter`, `Icon`, `Pancake Stack`, `RAM Grid`, `Holy Grail`, `Tategaki Vertical Flow`, `Aspect Ratio Lock Box`, `Scroll Snap Track`, `Subgrid Aligned Shelf`
+1. **`01-inception-and-strategy/`** — Discovery (CoC baselines), requirements definition, Brand Archetypes (`brand-archetypes/`), Web/Print project archetypes, HEART/GSM KPIs, IA topology, Phase 1 rubric
 2. **`02-rough-visual-competition/`** — 3–5 orthogonal rough Style Tiles across representative aesthetic styles (`styles/`), MCDM trade-off scoring, Phase 2 rubric
-3. **`03-detailed-style-definition/`** — Global Shell, 4/8pt & Modulor spatial rhythm, Color Systems (`color-systems/`), Typography Systems (`typography/`), Tone & Copy (`tone-and-copy/`), Logo Archetypes (`logos/`), UI Components (`components/`), Motion Physics, Phase 3 rubric
-4. **`04-page-and-asset-production/`** — Layout Archetypes (`layouts/`), Page Blueprints, Procedural Vectors & SVG Filters (`vectors/`), DataViz (`dataviz/`), Illustrations (`illustrations/`), Photography & PDF/X-4 Prepress (`photography/`), Phase 4 rubric
-5. **`05-export/`** — Repository-adaptive final export protocol (`export-to-repository.md`)
+3. **`03-detailed-style-definition/`** — Global Shell, Spacing & Grid Systems (`spacing-and-grid-systems/`), Surfaces & Elevation (`surfaces-and-elevation/`), Color Systems (`color-systems/`), Typography Systems (`typography/`), Tone & Copy (`tone-and-copy/`), Logo Archetypes (`logos/`), UI Components (`components/`), Motion Physics, Phase 3 rubric
+4. **`04-page-and-asset-production/`** — Layout Archetypes (`layouts/`), Visual Emphasis (`emphasis/`), Section & UI Recipes (`ui-recipes/`), Motion & Interaction (`motion-and-interaction/`), Procedural Vectors & SVG Filters (`vectors/`), DataViz (`dataviz/`), Illustrations (`illustrations/`), Media & PDF/X-4 Prepress (`media/`), Phase 4 rubric
+5. **`05-export/`** — Default multi-page HTML Design System construction (`design-system-framework.md`, `design-system-parts/`) + optional repository-adaptive export (`export-to-repository.md`)
+
+See [ROADMAP.md](ROADMAP.md) for the milestone history.

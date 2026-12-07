@@ -1,18 +1,20 @@
 ---
-name: web-design
+name: design-simodake-work
 description: >
-  Comprehensive, 4-phase, phase-gated design skill for both Web/Digital and Print/Brand projects.
-  Progresses from abstract verbalization (Phase 1: Inception & Strategy) to rough visual competition
-  (Phase 2: 3-5 divergent concepts), detailed site-wide style definition (Phase 3), and page & asset
-  production (Phase 4). Grounded in Double Diamond, Style Tiles, Material 3, IBM Carbon, PURE,
-  KLM/GOMS, HEART, SUS/UMUX-Lite, WCAG 2.2, APCA, and Core Web Vitals.
+  Comprehensive, 5-phase, phase-gated design skill for both Web/Digital and Print/Brand projects.
+  Progresses from abstract verbalization (Phase 1: Concept), rough visual competition (Phase 2: 3-5
+  divergent concepts), detailed site-wide style definition (Phase 3: Style), page & asset production
+  (Phase 4: Page Design), and repository-adaptive export (Phase 5: Export). Grounded in Double
+  Diamond, Style Tiles, PURE, KLM/GOMS, HEART, SUS/UMUX-Lite, WCAG 2.2, APCA, and Core Web Vitals.
 ---
 
 # Web & Print Design Skill
 
 ## Execution Protocol (5-Phase Gates)
 
-- **Phases**: **Phase 1: Concept (コンセプト)** $\rightarrow$ **Phase 2: Rough Visuals (ラフビジュアル: 5–6 proposals)** $\rightarrow$ **Phase 3: Style (スタイル)** $\rightarrow$ **Phase 4: Page Design (ページデザイン)** $\rightarrow$ **Phase 5: Export**.
+- **Phases**: **Phase 1: Concept (コンセプト)** $\rightarrow$ **Phase 2: Rough Visuals (ラフビジュアル: 3–5 proposals)** $\rightarrow$ **Phase 3: Style (スタイル)** $\rightarrow$ **Phase 4: Page Design (ページデザイン)** $\rightarrow$ **Phase 5: Export**.
+- **Copyright & Trademark Hygiene**: Define and pitch every visual direction, surface, typography, and component using **generalized design terminology**—never use commercial brand names or "Brand-X style / 〇〇風" phrasing.
+- **Frameless-First Containment**: Separate content groups by whitespace, typography, and full-bleed tonal bands by default; avoid wrapping every section in card borders.
 - **Default Conventions (Never Ask—Apply Automatically)**:
   - **Web**: Mobile-first RWD, WCAG 2.2 AA & APCA ($|L^c| \ge 75$ body / $\ge 45$ UI), Core Web Vitals Good ($\text{LCP} \le 2.5\text{ s}$, $\text{INP} \le 200\text{ ms}$, $\text{CLS} \le 0.10$), full keyboard navigation, `reduced-motion` fallback.
   - **Print**: $3\text{ mm}$ bleed, $\ge 5\text{ mm}$ safe zone, $\ge 300\text{ ppi}$, CMYK $\text{TAC} \le 300\%$.
@@ -41,7 +43,7 @@ description: >
      - Clicking outside the dialog collapses it into a **tiny pin** near the annotated element (clicking the pin re-opens the note).
    - **Mandatory HTML Comment Provenance & Technique Recording**:
      - Document exact `references/...` files used and mathematical/programmatic parameters inside `<!-- ... -->`.
-     - Record target-scoped `directives` (`target`, `apply`, optional `selector`/`note`) in `.simodake-design/design-state.json` using `@<skill-relative-dir>(param=value, ...)` shorthands (e.g. `@references/02-rough-visual-competition/styles/neo-brutalism(border_px=3)`), `{ technique, params?, note? }` objects, or plain prose without `@`, and mirror applied techniques in `<!-- ... -->` provenance comments.
+     - Record target-scoped `directives` (`target`, `apply`, optional `selector`/`note`) in `.simodake-design/design-state.json` using `@<skill-relative-dir>(param=value, ...)` shorthands (e.g. `@references/02-rough-visual-competition/styles/neo-brutalism(border_px=3)`), `{ technique, params?, note? }` objects, or plain prose without `@`, and mirror applied techniques in `<!-- ... -->` provenance comments. **Never abbreviate `@references/` paths with `...` — always write the full skill-root-relative path.**
 6. **Hard Gate & Natural Review Flow**:
    - End every phase preview by telling the user they can **double-click any element** to leave a note, and asking **「レビューが終わったら教えてください」** (never "承認をお知らせください").
    - When the user replies, check feedback and explicitly ask whether to **revise & re-review** or **proceed to the next phase** before updating `.simodake-design/design-state.json`.
@@ -60,6 +62,7 @@ Compose components using intrinsic, container-aware primitives (*Every Layout*, 
 | **Grid / Reel / Cover** | Auto-wrapping matrix, scroll-snap strip, `100dvh` hero | $C = \max(1, \lfloor (W+g)/(W_{\min}+g) \rfloor)$ | [grid](references/00-layout-primitives/grid/index.md), [reel](references/00-layout-primitives/reel/index.md), [cover](references/00-layout-primitives/cover/index.md) |
 | **Frame / Imposter / Icon** | Aspect-ratio crop, bounded overlay, cap-height icon | $\text{CLS} = 0$; $g_{\text{micro}} \in [4, 8]\text{ px}$ | [frame](references/00-layout-primitives/frame/index.md), [imposter](references/00-layout-primitives/imposter/index.md), [icon](references/00-layout-primitives/icon/index.md) |
 | **Pancake / RAM / Holy Grail** | 3-row shell, `auto-fit` `minmax`, 3-col+header/footer | $H_{\text{main}} \ge H_{\text{shell}} - H_h - H_f$ | [pancake-stack](references/00-layout-primitives/pancake-stack/index.md), [ram-grid](references/00-layout-primitives/ram-grid/index.md), [holy-grail](references/00-layout-primitives/holy-grail/index.md) |
+| **Tategaki / Aspect Lock / Snap / Subgrid** | Vertical flow, CLS-zero box, snap rail, aligned card shelf | $H = W \cdot r_h/r_w$; $H_{\text{row},k} = \max h_{j,k}$ | [tategaki-vertical-flow](references/00-layout-primitives/tategaki-vertical-flow/index.md), [aspect-ratio-lock-box](references/00-layout-primitives/aspect-ratio-lock-box/index.md), [scroll-snap-track](references/00-layout-primitives/scroll-snap-track/index.md), [subgrid-aligned-shelf](references/00-layout-primitives/subgrid-aligned-shelf/index.md) |
 
 ---
 
@@ -72,17 +75,20 @@ Compose components using intrinsic, container-aware primitives (*Every Layout*, 
 | **Schmidhuber Compression Progress** | $-\frac{d}{dt}L_{\text{desc}} > 0$ ("aha" discovery) | Unified figure-ground / multi-layer meaning | [schmidhuber-compression-progress](references/00-aesthetics/schmidhuber-compression-progress/index.md) |
 | **Ngo 14 Interface Measures** | Balance, Equilibrium, Symmetry, Rhythm, etc. | Composite layout harmony $\ge 0.75$ | [ngo-interface-aesthetics-14-measures](references/00-aesthetics/ngo-interface-aesthetics-14-measures/index.md) |
 | **Curvature ($G^2$) & Gaussian Mass** | Lamé superellipse + $G_\sigma$ center of mass | $(\bar{x},\bar{y})$ within $\pm 3\%$ of $(0.50W, 0.485H)$ | [curvature-and-gaussian-visual-mass](references/00-aesthetics/curvature-and-gaussian-visual-mass/index.md) |
+| **Gestalt Grouping Quantitative** | Proximity decay + feature similarity | $d_{\text{inter}} \ge 2.0 \cdot d_{\text{intra}}$ | [gestalt-grouping-quantitative](references/00-aesthetics/gestalt-grouping-quantitative/index.md) |
+| **Color Harmony Geometry** | Perceptual OKLCH chords & $\Delta E_{\text{OK}}$ | Uniform chroma-lightness balance | [color-harmony-perceptual-geometry](references/00-aesthetics/color-harmony-perceptual-geometry/index.md) |
+| **Kinematic Motion Aesthetics** | Damped harmonic oscillator ($\zeta$) | $\zeta \approx 0.78$; duration $\le 420\text{ ms}$ | [kinematic-motion-aesthetics](references/00-aesthetics/kinematic-motion-aesthetics/index.md) |
 
 ---
 
-## 4-Phase Workflow Routing Table
+## 5-Phase Workflow Routing Table
 
 ### Phase 1: Inception & Strategy (`01-inception-and-strategy/`)
 *When to use: Abstract verbalization of purpose, target audience, JTBD, Brand Positioning, KPIs, and IA before any visual work.*
 - [discovery-and-competitive-audit.md](references/01-inception-and-strategy/discovery-and-competitive-audit.md) — CoC baselines, 2–3 question Discovery loop, Competitive Cliché Audit
 - [requirements-definition-techniques.md](references/01-inception-and-strategy/requirements-definition-techniques.md) — 5W1H, As-Is/To-Be, Constraint Matrix, JTBD, Value Proposition Canvas, MoSCoW
 - [design-state-schema.md](references/01-inception-and-strategy/design-state-schema.md) — JSON Schema (Draft 2020-12) for `.simodake-design/design-state.json`
-- [brand-positioning-and-archetypes.md](references/01-inception-and-strategy/brand-positioning-and-archetypes.md) — Index to Brand Archetypes (`brand-archetypes/*.md`) & 4-axis Tone Slider
+- [brand-positioning-and-archetypes.md](references/01-inception-and-strategy/brand-positioning-and-archetypes.md) — Index to Brand Archetypes (`brand-archetypes/*/index.md`) & 4-axis Tone Slider
 - [project-archetypes-and-kpis.md](references/01-inception-and-strategy/project-archetypes-and-kpis.md) — Web & Print project archetypes, HEART/GSM KPI mapping
 - [cognitive-and-motor-laws.md](references/01-inception-and-strategy/cognitive-and-motor-laws.md) — Fitts's (MacKenzie Shannon), Hick-Hyman, Cowan (4 chunks), Tesler's, Jakob's Laws & Doherty/Nielsen thresholds
 - [user-mental-models-and-ia.md](references/01-inception-and-strategy/user-mental-models-and-ia.md) — IA topologies & breadth/depth bounds
@@ -90,36 +96,41 @@ Compose components using intrinsic, container-aware primitives (*Every Layout*, 
 
 ### Phase 2: Rough Visual Competition (`02-rough-visual-competition/`)
 *When to use: Diverging into 3–5 rough, orthogonal visual directions (theme, mood, rough palette/type feel) for user selection.*
-- [visual-direction-archetypes.md](references/02-rough-visual-competition/visual-direction-archetypes.md) — Index to representative Visual Styles (`styles/*.md`) & 8D Style Vector $\vec{V}$
-- [multi-concept-divergence-protocol.md](references/02-rough-visual-competition/multi-concept-divergence-protocol.md) — Cross-family orthogonality rules for 3–5 rough concepts
+- [visual-direction-archetypes.md](references/02-rough-visual-competition/visual-direction-archetypes.md) — Index to representative Visual Styles (`styles/*/index.md`) & 8D Style Vector $\vec{V}$
+- [multi-concept-divergence-protocol.md](references/02-rough-visual-competition/multi-concept-divergence-protocol.md) — Single-round 3–5 proposals with Progressive Randomness Ramp (Proposal 1 = 100% LLM-curated $\rightarrow$ Proposals 2–5 increasing mechanical lottery across the 6 layers: Style × Containment [70% Frameless] × Density × Color × Layout × Typography), excluding `shownStyles`
 - [concept-scoring-and-tradeoff-matrix.md](references/02-rough-visual-competition/concept-scoring-and-tradeoff-matrix.md) — Weighted MCDM trade-off comparison for user selection
 - [phase-2-evaluation-rubric.md](references/02-rough-visual-competition/phase-2-evaluation-rubric.md) — Silent internal gate rubric (Phase 2)
 
 ### Phase 3: Detailed Style Definition (`03-detailed-style-definition/`)
 *When to use: Turning the selected rough direction into a precise, site/publication-wide visual style (6-role color, typography scale, spacing rhythm, tone/copy, global shell, logo, UI component states, and motion physics).*
 - [global-shell-and-framing.md](references/03-detailed-style-definition/global-shell-and-framing.md) — Web Header/Footer archetypes & Print Master Page framing
-- [spatial-rhythm-and-whitespace.md](references/03-detailed-style-definition/spatial-rhythm-and-whitespace.md) — 4/8pt sub-grid, IBM Carbon/M3 scale, Fibonacci/Modulor, containment invariant
+- [spatial-rhythm-and-whitespace.md](references/03-detailed-style-definition/spatial-rhythm-and-whitespace.md) — Index to Spacing & Grid Systems (`spacing-and-grid-systems/*/index.md`), 4/8pt sub-grid, dual-tier scale, Fibonacci/Modulor, containment invariant
+- [surfaces-and-elevation-archetypes.md](references/03-detailed-style-definition/surfaces-and-elevation-archetypes.md) — Index to Surfaces & Elevation (`surfaces-and-elevation/*/index.md`), hairlines, shadows, glass, tactile grain, concentric radii
 - [responsive-and-fluid-geometry.md](references/03-detailed-style-definition/responsive-and-fluid-geometry.md) — Breakpoints, zoom-safe `clamp(rem + vw)`, container queries, print trim/bleed/safe-zone
-- [color-spaces-and-archetypes.md](references/03-detailed-style-definition/color-spaces-and-archetypes.md) — Index to Color Systems (`color-systems/*.md`), 50–950 ramps, 6-role M3 architecture, WCAG & APCA
-- [typography-archetypes-and-scales.md](references/03-detailed-style-definition/typography-archetypes-and-scales.md) — Index to Typography Systems (`typography/*.md`), modular scale $f_n = f_0 \cdot r^n$, CJK typesetting
-- [copywriting-and-messaging-archetypes.md](references/03-detailed-style-definition/copywriting-and-messaging-archetypes.md) — Index to Tone & Copy guides (`tone-and-copy/*.md`), persuasion frameworks, microcopy, readability
-- [logo-archetypes-and-geometry.md](references/03-detailed-style-definition/logo-archetypes-and-geometry.md) — Index to Logo Archetypes (`logos/*.md`) + [image-to-polygon-svg-workflow.md](references/03-detailed-style-definition/logos/image-to-polygon-svg-workflow.md) (end-to-end SVG logo pipeline)
-- [ui-component-archetypes-and-states.md](references/03-detailed-style-definition/ui-component-archetypes-and-states.md) — Index to UI Component families (`components/*.md`), 8-state FSM, WCAG 2.2 target size
-- [motion-and-physics-archetypes.md](references/03-detailed-style-definition/motion-and-physics-archetypes.md) — Apple Fluid spring physics ($\zeta$), MD3 emphasized easing, `reduced-motion` safety
+- [color-spaces-and-archetypes.md](references/03-detailed-style-definition/color-spaces-and-archetypes.md) — Index to Color Systems (`color-systems/*/index.md`), 50–950 ramps, 6-role semantic architecture, WCAG & APCA
+- [color-palette-catalog.md](references/03-detailed-style-definition/color-palette-catalog.md) — 48-Palette Catalog (8 families × 6) + Procedural OKLCH Seed-Hue Lottery
+- [typography-archetypes-and-scales.md](references/03-detailed-style-definition/typography-archetypes-and-scales.md) — Index to Typography Systems (`typography/*/index.md`), modular scale $f_n = f_0 \cdot r^n$, CJK typesetting
+- [copywriting-and-messaging-archetypes.md](references/03-detailed-style-definition/copywriting-and-messaging-archetypes.md) — Index to Tone & Copy guides (`tone-and-copy/*/index.md`), persuasion frameworks, microcopy, readability
+- [logo-archetypes-and-geometry.md](references/03-detailed-style-definition/logo-archetypes-and-geometry.md) — Index to Logo Archetypes (`logos/*/index.md`) + [image-to-polygon-svg-workflow.md](references/03-detailed-style-definition/logos/image-to-polygon-svg-workflow.md) (end-to-end SVG logo pipeline)
+- [ui-component-archetypes-and-states.md](references/03-detailed-style-definition/ui-component-archetypes-and-states.md) — Index to UI Component specs (`components/*/index.md`), 8-state FSM, WCAG 2.2 target size
+- [motion-and-physics-archetypes.md](references/03-detailed-style-definition/motion-and-physics-archetypes.md) — Damped spring physics ($\zeta$), emphasized easing, `reduced-motion` safety
 - [phase-3-evaluation-rubric.md](references/03-detailed-style-definition/phase-3-evaluation-rubric.md) — Silent internal gate rubric (Phase 3: WCAG 2.2 & APCA, 6-role color, 8-state FSM, motion)
 
 ### Phase 4: Page & Asset Production (`04-page-and-asset-production/`)
 *When to use: Composing individual pages/spreads with concrete UI part recipes, visual emphasis techniques, copy/line-break sizing, procedural vectors/SVG filters, DataViz/cohort tables, illustrations, and local/external/LLM-generated media.*
-- [layout-archetypes.md](references/04-page-and-asset-production/layout-archetypes.md) — Index to representative Web & Print layouts (`layouts/*.md`)
-- [visual-emphasis-techniques.md](references/04-page-and-asset-production/visual-emphasis-techniques.md) — Index to visual emphasis techniques (`emphasis/*.md`: spotlights, badges/ribbons, marker/gaze highlights)
-- [section-and-ui-recipes.md](references/04-page-and-asset-production/section-and-ui-recipes.md) — Index to concrete section & app UI recipes (`ui-recipes/*.md`: Hero, Pricing, Comparison, FAQ, Stepper, `Cmd+K`, KPI/Empty)
+- [layout-archetypes.md](references/04-page-and-asset-production/layout-archetypes.md) — Index to representative Web & Print layouts (`layouts/*/index.md`)
+- [layout-skeleton-catalog.md](references/04-page-and-asset-production/layout-skeleton-catalog.md) — 32-Skeleton Family Catalog (8 families × 4) + Random-Seed Mathematical Layout Synthesis
+- [visual-emphasis-techniques.md](references/04-page-and-asset-production/visual-emphasis-techniques.md) — Index to visual emphasis techniques (`emphasis/*/index.md`: spotlights, badges/ribbons, marker/gaze highlights)
+- [section-and-ui-recipes.md](references/04-page-and-asset-production/section-and-ui-recipes.md) — Index to concrete section & app UI recipes (`ui-recipes/*/index.md`: Hero, Pricing, Comparison, FAQ, Stepper, `Cmd+K`, KPI/Empty)
+- [motion-and-interaction-recipes.md](references/04-page-and-asset-production/motion-and-interaction-recipes.md) — Index to motion & interaction recipes (`motion-and-interaction/*/index.md`: parallax, scroll-scrub, view transitions, springs)
 - [copy-sizing-and-line-breaks.md](references/04-page-and-asset-production/copy-sizing-and-line-breaks.md) — Slot character budgets, Japanese *bunsetsu* (BudouX/JLREQ) line breaks, font-size slot mapping
-- [vector-and-procedural-assets.md](references/04-page-and-asset-production/vector-and-procedural-assets.md) — SVG vs. WebP/PNG decision matrix + Index to procedural vector & SVG filter patterns (`vectors/*.md`)
-- [data-visualization-archetypes.md](references/04-page-and-asset-production/data-visualization-archetypes.md) — Index to DataViz charts & Cohort Retention matrices (`dataviz/*.md`: FT Visual Vocabulary, Cleveland–McGill, Tufte, ColorBrewer)
-- [illustration-archetypes.md](references/04-page-and-asset-production/illustration-archetypes.md) — Index to Illustration styles (`illustrations/*.md`)
-- [image-sourcing-licensing-and-generation.md](references/04-page-and-asset-production/image-sourcing-licensing-and-generation.md) — Index to local/external licensing checks, Favicons/OGP, PDF/X-4 prepress, and `image-generator` briefs (`media/*.md`)
+- [vector-and-procedural-assets.md](references/04-page-and-asset-production/vector-and-procedural-assets.md) — SVG vs. WebP/PNG decision matrix + Index to procedural vector & SVG filter patterns (`vectors/*/index.md`)
+- [data-visualization-archetypes.md](references/04-page-and-asset-production/data-visualization-archetypes.md) — Index to DataViz charts & Cohort Retention matrices (`dataviz/*/index.md`: perceptual encoding, Cleveland–McGill, Tufte, colorblind-safe palettes)
+- [illustration-archetypes.md](references/04-page-and-asset-production/illustration-archetypes.md) — Index to Illustration styles (`illustrations/*/index.md`)
+- [image-sourcing-licensing-and-generation.md](references/04-page-and-asset-production/image-sourcing-licensing-and-generation.md) — Index to local/external licensing checks, Favicons/OGP, PDF/X-4 prepress, and `image-generator` briefs (`media/*/index.md`)
 - [phase-4-evaluation-rubric.md](references/04-page-and-asset-production/phase-4-evaluation-rubric.md) — Silent internal gate rubric (Phase 4: PURE, KLM, CWV, PDF/X-4, Licensing, SUS/UMUX-Lite, Kohavi A/B & SRM)
 
-### Phase 5: Export (`05-export/`)
-*When to use: Exporting approved Phase 4 pages and assets into the host repository's actual structure and tech stack.*
-- [export-to-repository.md](references/05-export/export-to-repository.md) — Adaptive repository export, local beacon stripping, and link/asset verification
+### Phase 5: Design System & Export (`05-export/`)
+*When to use: **Default** = build a scale-adaptive, multi-page HTML Design System (with `data-ds-*` / `aria-*` LLM markers, stack-adapted `<code>` snippets defaulting to inline-`<style>` HTML, and Phase 3 comp attached; ask output directory or default to `.simodake-design/design-system/<session-slug>/`). **Optional** = apply approved Phase 4 pages directly to the host repository.*
+- [design-system-framework.md](references/05-export/design-system-framework.md) — Default HTML Design System architecture, scale-adaptive multi-page layout, LLM semantic markers (`design-system-parts/*/index.md`)
+- [export-to-repository.md](references/05-export/export-to-repository.md) — Optional direct repository export, local beacon stripping, and link/asset verification

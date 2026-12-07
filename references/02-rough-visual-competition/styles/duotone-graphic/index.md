@@ -1,0 +1,31 @@
+# Style Deep-Dive: Duotone Graphic
+
+`@references/02-rough-visual-competition/styles/duotone-graphic(contrast_floor=75, radius_scale=1.0)`
+
+## Intent & Definition
+- **8D Vector $\vec{V}$**: `(Whitespace: 0.35, Radius: 4px, Border: 1px, Shadow: 0, Chroma: 0.22, TypeRatio: 1.333, Media: 0.55, Motion: 0.25)`
+- **Color Mapping**: Given normalized image luminance $Y \in [0, 1]$, map $\text{Color}(Y) = \text{lerp}_{\text{OKLCH}}(\text{ShadowPole},\ \text{HighlightPole},\ Y)$.
+- **Pole Bounds**: Keep shadow pole $L \le 0.22$ and highlight pole $L \ge 0.78$ so imagery retains crisp tonal punch.
+
+- Pair duotone imagery with bold display sans or condensed grotesque headings set cleanly over solid/duotone regions.
+- Never apply duotone to e-commerce product photos where true-to-life color accuracy is required.
+
+## Parameters
+| Parameter | Type / Unit | Valid Range | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
+| `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
+
+## Formula & Procedural Algorithm
+```text
+function render_duotone_image(pixels, shadow_oklch, highlight_oklch):
+  assert shadow_oklch.L <= 0.22 and highlight_oklch.L >= 0.78
+  for px in pixels:
+    Y = 0.2126 * px.R + 0.7152 * px.G + 0.0722 * px.B
+    px.out = lerp_oklch(shadow_oklch, highlight_oklch, Y)
+```
+- **Contrast Rule**: Place headlines over solid/low-frequency regions where APCA $|L^c| \ge 75$ is guaranteed.
+
+## Grounded References & Standards
+- **Björn Ottosson (2020)**, *Oklab / OKLCH* perceptual luminance interpolation.
+- **Andrew Somers / Myndex**, *APCA* ($|L^c| \ge 75$ text-over-duotone).

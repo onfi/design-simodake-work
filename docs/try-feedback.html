@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+  Provenance:
+  - Phase: Phase 4 (Page & Asset Production — Interactive Double-Click Experience Page)
+  - Locked Style: Concept D2 (Persimmon & Cobalt Glass) + Logo 06 (Modern Kaki Emblem)
+  - Techniques applied:
+    - @references/02-rough-visual-competition/styles/glassmorphism(contrast_floor=75, radius_scale=1.0)
+    - @references/03-detailed-style-definition/color-systems/complementary-split(contrast_floor=75, scale_factor=1.0)
+-->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ビジュアル指示 — design.simodake.work</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #171e36;
+      --muted: #3b4463;
+      --persimmon: #ea580c;
+      --persimmon-deep: #c2410c;
+      --cobalt: #1d4ed8;
+      --cream: #fffcf7;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.90);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: "Inter", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 14% 16%, #fdba74 0%, transparent 42%),
+        radial-gradient(circle at 86% 20%, #93c5fd 0%, transparent 42%),
+        radial-gradient(circle at 50% 86%, #fecdd3 0%, transparent 48%),
+        var(--cream);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 72px; }
+    .stack > * + * { margin-top: 24px; }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(23, 30, 54, 0.06);
+      padding: 24px;
+    }
+    header { padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); text-decoration: none; }
+    .eyebrow { font-size: 12px; font-weight: 700; color: var(--persimmon-deep); letter-spacing: 0.08em; }
+    .sandbox {
+      border: 2px dashed rgba(29, 78, 216, 0.35);
+      border-radius: 16px;
+      padding: 26px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+    .demo-btn {
+      min-height: 44px; padding: 0 20px; border-radius: 10px; border: none;
+      background: var(--persimmon-deep); color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .demo-card { background: #fff; border: 1px solid rgba(23, 30, 54, 0.1); border-radius: 12px; padding: 16px; }
+    .log-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .log-item {
+      background: #fff; border-left: 4px solid var(--cobalt); border-radius: 8px; padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(23, 30, 54, 0.05);
+    }
+    .log-sel { font-family: ui-monospace, monospace; font-size: 12px; color: var(--cobalt); }
+    .dbl-highlight { outline: 3px solid var(--cobalt) !important; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap stack">
+    <header class="glass">
+      <a class="brand" href="index.html">
+        <img src="logo.svg" alt="" width="26" height="26" style="display:block;">
+        <span>design.simodake.work</span>
+      </a>
+      <a href="index.html" style="color:var(--cobalt); font-weight:700; text-decoration:none; font-size:0.9rem;">← トップページへ戻る</a>
+    </header>
+
+    <section class="glass">
+      <div class="eyebrow">VISUAL FEEDBACK</div>
+      <h1 style="margin:6px 0 8px; font-size:clamp(1.6rem, 3vw, 2.2rem); line-height:1.3; word-break:keep-all; overflow-wrap:anywhere;">気になるパーツをダブルクリックして、<br>そのまま修正メモを送ってみよう。</h1>
+      <p style="margin:0; color:var(--muted);">制作途中のプレビュー画面で要素をダブルクリックすると、その場所をピンポイントで指定してAIに修正メモを送れます。</p>
+    </section>
+
+    <section class="glass">
+      <div class="sandbox" id="demo-canvas">
+        <div class="eyebrow" style="color:var(--cobalt);">SAMPLE PREVIEW CANVAS</div>
+        <h2 style="margin:6px 0 8px;">もう少し温かみのある見出しにしたい</h2>
+        <p style="margin:0 0 14px; color:var(--muted);">下のボタンやカードなど、どこでもダブルクリックして試せます。</p>
+        <button class="demo-btn" type="button">今すぐはじめる</button>
+        <div class="demo-grid">
+          <div class="demo-card"><strong>カード A</strong><p style="margin:6px 0 0; font-size:0.88rem; color:var(--muted);">「ここの余白をもう少し広げたい」</p></div>
+          <div class="demo-card"><strong>カード B</strong><p style="margin:6px 0 0; font-size:0.88rem; color:var(--muted);">「この見出しの色を柿色に変えたい」</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2 style="margin:0 0 6px; font-size:1.1rem;">AIに届いた修正メモ（リアルタイム体験ログ）</h2>
+      <p style="margin:0; font-size:0.88rem; color:var(--muted);">ダブルクリックして送信したメモがここに記録されます。</p>
+      <div class="log-list" id="feedback-log">
+        <div class="log-item">
+          <div class="log-sel">#demo-canvas &gt; h2</div>
+          <div style="margin-top:4px; font-size:0.92rem;">例：もう少し親しみやすい表現に変えてください</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      let pop = null;
+      let activeEl = null;
+      const log = document.getElementById('feedback-log');
+
+      function cssSelector(el) {
+        if (el.id) return '#' + el.id;
+        const parts = []; let cur = el;
+        while (cur && cur.nodeType === 1 && cur.tagName.toLowerCase() !== 'html') {
+          let sel = cur.tagName.toLowerCase();
+          if (cur.id) { parts.unshift('#' + cur.id); break; }
+          const cls = (cur.className && typeof cur.className === 'string') ? cur.className.trim().split(/\s+/)[0] : '';
+          if (cls) sel += '.' + cls;
+          parts.unshift(sel); cur = cur.parentElement;
+        }
+        return parts.join(' > ');
+      }
+
+      document.addEventListener('dblclick', function (e) {
+        if (pop && pop.contains(e.target)) return;
+        if (pop) pop.remove();
+        if (activeEl) activeEl.classList.remove('dbl-highlight');
+        activeEl = e.target;
+        activeEl.classList.add('dbl-highlight');
+
+        const selector = cssSelector(e.target);
+        pop = document.createElement('div');
+        pop.style.cssText = 'position:fixed;z-index:9999;background:#171e36;color:#fff;padding:10px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.22);font-size:12px;max-width:300px;';
+        pop.style.left = Math.min(e.clientX, window.innerWidth - 320) + 'px';
+        pop.style.top = Math.min(e.clientY, window.innerHeight - 140) + 'px';
+        const title = document.createElement('div'); title.textContent = 'Note on: ' + selector;
+        title.style.cssText = 'font-family:monospace;font-size:11px;opacity:0.8;margin-bottom:6px;word-break:break-all;';
+        const ta = document.createElement('textarea'); ta.rows = 2; ta.placeholder = '修正メモを入力...';
+        ta.style.cssText = 'width:100%;box-sizing:border-box;border-radius:6px;border:none;padding:6px;font-size:12px;';
+        const btn = document.createElement('button'); btn.textContent = '送信';
+        btn.style.cssText = 'margin-top:6px;padding:4px 10px;border:none;border-radius:6px;background:#ea580c;color:#fff;cursor:pointer;font-size:12px;';
+        btn.onclick = function () {
+          const note = ta.value.trim();
+          if (note) {
+            fetch('/__feedback?' + new URLSearchParams({ phase: 'phase4', variant: 'try-feedback', selector, note }), { keepalive: true }).catch(function () {});
+            const item = document.createElement('div');
+            item.className = 'log-item';
+            item.innerHTML = '<div class="log-sel"></div><div style="margin-top:4px;font-size:0.92rem;"></div>';
+            item.querySelector('.log-sel').textContent = selector;
+            item.querySelectorAll('div')[1].textContent = note;
+            log.prepend(item);
+          }
+          if (activeEl) activeEl.classList.remove('dbl-highlight');
+          pop.remove(); pop = null;
+        };
+        pop.append(title, ta, btn); document.body.appendChild(pop); ta.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
