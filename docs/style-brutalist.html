@@ -1,305 +1,163 @@
 <!DOCTYPE html>
 <!--
   Provenance:
-  - Phase: Phase 4 (04. 手触り × ネオブルータリズム)
-  - Techniques applied: @references/02-rough-visual-competition/styles/neo-brutalism, @references/04-page-and-asset-production/emphasis/badges-ribbons-and-callouts
+  - Phase: Phase 4 (04. 前衛 × 斜めケーキ分割 — Γ_diag + Photomontage + G⊥T)
+  - Palette: Acid Yellow & Pitch Black (oklch(0.91 0.17 102) / oklch(0.12 0.005 0) / oklch(0.52 0.22 28))
+  - Techniques applied:
+    @references/00-aesthetics/canvas-partition-hierarchy
+    @references/00-aesthetics/face-capacity-and-content-packing
+    @references/00-aesthetics/geometry-typography-coupling
+    @references/04-page-and-asset-production/layouts/diagonal-poster-agitation-layout
 -->
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>design.simodake.work — 04. 手触り × ネオブルータリズム</title>
+  <title>design.simodake.work — 04. 前衛 × 斜めケーキ分割</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
-    
-          :root { --ink:#18181b; --muted:#27272a; --accent:#4f46e5; --sec:#ea580c; --radius:4px; }
-          body { background: #fffdf5; }
-          .surface { background: #ffffff; border: 2.5px solid #18181b; box-shadow: 5px 5px 0 #18181b; }
-          .hero.surface { background: #fde047; }
-          .cmd-bar { background:#fff; border:2.5px solid #18181b; box-shadow:3px 3px 0 #18181b; }
-          .chip { background:#fde047; color:#18181b; border:1.5px solid #18181b; font-weight:700; }
-        
+    :root {
+      --paper: oklch(0.91 0.17 102);
+      --tint: oklch(0.84 0.14 102);
+      --ink: oklch(0.12 0.005 0);
+      --on-dark: oklch(0.97 0.005 0);
+      --signal: oklch(0.52 0.22 28);
+    }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-      margin: 0; min-height: 100vh; color: var(--ink);
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
       font-family: "Inter", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      line-height: 1.68;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 80px; }
-    .stack > * + * { margin-top: 32px; }
-    .surface { border-radius: var(--radius); }
+    .page { max-width: 1200px; margin: 0 auto; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); background: var(--paper); }
     header {
-      padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-      position: sticky; top: 14px; z-index: 50;
+      position: relative; z-index: 6;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      padding: 14px 28px; border-bottom: 4px solid var(--ink); background: var(--paper);
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
-    nav { display: flex; gap: 20px; align-items: center; font-size: 0.9rem; font-weight: 600; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--accent); }
-    .hero { padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: center; }
-    .eyebrow { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
-    h1 { margin: 10px 0 14px; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.22; letter-spacing: -0.02em; }
-    .lead { margin: 0 0 22px; color: var(--muted); font-size: 1rem; max-width: 44ch; }
-    .cmd-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-radius: var(--radius); padding: 8px 8px 8px 16px; }
-    .cmd-bar code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-    .btn {
-      min-height: 44px; padding: 0 18px; border-radius: calc(var(--radius) * 0.6 + 2px); font-weight: 700; font-size: 0.88rem;
-      border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none; transition: transform 0.2s ease;
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .meta-tag { font-family: ui-monospace, monospace; font-weight: 900; font-size: 0.78rem; color: var(--signal); }
+
+    .stage-1 { position: relative; width: 100%; height: 780px; overflow: hidden; border-bottom: 4px solid var(--ink); }
+    .cuts-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+    .face-f1 { position: absolute; left: 36px; top: 34px; max-width: 480px; z-index: 3; }
+    .face-f1 .kicker { font-family: ui-monospace, monospace; font-size: 0.82rem; font-weight: 900; color: var(--signal); }
+    .face-f1 p { margin: 8px 0 0; font-size: 0.96rem; font-weight: 700; }
+
+    .face-fmain { position: absolute; left: 36px; top: 285px; width: 430px; z-index: 3; color: var(--on-dark); }
+    .face-fmain h1 {
+      margin: 0 0 36px; font-size: 2.45rem; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
+      transform: rotate(10deg); transform-origin: left center;
     }
-    .btn-pri { background: var(--accent); color: #fff; }
-    .btn-pri.copied { background: #0f766e; }
-    .btn-sec { background: var(--sec); color: #fff; }
-    .terminal {
-      background: #171e36; color: #f8fafc; border-radius: 14px; padding: 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.65;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22); min-height: 240px; display: flex; flex-direction: column; justify-content: space-between;
+    .face-fmain .lead { margin: 0 0 18px; font-size: 0.92rem; font-weight: 700; max-width: 31ch; }
+    .cmd-naked { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cmd-naked code { font-family: ui-monospace, monospace; font-size: 0.84rem; font-weight: 900; color: var(--on-dark); border-bottom: 3px solid var(--paper); padding-bottom: 4px; }
+    .btn { min-height: 44px; padding: 0 20px; border: none; background: var(--paper); color: var(--ink); font-weight: 900; cursor: pointer; }
+
+    .face-f3 { position: absolute; right: 40px; bottom: 40px; width: 430px; z-index: 3; display: grid; gap: 14px; }
+    .cap-row strong { display: block; font-size: 0.96rem; font-weight: 900; color: var(--signal); }
+    .cap-row span { display: block; font-size: 0.84rem; font-weight: 700; }
+
+    .styles-band { padding: 32px 28px; border-bottom: 3px solid var(--ink); background: var(--paper); }
+    .style-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+    .style-tile { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2px solid var(--ink); background: #fff; text-decoration: none; color: var(--ink); }
+    .style-tile.active { background: var(--ink); color: var(--paper); }
+    .swatch { height: 28px; border: 1px solid var(--ink); }
+    footer { padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.84rem; font-weight: 700; }
+    @media (max-width: 900px) {
+      .stage-1 { height: auto; min-height: 740px; padding: 24px 20px 44px; }
+      .face-f1, .face-fmain, .face-f3 { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; max-width: none; margin: 0 0 28px; }
+      .face-fmain { background: var(--ink); padding: 20px; }
+      .face-fmain h1 { transform: rotate(3deg); font-size: 2rem; }
     }
-    .term-dots { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .replay-btn { background: rgba(255,255,255,0.12); color: #e2e8f0; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; cursor: pointer; font-family: inherit; }
-    .enter-key { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #ea580c; color: #fff; font-size: 11px; font-weight: 700; margin-left: 6px; opacity: 0; transition: opacity 0.15s ease; }
-    .enter-key.show { opacity: 1; }
-    .section-head { margin-bottom: 18px; }
-    .section-head h2 { margin: 4px 0 6px; font-size: 1.45rem; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .phase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .phase-card { padding: 20px; }
-    .phase-num { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--accent); }
-    .phase-card h3 { margin: 6px 0 6px; font-size: 1.02rem; }
-    .phase-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    .style-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .style-tile {
-      padding: 20px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit;
-      position: relative; transition: transform 0.2s ease;
-    }
-    .style-tile:hover { transform: translateY(-2px); }
-    .style-tile.active { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .active-badge {
-      position: absolute; top: 14px; right: 14px; background: var(--accent); color: #fff;
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-    }
-    .swatch-preview { height: 54px; border-radius: 10px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 8px; border-radius: 6px; overflow-wrap: anywhere; }
-    .cta-banner { padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; gap: 24px; }
-    .dbl-demo-stage { position: relative; height: 170px; border-radius: 14px; background: rgba(255,255,255,0.78); border: 1px solid rgba(23,30,54,0.1); padding: 16px; overflow: hidden; }
-    .dbl-demo-card { background: #fff; color: #171e36; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; width: 68%; font-size: 12px; font-weight: 700; animation: demoHighlight 5.5s infinite; }
-    .dbl-demo-cursor { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); animation: demoCursor 5.5s infinite; }
-    .dbl-demo-ripple { position: absolute; left: 96px; top: 44px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--sec); opacity: 0; animation: demoRipple 5.5s infinite; }
-    .dbl-demo-pop { position: absolute; right: 14px; bottom: 14px; background: #171e36; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 11px; box-shadow: 0 8px 20px rgba(0,0,0,0.22); animation: demoPop 5.5s infinite; }
-    @keyframes demoCursor { 0%, 15% { left: 26px; top: 120px; transform: scale(1); } 32% { left: 100px; top: 48px; transform: scale(1); } 38% { transform: scale(0.8); } 44% { transform: scale(1); } 50% { transform: scale(0.8); } 56%, 100% { left: 100px; top: 48px; transform: scale(1); } }
-    @keyframes demoRipple { 0%, 38% { opacity: 0; transform: scale(0.5); } 46% { opacity: 1; transform: scale(1.2); } 60%, 100% { opacity: 0; transform: scale(1.8); } }
-    @keyframes demoHighlight { 0%, 40% { border-color: #cbd5e1; } 48%, 90% { border-color: var(--sec); box-shadow: 0 0 0 3px rgba(29,78,216,0.18); } 100% { border-color: #cbd5e1; } }
-    @keyframes demoPop { 0%, 52% { opacity: 0; transform: translateY(6px); } 62%, 90% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(6px); } }
-    @media (prefers-reduced-motion: reduce) { .dbl-demo-cursor, .dbl-demo-ripple, .dbl-demo-card, .dbl-demo-pop { animation: none !important; } .dbl-demo-pop { opacity: 1; } }
-    footer { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="wrap stack">
-    <header class="surface">
+  <div class="page">
+    <header>
       <a class="brand" href="index.html">
-        <img src="logo.svg" alt="" width="26" height="26" style="display:block;">
+        <img src="logo.svg" alt="" width="26" height="26">
         <span>design.simodake.work</span>
       </a>
-      <nav>
-        <a href="#flow">4フェーズ</a>
-        <a href="#styles">様々なスタイル適用</a>
-        <a href="try-feedback.html">ビジュアル指示</a>
-      </nav>
+      <span class="meta-tag">04 // AVANT-GARDE CAKE-CUT + PHOTOMONTAGE</span>
     </header>
 
-    <section class="surface hero">
-      <div>
-        <div class="eyebrow">AI DESIGN CO-CREATION SKILL</div>
-        <h1>軽やかに、心地よく、<br>AIとデザインを共創する。</h1>
-        <p class="lead">
-          プロンプト任せの一発生成ではなく、4つのフェーズと厳選された技法レシピ（<code>@references/&lt;phase&gt;/&lt;category&gt;/&lt;technique&gt;</code>）で、納得感のあるWebサイトを一緒につくるスキル。
-        </p>
-        <div class="cmd-bar">
+    <section class="stage-1">
+      <svg class="cuts-svg" viewBox="0 0 1200 780" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id="clip-f2">
+            <polygon points="816,0 1200,0 1200,562 636,382"/>
+          </clipPath>
+        </defs>
+        <polygon points="0,0 816,0 636,382 0,188" fill="oklch(0.91 0.17 102)"/>
+        <polygon points="816,0 1200,0 1200,562 636,382" fill="oklch(0.12 0.005 0)"/>
+        <image href="assets/constructivist_drafting_tools.jpg" x="590" y="-20" width="640" height="640"
+               preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-f2)" opacity="0.88"
+               style="filter: grayscale(100%) contrast(145%);"/>
+        <polygon points="0,188 636,382 408,780 0,780" fill="oklch(0.12 0.005 0)"/>
+        <polygon points="636,382 1200,562 1200,780 408,780" fill="oklch(0.84 0.14 102)"/>
+        <line x1="816" y1="0" x2="408" y2="780" stroke="oklch(0.52 0.22 28)" stroke-width="6"/>
+        <line x1="0" y1="188" x2="1200" y2="562" stroke="oklch(0.12 0.005 0)" stroke-width="6"/>
+      </svg>
+
+      <div class="face-f1">
+        <div class="kicker">04 // ACID YELLOW &amp; PITCH BLACK</div>
+        <p>境界から境界へ走るカット線とモノクロ写真、無枠タイポでWebの型を壊す前衛表現。</p>
+      </div>
+
+      <main class="face-fmain">
+        <h1>線分で切り分け、<br>Webを貫く。</h1>
+        <p class="lead">箱組みを捨て、境界から境界へ走るカット線とモノクロ写真、対話によるデザイン設計。</p>
+        <div class="cmd-naked">
           <code id="install-cmd">npx skills add onfi/design-simodake-work</code>
-          <button class="btn btn-pri" id="copy-btn" type="button">コピー</button>
+          <button class="btn" id="copy-btn" type="button">COPY</button>
         </div>
-      </div>
+      </main>
 
-      <div class="terminal" aria-label="ターミナル起動アニメーション">
-        <div>
-          <div class="term-dots">
-            <div class="dots"><span style="background:#f87171;"></span><span style="background:#fbbf24;"></span><span style="background:#34d399;"></span></div>
-            <button class="replay-btn" id="replay-term" type="button">Replay</button>
-          </div>
-          <div id="term-body"></div>
+      <aside class="face-f3">
+        <div class="cap-row">
+          <strong>01 // 面分割から始める</strong>
+          <span>4:3・16:9・モバイルをまず主面と補助面へ切り分けます。</span>
         </div>
-        <div style="font-size:11px; color:#94a3b8; margin-top:10px;">Claude Code / Cursor / Antigravity 対応</div>
-      </div>
+        <div class="cap-row">
+          <strong>02 // ダブルクリック注釈</strong>
+          <span>画面上のどの要素でもダブルクリックして細部を詰められます。<a href="try-feedback.html" style="color:var(--signal);">試す →</a></span>
+        </div>
+        <div class="cap-row">
+          <strong>03 // デザインシステム出力</strong>
+          <span>確定した配色・余白・ルールをHTML資産として書き出します。</span>
+        </div>
+      </aside>
     </section>
 
-    <section id="flow">
-      <div class="section-head">
-        <div class="eyebrow">4-PHASE WORKFLOW</div>
-        <h2>迷わず進められる4つのステップ</h2>
-        <p>抽象的な目的の整理から、実際のページ制作までを順番にすり合わせます。</p>
-      </div>
-      <div class="phase-grid">
-        <article class="surface phase-card"><div class="phase-num">PHASE 01</div><h3>コンセプト決め</h3><p>誰に何を届けるかを整理し、制作の軸を揃えます。</p></article>
-        <article class="surface phase-card"><div class="phase-num">PHASE 02</div><h3>ビジュアルの方向性決め</h3><p>異なるビジュアルの方向性を並べて、直感で選びます。</p></article>
-        <article class="surface phase-card"><div class="phase-num">PHASE 03</div><h3>デザインのテーマ設定</h3><p>サイト全体のトーンやロゴ、ボタンの振る舞いを整えます。</p></article>
-        <article class="surface phase-card"><div class="phase-num">PHASE 04</div><h3>ページ制作</h3><p>技法レシピを組み合わせて、実際のWebページを仕上げます。</p></article>
-      </div>
-    </section>
-
-    <section id="styles">
-      <div class="section-head">
-        <div class="eyebrow">STYLE SWITCHER</div>
-        <h2>様々なスタイル適用</h2>
-        <p>まったく同じページ構成のまま、選ぶ <code>@references/&lt;phase&gt;/&lt;category&gt;/&lt;technique&gt;</code> 技法を変えるだけでここまで印象が変わります。タイルをクリックして切り替えてみてください。</p>
-      </div>
+    <section class="styles-band" id="styles">
+      <div class="meta-tag">STYLE SAMPLES (6 VARIATIONS)</div>
       <div class="style-grid">
-        <a class="surface style-tile" href="index.html#styles"><div class="swatch-preview" style="background:radial-gradient(circle at 20% 20%,#fdba74,transparent 60%),radial-gradient(circle at 80% 80%,#93c5fd,transparent 60%),#fffcf7;border:1px solid rgba(255,255,255,0.9);"></div><h3 style="margin:0; font-size:1.02rem;">01. 光と透過 × 柿色ガラス</h3><p style="margin:0; font-size:0.86rem; color:var(--muted);">すりガラスと柔らかな背景グラデーションで、やさしい奥行きを作ります。</p><div class="chips"><span class="chip">@references/02-rough-visual-competition/styles/glassmorphism</span><span class="chip">@references/02-rough-visual-competition/styles/aurora-mesh-gradient</span></div></a>
-        <a class="surface style-tile" href="style-bento.html#styles"><div class="swatch-preview" style="background:#f3f4f6;border:2px solid #2563eb;"></div><h3 style="margin:0; font-size:1.02rem;">02. 構造 × モジュラー・ベントー</h3><p style="margin:0; font-size:0.86rem; color:var(--muted);">整理された白いカードと余白で、情報がひと目で伝わる構成にします。</p><div class="chips"><span class="chip">@references/02-rough-visual-competition/styles/bento-modular</span><span class="chip">@references/00-layout-primitives/grid</span></div></a>
-        <a class="surface style-tile" href="style-swiss.html#styles"><div class="swatch-preview" style="background:#ffffff;border:2px solid #111827;"></div><h3 style="margin:0; font-size:1.02rem;">03. 文字組 × スイス・グリッド</h3><p style="margin:0; font-size:0.86rem; color:var(--muted);">シャープな線と端正なグリッドで、明快で知的な読みやすさを出します。</p><div class="chips"><span class="chip">@references/02-rough-visual-competition/styles/swiss-international</span><span class="chip">@references/03-detailed-style-definition/typography/cjk-multilingual-typesetting</span></div></a>
-        <a class="surface style-tile active" href="style-brutalist.html#styles"><span class="active-badge">表示中</span><div class="swatch-preview" style="background:#fde047;border:2.5px solid #18181b;box-shadow:3px 3px 0 #18181b;"></div><h3 style="margin:0; font-size:1.02rem;">04. 手触り × ネオブルータリズム</h3><p style="margin:0; font-size:0.86rem; color:var(--muted);">太めの輪郭線とハードシャドウで、押したくなるポップな手触りを演出。</p><div class="chips"><span class="chip">@references/02-rough-visual-competition/styles/neo-brutalism</span><span class="chip">@references/04-page-and-asset-production/emphasis/badges-ribbons-and-callouts</span></div></a>
-        <a class="surface style-tile" href="style-editorial.html#styles"><div class="swatch-preview" style="background:#f9f7f2;border:1px solid #ded8cc;"></div><h3 style="margin:0; font-size:1.02rem;">05. 誌面 × エディトリアル</h3><p style="margin:0; font-size:0.86rem; color:var(--muted);">温かみのある紙面とセリフ体見出しで、雑誌のような品格を持たせます。</p><div class="chips"><span class="chip">@references/02-rough-visual-competition/styles/editorial-magazine</span><span class="chip">@references/00-layout-primitives/frame</span></div></a>
-        <a class="surface style-tile" href="style-dark.html#styles"><div class="swatch-preview" style="background:#0b0f19;border:1px solid rgba(255,255,255,0.22);"></div><h3 style="margin:0; font-size:1.02rem;">06. 静寂 × ダーク・ミニマル</h3><p style="margin:0; font-size:0.86rem; color:var(--muted);">落ち着いたダーク基調に柿色とスカイブルーを効かせた静かな表現。</p><div class="chips"><span class="chip">@references/02-rough-visual-competition/styles/minimalism</span><span class="chip">@references/03-detailed-style-definition/color-systems/dark-first-luminance</span></div></a>
+        <a class="style-tile" href="index.html#styles"><div class="swatch" style="background:radial-gradient(circle at 20% 20%,#fdba74,transparent 60%),#fffcf7;"></div><strong>01. 光と透過 × 柿色ガラス</strong></a>
+        <a class="style-tile" href="style-bento.html#styles"><div class="swatch" style="background:oklch(0.98 0.006 230);"></div><strong>02. 構造 × モジュラー・ベントー</strong></a>
+        <a class="style-tile" href="style-swiss.html#styles"><div class="swatch" style="background:oklch(0.96 0.02 88);"></div><strong>03. 文字組 × スイス・グリッド</strong></a>
+        <a class="style-tile active" href="style-brutalist.html#styles"><div class="swatch" style="background:oklch(0.52 0.22 28);"></div><strong>04. 前衛 × 斜めケーキ分割（表示中）</strong></a>
+        <a class="style-tile" href="style-editorial.html#styles"><div class="swatch" style="background:oklch(0.96 0.01 85);"></div><strong>05. 誌面 × エディトリアル帯</strong></a>
+        <a class="style-tile" href="style-dark.html#styles"><div class="swatch" style="background:oklch(0.12 0.015 255);"></div><strong>06. 放射 × サイバー・ネオン</strong></a>
       </div>
     </section>
 
-    <section class="surface cta-banner">
-      <div>
-        <div class="eyebrow">VISUAL FEEDBACK</div>
-        <h2 style="margin:4px 0 8px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere;">改善ポイントは、<br>画面を見ながらビジュアルで指示できる。</h2>
-        <p style="margin:0 0 18px; color:var(--muted);">長い文章で場所を説明しなくても、プレビュー上の気になるパーツをダブルクリックするだけで、AIにピンポイントで修正を伝えられます。</p>
-        <a class="btn btn-sec" href="try-feedback.html">ビジュアル指示を試してみる →</a>
-      </div>
-      <div class="dbl-demo-stage" aria-hidden="true">
-        <div class="dbl-demo-card">見出しのカード</div>
-        <div class="dbl-demo-ripple"></div>
-        <div class="dbl-demo-cursor"></div>
-        <div class="dbl-demo-pop">「ここ、もう少し明るく！」 <span style="color:#86efac; font-weight:700;">送信 ✓</span></div>
-      </div>
-    </section>
-
-    <footer class="surface">
-      <div class="brand">
-        <img src="logo.svg" alt="" width="26" height="26" style="display:block;">
-        <span>design.simodake.work</span>
-      </div>
+    <footer>
+      <div class="brand"><img src="logo.svg" alt="" width="24" height="24"><span>design.simodake.work</span></div>
       <span>任意の要素をダブルクリックしてメモを残せます</span>
     </footer>
   </div>
-
   <script>
     document.getElementById('copy-btn').addEventListener('click', function () {
       const btn = this;
-      const text = document.getElementById('install-cmd').textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
-      btn.textContent = 'コピーしました ✓';
-      btn.classList.add('copied');
-      setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1800);
+      navigator.clipboard?.writeText(document.getElementById('install-cmd').textContent).catch(function(){});
+      btn.textContent = 'COPIED';
+      setTimeout(function () { btn.textContent = 'COPY'; }, 1800);
     });
-
-    (function () {
-      const body = document.getElementById('term-body');
-      const replay = document.getElementById('replay-term');
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let timerIds = [];
-      function clearTimers() { timerIds.forEach(clearTimeout); timerIds = []; }
-      function renderStatic() {
-        body.innerHTML =
-          '<div><span style="color:#fdba74;">$</span> npx skills add onfi/design-simodake-work</div>' +
-          '<div style="color:#86efac;">✓ Installed design-simodake-work</div>' +
-          '<div style="margin-top:8px;"><span style="color:#93c5fd;">&gt;</span> /design-simodake-work <span class="enter-key show">Enter</span></div>' +
-          '<div style="color:#cbd5e1; margin-top:6px;">[Phase 1] コンセプト決め</div>' +
-          '<div style="color:#cbd5e1;">[Phase 2] ビジュアルの方向性決め</div>' +
-          '<div style="color:#cbd5e1;">[Phase 3] デザインのテーマ設定</div>' +
-          '<div style="color:#86efac;">[Phase 4] ページ制作 ✓</div>';
-      }
-      function runAnim() {
-        clearTimers();
-        if (reduced) { renderStatic(); return; }
-        body.innerHTML = '';
-        const l1 = document.createElement('div');
-        l1.innerHTML = '<span style="color:#fdba74;">$</span> <span id="t1"></span>';
-        body.appendChild(l1);
-        const cmd1 = 'npx skills add onfi/design-simodake-work';
-        let i = 0;
-        function type1() {
-          if (i <= cmd1.length) { document.getElementById('t1').textContent = cmd1.slice(0, i++); timerIds.push(setTimeout(type1, 24)); }
-          else { timerIds.push(setTimeout(step2, 240)); }
-        }
-        function step2() {
-          const ok1 = document.createElement('div'); ok1.style.color = '#86efac'; ok1.textContent = '✓ Installed design-simodake-work'; body.appendChild(ok1);
-          const l2 = document.createElement('div'); l2.style.marginTop = '8px';
-          l2.innerHTML = '<span style="color:#93c5fd;">&gt;</span> <span id="t2"></span><span id="ent" class="enter-key">Enter</span>';
-          body.appendChild(l2);
-          const cmd2 = '/design-simodake-work';
-          let j = 0;
-          function type2() {
-            if (j <= cmd2.length) { document.getElementById('t2').textContent = cmd2.slice(0, j++); timerIds.push(setTimeout(type2, 32)); }
-            else { document.getElementById('ent').classList.add('show'); timerIds.push(setTimeout(showPhases, 400)); }
-          }
-          type2();
-        }
-        function showPhases() {
-          const phases = [
-            ['[Phase 1] コンセプト決め', '#cbd5e1'],
-            ['[Phase 2] ビジュアルの方向性決め', '#cbd5e1'],
-            ['[Phase 3] デザインのテーマ設定', '#cbd5e1'],
-            ['[Phase 4] ページ制作 ✓', '#86efac']
-          ];
-          phases.forEach(function (p, idx) {
-            timerIds.push(setTimeout(function () {
-              const d = document.createElement('div'); d.style.color = p[1];
-              if (idx === 0) d.style.marginTop = '6px';
-              d.textContent = p[0]; body.appendChild(d);
-            }, idx * 340));
-          });
-        }
-        type1();
-      }
-      replay.addEventListener('click', runAnim);
-      runAnim();
-    })();
-
-    (function () {
-      let pop = null;
-      function cssSelector(el) {
-        if (el.id) return '#' + el.id;
-        const parts = []; let cur = el;
-        while (cur && cur.nodeType === 1 && cur.tagName.toLowerCase() !== 'html') {
-          let sel = cur.tagName.toLowerCase();
-          if (cur.id) { parts.unshift('#' + cur.id); break; }
-          const cls = (cur.className && typeof cur.className === 'string') ? cur.className.trim().split(/\s+/)[0] : '';
-          if (cls) sel += '.' + cls;
-          parts.unshift(sel); cur = cur.parentElement;
-        }
-        return parts.join(' > ');
-      }
-      document.addEventListener('dblclick', function (e) {
-        if (pop && pop.contains(e.target)) return;
-        if (pop) pop.remove();
-        const selector = cssSelector(e.target);
-        pop = document.createElement('div');
-        pop.style.cssText = 'position:fixed;z-index:9999;background:#171e36;color:#fff;padding:10px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.22);font-size:12px;max-width:300px;';
-        pop.style.left = Math.min(e.clientX, window.innerWidth - 320) + 'px';
-        pop.style.top = Math.min(e.clientY, window.innerHeight - 140) + 'px';
-        const title = document.createElement('div'); title.textContent = 'Note on: ' + selector;
-        title.style.cssText = 'font-family:monospace;font-size:11px;opacity:0.8;margin-bottom:6px;word-break:break-all;';
-        const ta = document.createElement('textarea'); ta.rows = 2; ta.placeholder = '修正メモを入力...';
-        ta.style.cssText = 'width:100%;box-sizing:border-box;border-radius:6px;border:none;padding:6px;font-size:12px;';
-        const btn = document.createElement('button'); btn.textContent = '送信';
-        btn.style.cssText = 'margin-top:6px;padding:4px 10px;border:none;border-radius:6px;background:#ea580c;color:#fff;cursor:pointer;font-size:12px;';
-        btn.onclick = function () {
-          const note = ta.value.trim();
-          if (note) fetch('/__feedback?' + new URLSearchParams({ phase: 'phase4', variant: 'style-brutalist', selector, note }), { keepalive: true }).catch(function () {});
-          pop.remove(); pop = null;
-        };
-        pop.append(title, ta, btn); document.body.appendChild(pop); ta.focus();
-      });
-    })();
   </script>
 </body>
 </html>
