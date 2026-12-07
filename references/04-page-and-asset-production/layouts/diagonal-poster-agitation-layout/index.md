@@ -17,7 +17,7 @@ On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$ and obliqu
 $$R'_{\text{beam}} = \bigl(\mathbf{R}(-\theta) R_0 + \mathbf{c}_1\bigr) \cap \Omega, \quad R'_{\text{wedge}} = \bigl(\lambda \mathbf{R}(\theta) R_0 + \mathbf{c}_2\bigr) \cap \Omega$$
 where $\mathbf{c}_1 = (0.50, 0.45)$, $\mathbf{c}_2 = (0.65, 0.72)$, $\lambda = 0.60$, and $\mu(R'_{\text{beam}}) \le L b$.
 
-By `@references/00-aesthetics/geometry-typography-coupling(mode=parallel, tau_deg=0.0)`, primary typography $T_{\text{pri}}$ rides directly inside or edge-flush along $R'_{\text{beam}}$ at exact parallel angle $\theta_T = -\theta$ ($\mathbf{b}_{\text{pri}} \cdot \mathbf{e}_{\text{beam},\perp} = 0$), while secondary labels $T_{\text{sec}}$ couple either parallel to $R'_{\text{wedge}}$ ($\theta_T = +\theta$) or orthogonal ($\pm 90^\circ$) to the beam.
+By `@references/00-aesthetics/geometry-typography-coupling`, typography $\mathcal{T}$ is unboxed ($\operatorname{fill}=\emptyset, \operatorname{border}=\emptyset$) and mixes **directional coupling** along the local thrust of $R'_{\text{beam}}$, $R'_{\text{wedge}}$, and any clipped **monochrome photomontage** $\mathcal{P}$ with **orthogonal ($0^\circ / 90^\circ$) anchors** for body copy, interactive controls, and corner metadata—avoiding a uniform, unnatural tilt across every element.
 
 ```text
 function layout_diagonal_agitation(W, H, axis_deg, beam_ratio):

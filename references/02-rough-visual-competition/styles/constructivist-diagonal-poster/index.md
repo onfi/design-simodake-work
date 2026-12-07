@@ -14,7 +14,7 @@
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (`0px` for bars and wedges, `50%` for discs) |
 
 ## Formula & Procedural Algorithm
-All primary typographic and structural blocks rotate onto a unified diagonal axis $\theta_d \in [30^\circ, 45^\circ]$ coupled via `@references/00-aesthetics/geometry-typography-coupling(mode=parallel, tau_deg=0.0)` ($|\theta_T - \theta_d| = 0^\circ$ or $\pm 90^\circ$ counter-axis) with triadic OKLCH ink allocation:
+The canvas $\Omega = [0,1]^2$ partitions into light/dark fields with a piercing wedge, disc, and **high-contrast monochrome photomontage / typophoto cutout** $\mathcal{P}$, while typographic elements $\mathcal{T}$ are decoupled ($\operatorname{fill}(T_j)=\emptyset$, $\operatorname{border}(T_j)=\emptyset$) and combine **directional coupling** along local geometric thrusts ($\theta_T \in [\theta_d - 20^\circ, \theta_d]$) with **orthogonal ($0^\circ / 90^\circ$) functional anchors** via `@references/00-aesthetics/geometry-typography-coupling`—never tilting all text to a single rigid angle:
 $$C_{\text{signal}} = \text{oklch}(0.56, 0.24, 26), \quad C_{\text{paper}} = \text{oklch}(0.94, 0.02, 85), \quad C_{\text{ink}} = \text{oklch}(0.14, 0.01, 260)$$
 
 ```text
