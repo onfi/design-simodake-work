@@ -13,7 +13,7 @@ Defines the universal screen-subdivision foundation shared across all visual sty
 | `aspect_min_portrait` | ratio $\alpha$ | $0.65\text{–}1.00$ | `0.85` | Aspect threshold below which $\Gamma_{\text{style}}$ re-orients its cut angles for vertical screens |
 
 ## Formula & Procedural Algorithm
-On $\Omega = [0, 1]^2$ ($\alpha = W / H$), let $\Gamma_{\text{style}} = \{\gamma_1, \dots, \gamma_m\} \subset \Omega$ be a set of $m$ cutting curves/segments (lines, rays, circles). The planar arrangement $\Omega \setminus \bigcup_{i=1}^m \gamma_i$ induces $k + 1$ connected faces:
+On $\Omega = [0, 1]^2$ ($\alpha = W / H$), let $\Gamma_{\text{style}} = \{\gamma_1, \dots, \gamma_m\} \subset \Omega$ be a set of $m$ cutting curves/segments (lines, circles). Every straight cut $\gamma_i$ satisfies the **Boundary-to-Boundary Invariant**: it spans completely across its target face $F_m$ from $\partial F_m$ to $\partial F_m$ ($\gamma_i = \{(u, v) \in F_m \mid a_i u + b_i v = c_i\}$) and never terminates in mid-air. Intersecting oblique chords naturally carve wedge faces. The planar arrangement $\Omega \setminus \bigcup_{i=1}^m \gamma_i$ induces $k + 1$ connected faces:
 $$\Omega = F_{\text{main}} \sqcup F_1 \sqcup \dots \sqcup F_k, \qquad k \in \{2, 3, 4, 5\}$$
 $$\mu(F_{\text{main}}) \in [0.45, 0.72], \qquad \mu(F_j) \in [0.04, 0.22], \qquad \partial F_i \subset \Gamma_{\text{style}} \cup \partial\Omega$$
 Styles differ solely in **how their cuts $\Gamma_{\text{style}}$ slice $\Omega$**:
