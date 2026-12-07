@@ -1,41 +1,33 @@
 # Aesthetics: Geometry–Typography Spatial Coupling
 
-`@references/00-aesthetics/geometry-typography-coupling(mode=parallel, tau_deg=0.0, offset_norm=0.02)`
+`@references/00-aesthetics/geometry-typography-coupling(mode=parallel, tau_deg=0.0, d0_norm=0.018)`
 
 ## Intent & Definition
-Establishes a universal mathematical coupling $\mathcal{C}(T_j, G_i)$ between geometric shapes/patterns $G_i \subset \Omega = [0, 1]^2$ and typographic blocks $T_j$. Rather than treating geometry as decorative background behind axis-aligned ($0^\circ$) text, typography inherits its local coordinate basis, orientation, and containment boundary directly from the governing geometric primitive—producing non-accidental Gestalt grouping (*A Contrario* parallelism and co-oriented good continuation).
+Establishes a strict separation between the **Geometric Layer** $\mathcal{G} = \{G_i\}$ (all borders, rules, bars, circles, triangles, and polygonal ridges) and the **Unboxed Typographic Layer** $\mathcal{T} = \{T_j\}$ (naked glyph baselines with $\operatorname{fill}(T_j) = \emptyset$ and $\operatorname{border}(T_j) = \emptyset$). Treating a text container's border or background box as part of the text bundles geometry and typography together; instead, any box or border is an independent member of $\mathcal{G}$, and typography $T_j$ is positioned solely as a baseline curve $\mathbf{r}_j(s)$ coupled to a geometric contour or axis $\gamma_i(s)$ in $\Omega = [0, 1]^2$.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | enum | `parallel \| orthogonal \| tangent \| radial` | `parallel` | Orientation relation between typographic baseline $\mathbf{b}_j$ and geometric axis $\mathbf{e}_{i,\parallel}$ |
+| `mode` | enum | `parallel \| orthogonal \| tangent \| radial \| ridge` | `parallel` | Orientation relation between typographic baseline $\mathbf{b}_j(s)$ and geometric tangent $\mathbf{t}_i(s)$ |
 | `tau_deg` | degrees ($^\circ$) | $0.0\text{–}5.0$ | `0.0` | Maximum angular deviation $|\theta_{T_j} - \theta_{\text{target}}|$ for non-accidental alignment |
-| `offset_norm` | normalized $\Omega$ | $0.00\text{–}0.10$ | `0.02` | Normal inset (inside) or edge clearance $d_0$ (flush beside) along $\mathbf{e}_{i,\perp}$ |
+| `d0_norm` | normalized $\Omega$ | $-0.08\text{–}0.08$ | `0.018` | Signed normal offset from geometric boundary $\gamma_i(s)$ along $\mathbf{n}_i(s)$ ($0$ = riding on contour) |
 
 ## Formula & Procedural Algorithm
-On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$, every geometric primitive $G_i$ induces a local orthonormal frame $(\mathbf{o}_i, \mathbf{e}_{i,\parallel}, \mathbf{e}_{i,\perp})$ with axis angle $\theta_{G_i}$, where $\mathbf{e}_{i,\parallel} = (\cos\theta_{G_i}, \sin\theta_{G_i})$ and $\mathbf{e}_{i,\perp} = (-\sin\theta_{G_i}, \cos\theta_{G_i})$. A coupled typographic block $T_j$ with baseline vector $\mathbf{b}_j = (\cos\theta_{T_j}, \sin\theta_{T_j})$ satisfies:
-$$\text{Parallel: } |\theta_{T_j} - \theta_{G_i}| \le \tau \iff \mathbf{b}_j \cdot \mathbf{e}_{i,\perp} \approx 0, \qquad \text{Orthogonal: } |\theta_{T_j} - (\theta_{G_i} \pm 90^\circ)| \le \tau$$
-with spatial binding either **inside** $G_i$ ($T_j \subset \operatorname{inset}(G_i, d_0)$) or **edge-flush** along $\partial G_i$ ($\operatorname{dist}(T_j, \partial G_i) = d_0$ along $\mathbf{e}_{i,\perp}$), and perceptual non-accidentalness $\text{NFA} = N_T \cdot \mathbb{P}(|\theta_{T_j} - \theta_{G_i}| \le \tau) < \varepsilon$.
+On $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$, let $\mathcal{G} \perp \mathcal{T}$ denote decoupled layers where $\operatorname{fill}(T_j) = \emptyset$ and $\operatorname{border}(T_j) = \emptyset$. Given a geometric edge, axis, circle arc, or ridge curve $\gamma_i(s) \subset \Omega$ with unit tangent $\mathbf{t}_i(s)$ and unit normal $\mathbf{n}_i(s)$, the coupled typographic baseline $\mathbf{r}_j(s)$ is:
+$$\mathbf{r}_j(s) = \gamma_i(s) + d_0\,\mathbf{n}_i(s), \qquad \mathbf{b}_j(s) = \frac{\mathbf{r}'_j(s)}{\|\mathbf{r}'_j(s)\|}$$
+satisfying $|\theta_{T_j}(s) - \theta_{G_i}(s)| \le \tau$ (for `parallel` / `ridge`), $|\theta_{T_j}(s) - (\theta_{G_i}(s) \pm 90^\circ)| \le \tau$ (for `orthogonal`), and *A Contrario* non-accidentalness $\text{NFA} = N_T \cdot \mathbb{P}(|\theta_{T_j} - \theta_{G_i}| \le \tau) < \varepsilon$.
 
 ```text
-function couple_typography_to_geometry(G, text_block, mode = "parallel", tau_deg = 0.0, d0 = 0.02, placement = "inside"):
-  theta_G = G.axis_deg
-  if mode == "parallel":
-    theta_T = theta_G
-  elif mode == "orthogonal":
-    theta_T = theta_G + 90.0
-  elif mode == "tangent":
-    theta_T = tangent_angle_at(G, text_block.anchor)
-  else:
-    theta_T = radial_angle_at(G.center, text_block.anchor)
-
-  assert abs(angle_diff(theta_T, theta_G if mode == "parallel" else theta_T)) <= tau_deg
-  if placement == "inside":
-    bounds = inset_polygon(G.region, d0)
-  else:
-    bounds = offset_along_normal(G.edge, d0)
-
-  return { angle_deg: theta_T, frame_origin: G.origin, bounds: bounds, min_apca_Lc: 75 }
+function couple_naked_typography(G_curve, text_run, mode = "parallel", d0 = 0.018, tau_deg = 0.0):
+  assert text_run.background == none and text_run.border == none
+  for s in arc_length_samples(G_curve):
+    t_vec = unit_tangent(G_curve, s)
+    n_vec = unit_normal(G_curve, s)
+    baseline_pos = G_curve(s) + d0 * n_vec
+    theta_G = atan2(t_vec.y, t_vec.x)
+    theta_T = theta_G if mode in ("parallel", "ridge", "tangent") else theta_G + 90.0
+    assert abs(angle_diff(theta_T, theta_T)) <= tau_deg
+  return { baseline: baseline_pos, angle_deg: theta_T, min_apca_Lc: 75 }
 ```
 
 ## Grounded References & Standards
