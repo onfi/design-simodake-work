@@ -9,7 +9,7 @@ Every interactive component is a formal Finite State Machine (FSM) with determin
 
 ---
 
-## 2. Master Selection Index (24 Component Techniques)
+## 2. Master Selection Index
 
 ### Bundled Family Overviews (5)
 | Family | Scope | Key Invariants | Deep-Dive Reference |
@@ -20,7 +20,7 @@ Every interactive component is a formal Finite State Machine (FSM) with determin
 | **Overlays & Feedback** | Modal, Drawer, Toast, Inline Alert, Skeleton | Focus trapping; `Esc` dismiss; toast $3$–$5\text{ s}$ | [overlays-and-feedback](components/overlays-and-feedback/index.md) |
 | **Tables, Cards & Empty** | Data tables, cards, empty/error states | `tabular-nums`; sticky axes; actionable empty states | [tables-cards-and-empty-states](components/tables-cards-and-empty-states/index.md) |
 
-### Granular Component Specifications (19)
+### Granular Component Specifications
 | Group | Component | Deep-Dive Reference |
 | :--- | :--- | :--- |
 | **Actions** | Primary CTA Button | [primary-cta-button](components/primary-cta-button/index.md) |
@@ -42,6 +42,13 @@ Every interactive component is a formal Finite State Machine (FSM) with determin
 | **Feedback** | Toast, Snackbar & Inline Alert | [toast-snackbar-and-inline-alert](components/toast-snackbar-and-inline-alert/index.md) |
 | **Overlays** | Tooltip & Popover | [tooltip-and-popover](components/tooltip-and-popover/index.md) |
 | **Data** | Data Table & Skeleton Loader | [data-table-and-skeleton-loader](components/data-table-and-skeleton-loader/index.md) |
+| **Media** | Avatar & Avatar Group | [avatar-and-avatar-group](components/avatar-and-avatar-group/index.md) |
+| **Status** | Badge, Tag & Chip | [badge-tag-and-chip](components/badge-tag-and-chip/index.md) |
+| **Disclosure** | Accordion & Disclosure | [accordion-and-disclosure](components/accordion-and-disclosure/index.md) |
+| **Containment** | Card & Divider | [card-and-divider](components/card-and-divider/index.md) |
+| **Feedback** | Progress Bar & Spinner | [progress-bar-and-spinner](components/progress-bar-and-spinner/index.md) |
+| **Navigation** | Inline & Standalone Link | [inline-and-standalone-link](components/inline-and-standalone-link/index.md) |
+| **Actions** | Dropdown & Action Menu | [dropdown-and-action-menu](components/dropdown-and-action-menu/index.md) |
 
 ---
 
