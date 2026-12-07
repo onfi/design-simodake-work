@@ -1,6 +1,6 @@
 # Canvas Partition Catalog (48 Planar Cake-Cutting Patterns)
 
-Catalog of **48 distinct boundary-to-boundary planar subdivision patterns** (8 geometric families × 6 patterns) implementing `@references/00-aesthetics/canvas-partition-hierarchy` on $\Omega = [0, 1]^2$. Every pattern slices $\Omega$ into one dominant face $F_{\text{main}}$ ($\mu \in [0.45, 0.72]$) and $k \in [2, 5]$ supporting faces $F_{1..k}$, with orthogonal cuts (`P01`–`P06`) as the default baseline.
+Catalog of **48 distinct boundary-to-boundary planar subdivision patterns** (8 cut families × 6 patterns) giving concrete cut ratios for each `cut_family` of `@references/00-aesthetics/canvas-partition-hierarchy` (`ortho`, `diag`, `wedge`, `polar`, `strip`, `curve`, `tess`, `nest`, in section order) on $\Omega = [0, 1]^2$. Every pattern slices $\Omega$ into one dominant face $F_{\text{main}}$ ($\mu \in [0.45, 0.72]$) and $k \in [2, 5]$ supporting faces $F_{1..k}$, with orthogonal cuts (`P01`–`P06`) as the default baseline.
 
 ---
 
@@ -88,11 +88,9 @@ Catalog of **48 distinct boundary-to-boundary planar subdivision patterns** (8 g
 
 ## Selection & Lottery Pseudocode
 ```text
-function draw_partition_pattern(style_family = "default", exclude_ids = []):
-  if style_family == "default":
-    pool = [p for p in P01..P06 if p not in exclude_ids]
-  else:
-    pool = [p for p in P01..P48 if p not in exclude_ids]
+function draw_partition_pattern(cut_families = ["ortho"], exclude_ids = []):
+  // cut_families is supplied by the caller; each family owns six consecutive IDs
+  pool = [p for p in P01..P48 if family_of(p) in cut_families and p not in exclude_ids]
   return host_runtime_choice(pool)
 ```
 

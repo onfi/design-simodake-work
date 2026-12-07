@@ -1,4 +1,4 @@
-# Per-Page Layout Archetypes (Master Index — 32 Patterns)
+# Per-Page Layout Archetypes (Master Index — 36 Patterns)
 
 Select the optimal layout archetype **per page or print spread** using Phase 2's global shell, color system, and typography. **Read the corresponding Tier-2 deep-dive file** under `layouts/` before composing the page.
 
@@ -15,7 +15,7 @@ Select the optimal layout archetype **per page or print spread** using Phase 2's
 
 ---
 
-## Page & Band Layout Techniques (16 Patterns)
+## Page & Band Layout Techniques (17 Patterns)
 
 | Technique | Category | When to Choose | Deep-Dive Reference |
 | :--- | :--- | :--- | :--- |
@@ -35,10 +35,11 @@ Select the optimal layout archetype **per page or print spread** using Phase 2's
 | **Changelog and Roadmap Timeline** | Chronology | Vertical spine anchoring dated release badges and release notes | [layouts/changelog-and-roadmap-timeline/index.md](layouts/changelog-and-roadmap-timeline/index.md) |
 | **Archival Catalog Table Layout** | Data | High-density monospace-aligned table with sticky column headers | [layouts/archival-catalog-table-layout/index.md](layouts/archival-catalog-table-layout/index.md) |
 | **Editorial Colophon Mega-Footer** | Footer | Multi-column closing band with colophon statement and nav groups | [layouts/editorial-colophon-mega-footer/index.md](layouts/editorial-colophon-mega-footer/index.md) |
+| **Newspaper Broadsheet Column Grid** | Editorial | Masthead band above equal ruled columns with whole-column headline and picture spans | [layouts/newspaper-broadsheet-column-grid/index.md](layouts/newspaper-broadsheet-column-grid/index.md) |
 
 ---
 
-## Expressive, Print & Archival Layout Techniques (12 Patterns)
+## Expressive, Print & Archival Layout Techniques (15 Patterns)
 
 | Technique | Category | When to Choose | Deep-Dive Reference |
 | :--- | :--- | :--- | :--- |
@@ -54,6 +55,9 @@ Select the optimal layout archetype **per page or print spread** using Phase 2's
 | **Fixed 800px Web 1.0 Table Shell** | Retro Web | Centered $760\text{–}800\text{px}$ nested-cell frame with 1px structural borders | [layouts/fixed-800px-web1-table-shell/index.md](layouts/fixed-800px-web1-table-shell/index.md) |
 | **Surrealist One-Point Perspective Stage** | Spatial | Deep architectural stage converging toward a single vanishing point and horizon | [layouts/surrealist-one-point-perspective-stage/index.md](layouts/surrealist-one-point-perspective-stage/index.md) |
 | **Specimen Observation Dossier** | Archival | Numbered specimen plate with perimeter scale ticks and tabular taxonomy matrix | [layouts/specimen-observation-dossier-layout/index.md](layouts/specimen-observation-dossier-layout/index.md) |
+| **Comic Panel Asymmetric Gutter** | Sequential | Tiers of unequal ink-bordered panels held apart by a uniform gutter | [layouts/comic-panel-asymmetric-gutter/index.md](layouts/comic-panel-asymmetric-gutter/index.md) |
+| **Multi-Window Desktop Canvas** | Spatial | Cascaded window frames with title bars overlapping on one desktop field | [layouts/multi-window-desktop-canvas/index.md](layouts/multi-window-desktop-canvas/index.md) |
+| **Full-Bleed Interactive Canvas** | Canvas | One edge-to-edge live rendering surface with a few small floating overlay elements | [layouts/full-bleed-interactive-canvas/index.md](layouts/full-bleed-interactive-canvas/index.md) |
 
 ---
 

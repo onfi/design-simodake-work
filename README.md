@@ -56,5 +56,3 @@ npx skills add onfi/design-simodake-work
 3. **`03-detailed-style-definition/`** — Global Shell, Spacing & Grid Systems (`spacing-and-grid-systems/`), Surfaces & Elevation (`surfaces-and-elevation/`), Color Systems (`color-systems/`), Typography Systems (`typography/`), Tone & Copy (`tone-and-copy/`), Logo Archetypes (`logos/`), UI Components (`components/`), Motion Physics, Phase 3 rubric
 4. **`04-page-and-asset-production/`** — Layout Archetypes (`layouts/`), Visual Emphasis (`emphasis/`), Section & UI Recipes (`ui-recipes/`), Motion & Interaction (`motion-and-interaction/`), Procedural Vectors & SVG Filters (`vectors/`), DataViz (`dataviz/`), Illustrations (`illustrations/`), Media & PDF/X-4 Prepress (`media/`), Phase 4 rubric
 5. **`05-export/`** — Default multi-page HTML Design System construction (`design-system-framework.md`, `design-system-parts/`) + optional repository-adaptive export (`export-to-repository.md`)
-
-See [ROADMAP.md](ROADMAP.md) for the milestone history.

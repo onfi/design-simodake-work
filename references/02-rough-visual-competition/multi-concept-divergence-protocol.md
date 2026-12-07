@@ -43,6 +43,8 @@ To prevent proposals from sharing cliché colors, boxed-in cards, or identical v
 5. **Layout Skeleton** (`../04-page-and-asset-production/layout-skeleton-catalog.md` — flexible mix of **Mode A: 32-Skeleton Catalog** + **Mode B: Random-Seed Mathematical Layout Synthesis**)
 6. **Typography Posture** (`../03-detailed-style-definition/typography-archetypes-and-scales.md` — distinct typographic posture per proposal)
 
+**Style Precedence**: Layer 1's `## Layout Composition` (Cut, Fill, Face Relations) binds layers 2 and 5. Draw the Layout Skeleton only from skeletons whose `Cut Family` cell in the skeleton catalog lists one of the style's cut families (falling back to Mode B or the Phase 4 partition catalog as that catalog's Cut-Family Filter describes), and when the Containment lottery result contradicts the style's Cut or Face Relations row (e.g. Frameless drawn for a style whose cuts are always visible rules), the style's rows win. A style without the section (`—` in the Master Selection Index) binds neither layer: both lotteries stand as drawn, with `ortho` cuts and `adjacency_mode=strict_distinct` as defaults.
+
 Minimum pairwise 8D Euclidean distance across selected vectors:
 $$d(\vec{V}_i, \vec{V}_j) = \|\vec{V}_i - \vec{V}_j\|_2 > 0$$
 

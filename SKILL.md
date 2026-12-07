@@ -78,13 +78,21 @@ Compose components using intrinsic, container-aware primitives (*Every Layout*, 
 | **Gestalt Grouping Quantitative** | Proximity decay + feature similarity | $d_{\text{inter}} \ge 2.0 \cdot d_{\text{intra}}$ | [gestalt-grouping-quantitative](references/00-aesthetics/gestalt-grouping-quantitative/index.md) |
 | **Color Harmony Geometry** | Perceptual OKLCH chords & $\Delta E_{\text{OK}}$ | Uniform chroma-lightness balance | [color-harmony-perceptual-geometry](references/00-aesthetics/color-harmony-perceptual-geometry/index.md) |
 | **Kinematic Motion Aesthetics** | Damped harmonic oscillator ($\zeta$) | $\zeta \approx 0.78$; duration $\le 420\text{ ms}$ | [kinematic-motion-aesthetics](references/00-aesthetics/kinematic-motion-aesthetics/index.md) |
-| **Canvas Partition (Cake-Cut)** | Boundary-to-boundary cuts $\Gamma_{\text{style}}$ | $\mu(F_{\text{main}}) \in [0.45, 0.72]$ + $2\text{–}5$ faces; `ortho` default; $25\%$ scroll continuity | [canvas-partition-hierarchy](references/00-aesthetics/canvas-partition-hierarchy/index.md) |
+| **Canvas Partition (Cake-Cut)** | Boundary-to-boundary cuts $\Gamma_{\text{style}}$ from 8 cut families | $\mu(F_{\text{main}}) \in [0.45, 0.72]$ + $2\text{–}5$ faces under the default `partition_mode=dominant` (`modular` and `undivided` lift these bounds); `ortho` default; $25\%$ scroll continuity | [canvas-partition-hierarchy](references/00-aesthetics/canvas-partition-hierarchy/index.md) |
 | **Face Capacity & Packing** | Inscribed safe rect & char/line budget | Role tiering (`Paragraph+CTA` .. `Icon-Only`); $44\text{ px}$ target check | [face-capacity-and-content-packing](references/00-aesthetics/face-capacity-and-content-packing/index.md) |
 | **Geometry–Typography ($\mathcal{G}\perp\mathcal{P}\perp\mathcal{T}$)** | Decoupled unboxed text $\mathcal{T}$ vs. $\mathcal{G}, \mathcal{P}$ | `horizontal` ($0^\circ$) default; `edge_lerp` / oblique only if style requires | [geometry-typography-coupling](references/00-aesthetics/geometry-typography-coupling/index.md) |
 
-### Universal 3-Stage Layout Architecture (Applies to All Phases)
-1. **Step 1 — Layout (Planar Region Subdivision)**: **Layout** is the act of dividing the target plane into a dominant primary region and supporting regions via boundary-to-boundary cuts (orthogonal by default; scroll-continuous on Web). See [canvas-partition-hierarchy](references/00-aesthetics/canvas-partition-hierarchy/index.md).
-2. **Step 2+ — Region Filling & Style-Specific Composition**: Filling the inside of each divided region—including capacity checks, surface fill/edge modes for sliced polygon/arc faces, and how typography or media sit inside/along those regions—varies by the selected style and is delegated to the corresponding `references/` specs ([face-capacity-and-content-packing](references/00-aesthetics/face-capacity-and-content-packing/index.md), [sliced-face-fill-modes](references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes/index.md), [geometry-typography-coupling](references/00-aesthetics/geometry-typography-coupling/index.md), `styles/*/index.md`, `layouts/*/index.md`).
+### Layout Responsibility Map (Applies to All Phases)
+**Layout** is the act of dividing the target plane into a dominant primary face and supporting faces via boundary-to-boundary cuts, then filling those faces. Four layers share the work, and references link only downward (Phase 2 → Phase 3 → Phase 4; `00-*` is linked from everywhere and links to no phase):
+
+| Layer | Owns | Where |
+| :--- | :--- | :--- |
+| **Foundation** | Partition invariants and the vocabulary of 8 cut families (`ortho`, `diag`, `wedge`, `polar`, `strip`, `curve`, `tess`, `nest`); face capacity; text/geometry decoupling | [canvas-partition-hierarchy](references/00-aesthetics/canvas-partition-hierarchy/index.md), [face-capacity-and-content-packing](references/00-aesthetics/face-capacity-and-content-packing/index.md), [geometry-typography-coupling](references/00-aesthetics/geometry-typography-coupling/index.md) |
+| **Phase 2 style** | The pairing of **how cuts are drawn** and **how faces are filled**, plus the **relation rules between on-screen faces** (adjacent faces first) | `## Layout Composition` in each `styles/*/index.md` |
+| **Phase 3** | Coloring and surface techniques themselves | [sliced-face-fill-modes](references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes/index.md), `color-systems/*/index.md` |
+| **Phase 4** | Concrete ratios and the components that fill each face | [canvas-partition-catalog.md](references/04-page-and-asset-production/canvas-partition-catalog.md), `layouts/*/index.md`, `ui-recipes/*/index.md` |
+
+Reading order for any layout decision: the selected style's `## Layout Composition` first, then the foundation, Phase 3, and Phase 4 references that its `Cut` and `Fill` rows name. When no style is selected yet, or the selected style has no `## Layout Composition` section yet (`—` in the Master Selection Index), cut with `ortho` under the default `partition_mode=dominant` and colour adjacent faces with `adjacency_mode=strict_distinct`.
 
 ---
 
@@ -103,7 +111,7 @@ Compose components using intrinsic, container-aware primitives (*Every Layout*, 
 
 ### Phase 2: Rough Visual Competition (`02-rough-visual-competition/`)
 *When to use: Diverging into 3–5 rough, orthogonal visual directions (theme, mood, rough palette/type feel) for user selection.*
-- [visual-direction-archetypes.md](references/02-rough-visual-competition/visual-direction-archetypes.md) — Index to representative Visual Styles (`styles/*/index.md`) & 8D Style Vector $\vec{V}$
+- [visual-direction-archetypes.md](references/02-rough-visual-competition/visual-direction-archetypes.md) — Index to representative Visual Styles (`styles/*/index.md`) & 8D Style Vector $\vec{V}$; defines the `## Layout Composition` format (Cut / Fill / Face Relations) that every style declares and that must be read as soon as a style is chosen
 - [multi-concept-divergence-protocol.md](references/02-rough-visual-competition/multi-concept-divergence-protocol.md) — Single-round 3–5 proposals with Progressive Randomness Ramp (Proposal 1 = 100% LLM-curated $\rightarrow$ Proposals 2–5 increasing mechanical lottery across the 6 layers: Style × Containment [70% Frameless] × Density × Color × Layout × Typography), excluding `shownStyles`
 - [concept-scoring-and-tradeoff-matrix.md](references/02-rough-visual-competition/concept-scoring-and-tradeoff-matrix.md) — Weighted MCDM trade-off comparison for user selection
 - [phase-2-evaluation-rubric.md](references/02-rough-visual-competition/phase-2-evaluation-rubric.md) — Silent internal gate rubric (Phase 2)
@@ -126,6 +134,7 @@ Compose components using intrinsic, container-aware primitives (*Every Layout*, 
 ### Phase 4: Page & Asset Production (`04-page-and-asset-production/`)
 *When to use: Composing individual pages/spreads with concrete UI part recipes, visual emphasis techniques, copy/line-break sizing, procedural vectors/SVG filters, DataViz/cohort tables, illustrations, and local/external/LLM-generated media.*
 - [layout-archetypes.md](references/04-page-and-asset-production/layout-archetypes.md) — Index to representative Web & Print layouts (`layouts/*/index.md`)
+- [canvas-partition-catalog.md](references/04-page-and-asset-production/canvas-partition-catalog.md) — 48-Pattern Planar Partition Catalog (8 cut families × 6) with concrete cut ratios `P01`–`P48`
 - [layout-skeleton-catalog.md](references/04-page-and-asset-production/layout-skeleton-catalog.md) — 32-Skeleton Family Catalog (8 families × 4) + Random-Seed Mathematical Layout Synthesis
 - [visual-emphasis-techniques.md](references/04-page-and-asset-production/visual-emphasis-techniques.md) — Index to visual emphasis techniques (`emphasis/*/index.md`: spotlights, badges/ribbons, marker/gaze highlights)
 - [section-and-ui-recipes.md](references/04-page-and-asset-production/section-and-ui-recipes.md) — Index to concrete section & app UI recipes (`ui-recipes/*/index.md`: Hero, Pricing, Comparison, FAQ, Stepper, `Cmd+K`, KPI/Empty)

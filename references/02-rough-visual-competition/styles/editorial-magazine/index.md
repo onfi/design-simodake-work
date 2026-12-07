@@ -16,6 +16,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho)`; in six measured pages and spreads, all six are ordered by horizontal and vertical directions only. Cuts are not drawn in any of the six: pictures and text columns are held apart by bands of paper (`gap`, three of six) or pictures run to the page edge and meet or cover each other (three of six). The headline spans the full width at the top in three of six; text columns appear in three and a drop cap in two. Pull quotes and facing-page margin proportions: Not specified. Columns and measure via `@references/03-detailed-style-definition/spacing-and-grid-systems/editorial-multi-column-flow`; full-bleed openings via `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`; spreads via `@references/04-page-and-asset-production/layouts/typophoto-asymmetric-spread`. |
+| **Fill** | Dominant face = `photo`: pictures are present in all six and cover more area than text in five; paper is the largest field in only two of six. Supporting faces = `type only` on paper (columns, captions, headline). Pictures bleed to the edge in three of six and sit inside paper margins in three. Chroma is low throughout (no field above $C = 0.08$): three works are achromatic, one is printed in a single sepia hue, and hue variety appears only inside one illustration. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=none, adjacency_mode=strict_distinct)` for pictures and `(fill_mode=void_canvas)` for text faces, toned by `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`. |
+| **Face Relations** | *Adjacent*: Boundary = `gap` of paper between pictures and columns (three of six) or `overlap` (three of six: pictures over pictures, a text panel or title over a picture); `field edge` where a text band meets a full-bleed picture (one of six). Difference = `distinct` between picture and paper (boundary-weighted mean $\Delta L \approx 0.21\text{–}0.43$). Junction = `T-stop` where gaps meet in a picture grid (one work; not observable in the others). A caption sits directly below its picture in three of six. Alternation: Not specified. *Non-adjacent*: Dominance = one picture clearly larger than the rest in five of six. Balance = mass near the centre in all six, `symmetric` about the vertical axis in three. Depth order = text panel or title above the picture wherever they overlap (three of six). Echo: Not specified. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_editorial_spread(W, H, ratio = 1.414):
@@ -28,3 +35,4 @@ function render_editorial_spread(W, H, ratio = 1.414):
 ## Grounded References & Standards
 - **Jan Tschichold**, *The Form of the Book* (Van de Graaf Canon margins).
 - **Robert Bringhurst (1992)**, *The Elements of Typographic Style* & **W3C JLREQ** (CJK measure).
+- **Measured sample of six magazine pages and double-page spreads (five from the 1920s–1930s, one contemporary) from an open image repository**, *colour fields by area, hue and lightness distribution, edge-direction spectrum, lightness difference across field boundaries, mass centroid*.
