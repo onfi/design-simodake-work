@@ -13,8 +13,8 @@
 | `chroma_balance` | ratio | $0.5$–$1.0$ | `0.85` | Perceptual chroma dampening factor |
 
 ## Formula & Procedural Algorithm
-Harmonic hue angles $h_k$ and perceptual distance $\Delta E_{\text{OK}}$ between palette stops $(L_i, C_i, h_i)$:
-$$h_k = (h_0 + k \cdot \Delta h) \bmod 360^\circ, \quad \Delta E_{\text{OK}} = \sqrt{(\Delta L)^2 + (\Delta a)^2 + (\Delta b)^2}$$
+Harmonic hue angles $h_k$, perceptual distance $\Delta E_{\text{OK}}$, and **Ou–Luo quantitative color harmony** ($CH = H_C + H_L + H_H$, separating lightness contrast $H_L$ from chromatic/hue similarity $H_C, H_H$):
+$$h_k = (h_0 + k \cdot \Delta h) \bmod 360^\circ, \quad \Delta E_{\text{OK}} = \sqrt{(\Delta L)^2 + (\Delta a)^2 + (\Delta b)^2}, \quad CH = H_C + H_L + H_H$$
 
 ```text
 function generate_harmonic_oklch(L0, C0, h0, scheme = "split_complementary"):
@@ -24,4 +24,6 @@ function generate_harmonic_oklch(L0, C0, h0, scheme = "split_complementary"):
 
 ## Grounded References & Standards
 - **Björn Ottosson (2020)**, *A Perceptual Color Space for Image Processing (Oklab/OKLCH)*.
+- **Li-Chen Ou & Ming Ronnier Luo (2006)**, *A colour harmony model for two-colour combinations* (*Color Research & Application*).
+- **Karen B. Schloss & Stephen E. Palmer (2011)**, *Aesthetic response to color combinations: preference, harmony, and similarity* (*Attention, Perception, & Psychophysics*).
 - **Johannes Itten (1961)**, *The Art of Color* (geometric hue chords).

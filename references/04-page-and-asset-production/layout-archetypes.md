@@ -60,11 +60,13 @@ Select the optimal layout archetype **per page or print spread** using Phase 2's
 ## Grounded References & Standards
 - **Josef Müller-Brockmann (1981)**, *Grid Systems in Graphic Design*.
 - **Jan Tschichold**, *The Form of the Book* (Van de Graaf Canon).
+- **Peter O'Donovan, Aseem Agarwala, & Aaron Hertzmann (2014)**, *Learning Layouts for Single-Page Graphic Designs*.
+- **Steven J. Harrington et al. (2004)**, *Aesthetic Measures for Automated Document Layout*.
 - **ISO 216**, A-series proportional geometry ($1:\sqrt{2}$).
 
-## Plane-Geometry Region Notation ($\Omega = [0,1]^2$)
-Every layout formula defines explicit element coordinates, similarity transforms ($\lambda \mathbf{R}(\theta)\mathbf{p} + \mathbf{t}$), angles ($\theta$), and area measures ($\mu(R)$) on the normalized canvas $\Omega = [0,1]^2$:
-$$R_{\text{id}} = [x_0, x_1] \times [y_0, y_1] \subset \Omega, \quad \mu(R_{\text{id}}) = (x_1 - x_0)(y_1 - y_0)$$
+## Plane-Geometry Region Notation ($\Omega = [0,1]^2$) & Energy Model
+Every layout formula defines explicit element coordinates, similarity transforms ($\lambda \mathbf{R}(\theta)\mathbf{p} + \mathbf{t}$), angles ($\theta$), and area measures ($\mu(R)$) on the normalized canvas $\Omega = [0,1]^2$, evaluated via **O'Donovan layout energy** $E(L)$ and **Harrington multiplicative aesthetic score** $Q$:
+$$R_{\text{id}} = [x_0, x_1] \times [y_0, y_1] \subset \Omega, \quad \mu(R_{\text{id}}) = (x_1 - x_0)(y_1 - y_0), \quad E(L) = \sum_k w_k E_k(L), \quad Q = \prod_{i=1}^{n} (m_i)^{w_i}$$
 
 ## Layout Skeleton Divergence Protocol (Phase 2)
 Never render 4 Phase 2 proposals using the same vertical stack (`Hero -> 2 Cards -> 5 Steps`). Use [layout-skeleton-catalog.md](layout-skeleton-catalog.md) to mix **Mode A (32-Skeleton Family Catalog)** and **Mode B (Random-Seed Mathematical Layout Synthesis)** across proposals:

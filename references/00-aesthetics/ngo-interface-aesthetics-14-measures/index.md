@@ -12,8 +12,8 @@ Evaluates screen and graphic compositions using Ngo, Teo & Byrne's 14 mathematic
 | `symmetry_weight` | ratio | $[0.00, 1.00]$ | `0.50` | Weighting for axial symmetry vs. dynamic asymmetric balance |
 
 ## Formula & Procedural Algorithm
-Balance ($BM$) across vertical/horizontal quadrants with optical weights $w_i = a_i \cdot d_i$:
-$$BM = 1 - \frac{|BM_{\text{vert}}| + |BM_{\text{horiz}}|}{2} \in [0, 1]$$
+Balance ($BM$) across vertical/horizontal quadrants with optical weights $w_i = a_i \cdot d_i$, **O'Donovan visual mass balance** ($\mathbf{C}_{\text{mass}}$), and **Harrington multiplicative aesthetic score** ($Q = \prod m_i^{w_i}$ so any single collapsed measure penalizes the whole):
+$$BM = 1 - \frac{|BM_{\text{vert}}| + |BM_{\text{horiz}}|}{2} \in [0, 1], \quad \mathbf{C}_{\text{mass}} = \frac{\sum_i I_i \mathbf{c}_i}{\sum_i I_i}, \quad Q = \prod_{i=1}^{n} (m_i)^{w_i}$$
 
 ```text
 function compute_ngo_balance(elements, canvas_W, canvas_H):
@@ -25,3 +25,5 @@ function compute_ngo_balance(elements, canvas_W, canvas_H):
 
 ## Grounded References & Standards
 - **David Chek Ling Ngo, Lian-Seng Teo & John G. Byrne (2003, *Information Sciences*)**, *Modelling Interface Aesthetics* (14 mathematical measures).
+- **Steven J. Harrington et al. (2004)**, *Aesthetic Measures for Automated Document Layout* (non-linear multiplicative quality $Q$).
+- **Peter O'Donovan, Aseem Agarwala, & Aaron Hertzmann (2014)**, *Learning Layouts for Single-Page Graphic Designs* (visual mass balance & layout energy).
