@@ -26,3 +26,7 @@ All layout, spatial-partition, and color-area specifications express element pla
 - **Polar / Radial Placement**: $\mathbf{p}_k = \mathbf{c} + r(\cos\theta_k, \sin\theta_k)$
 - **Area Measure & Partition**: $\mu(R_i) = \iint_{R_i} dx\,dy$, with $\Omega = \bigsqcup_i R_i$ for color/zone area ratios (e.g. $0.60 / 0.30 / 0.10$)
 - **Adjacency Coloring**: $\dim(\partial R_i \cap \partial R_j) = 1 \implies c(R_i) \neq c(R_j)$
+
+## 5. Skill-First Verification & No Direct Sample Patching
+- When a generated design sample reveals a flaw in layout, color, typography, or style logic, **always fix the skill (`SKILL.md`, `references/**/*.md`) first**, then verify the fix by **regenerating a new sample from scratch** using the updated skill.
+- **Never patch or hand-edit a previously generated sample directly** to hide a skill defect—every verification sample must be freshly generated from the revised skill rules.
