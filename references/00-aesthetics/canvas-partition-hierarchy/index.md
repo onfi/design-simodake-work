@@ -43,6 +43,7 @@ function slice_canvas_like_cake(W, H, cut_generator = ortho_cuts, main_share = 0
 ```
 
 ## Grounded References & Standards
+- **48-Pattern Planar Partition Catalog**: [canvas-partition-catalog.md](../canvas-partition-catalog.md) (8 geometric families × 6 boundary-to-boundary cut patterns `P01`–`P48`).
 - **Computational Geometry (Planar Arrangements)**: Line, ray, and circle arrangements partitioning $\Omega = [0,1]^2$ into face cells.
 - **Johannes Itten**, *The Art of Color & Form* (dominant-subordinate area proportioning).
 - **O'Donovan, Agarwala, & Hertzmann (2014)**, *Learning Layouts for Single-Page Graphic Designs* (focal visual weight and whitespace balance).
