@@ -17,6 +17,8 @@ On $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$, let $\mathcal{G} \perp \mathcal
 $$\mathbf{r}_j(s) = \gamma_i(s) + d_0\,\mathbf{n}_i(s), \qquad \mathbf{b}_j(s) = \frac{\mathbf{r}'_j(s)}{\|\mathbf{r}'_j(s)\|}$$
 satisfying $|\theta_{T_j}(s) - \theta_{G_i}(s)| \le \tau$ (for `parallel` / `ridge`), $|\theta_{T_j}(s) - (\theta_{G_i}(s) \pm 90^\circ)| \le \tau$ (for `orthogonal`), and *A Contrario* non-accidentalness $\text{NFA} = N_T \cdot \mathbb{P}(|\theta_{T_j} - \theta_{G_i}| \le \tau) < \varepsilon$.
 
+For direct LLM authoring, symbolic geometric references may be used interchangeably with explicit vectors—for example, given triangle $\triangle ABC \in \mathcal{G}$ or circle $C_1(\mathbf{c}, R) \in \mathcal{G}$, binding naked text $T_1$ as `parallel_to(edge="AC", d0=0.02)` (baseline parallel to edge $AC$ at normal offset $d_0$) or `tangent_to(circle="C1", theta=45deg)`.
+
 ```text
 function couple_naked_typography(G_curve, text_run, mode = "parallel", d0 = 0.018, tau_deg = 0.0):
   assert text_run.background == none and text_run.border == none
