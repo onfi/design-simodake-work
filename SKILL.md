@@ -84,7 +84,7 @@ Compose components using intrinsic, container-aware primitives (*Every Layout*, 
 
 ### Universal 3-Stage Layout Architecture (Applies to All Phases)
 1. **Step 1 — Layout (Planar Region Subdivision)**: **Layout** is the act of dividing the target plane into a dominant primary region and supporting regions via boundary-to-boundary cuts (orthogonal by default; scroll-continuous on Web). See [canvas-partition-hierarchy](references/00-aesthetics/canvas-partition-hierarchy/index.md).
-2. **Step 2+ — Region Filling & Style-Specific Composition**: Filling the inside of each divided region—including capacity checks, whether cut boundaries are drawn visibly, and how typography or media sit inside/along those regions—varies by the selected style and is delegated to the corresponding `references/` specs ([face-capacity-and-content-packing](references/00-aesthetics/face-capacity-and-content-packing/index.md), [geometry-typography-coupling](references/00-aesthetics/geometry-typography-coupling/index.md), `styles/*/index.md`, `layouts/*/index.md`).
+2. **Step 2+ — Region Filling & Style-Specific Composition**: Filling the inside of each divided region—including capacity checks, surface fill/edge modes for sliced polygon/arc faces, and how typography or media sit inside/along those regions—varies by the selected style and is delegated to the corresponding `references/` specs ([face-capacity-and-content-packing](references/00-aesthetics/face-capacity-and-content-packing/index.md), [sliced-face-fill-modes](references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes/index.md), [geometry-typography-coupling](references/00-aesthetics/geometry-typography-coupling/index.md), `styles/*/index.md`, `layouts/*/index.md`).
 
 ---
 

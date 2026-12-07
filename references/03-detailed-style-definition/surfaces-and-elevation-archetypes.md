@@ -27,6 +27,7 @@ Surface and elevation archetypes define how interface planes separate from the c
 20. [Multi-Plate Misregistered Overprint](./surfaces-and-elevation/multi-plate-misregistered-overprint/index.md) — Translated spot-color ink plates composited subtractively for chromatic edge fringes.
 21. [Blind Emboss and Raw Pulp Stock](./surfaces-and-elevation/blind-emboss-and-raw-pulp-stock/index.md) — Uninked grazing-light heightfield relief pressed into fibrous cotton pulp paper.
 22. [Scratched Celluloid Film Surface](./surfaces-and-elevation/scratched-celluloid-film-surface/index.md) — Vertical gate-weave emulsion scratches, dust specks, and silver-halide grain.
+23. [Sliced-Face Fill & Edge Modes](./surfaces-and-elevation/sliced-face-fill-modes/index.md) — Interior fills (`void_canvas`, `solid_tonal`, `gradient_directed`, `photo_clip`, `pattern_hatch`) and selective edge strokes for polygon and arc-truncated faces.
 
 ## Unified Elevation & Surface Composition Model
 A surface's perceived elevation $z$ and material response $M$ can be composed by combining geometric framing ($R_{\text{in}}$), boundary contrast ($\Delta L^*$), and optical/shadow layers:
