@@ -9,6 +9,7 @@ Avoid cliché default palettes by combining **Mode A (48-Palette Family Catalog)
 - **Mode A — Family-Grouped Catalog (Curated / Drawn)**: Pick intentionally or draw mechanically (`shuf` / PowerShell `Get-Random` / Python / Node) from the 8 families × 6 palettes below, excluding previously shown palettes.
 - **Mode B — Procedural OKLCH Seed-Hue Lottery**: Mechanically draw a seed hue $h_0 \in [0^\circ, 359^\circ]$, polarity (`light` or `dark`), and harmony rule from `color-systems/*/index.md`, then synthesize a fresh APCA-compliant ($|L^c| \ge 75$) 6-role OKLCH palette.
 - **Flexible Phase 2 Mixing**: Mix Mode A and Mode B across proposals (for example, 1–2 proposals from Mode A Catalog + 2 proposals from Mode B OKLCH Seed-Hue Lottery) so every candidate feels distinct.
+- **Single-Style Divergence & `shown_palettes` Guard**: Even when generating multiple concepts within a **single** requested style (e.g., multiple Avant-Garde or Swiss variations) where the style has a traditional signature palette, **never repeat the same palette across iterations**. Record every used palette in `shown_palettes`, exclude them before drawing, and run the Mode A / Mode B host-runtime lottery for every new variant unless the user explicitly locks a palette.
 
 ```text
 function draw_oklch_seed_palette(polarity):
