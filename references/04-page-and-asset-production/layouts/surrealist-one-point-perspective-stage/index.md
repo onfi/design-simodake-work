@@ -13,20 +13,22 @@ Deep architectural stage layout converging floor planes, colonnades, or horizon 
 | `fov_scale` | ratio | $0.60\text{–}1.40$ | `1.00` | Focal-length multiplier controlling perspective convergence steepness |
 
 ## Formula & Procedural Algorithm
-$$x_s = v_x + \frac{f \cdot (x - v_x)}{z}, \quad y_s = v_y + \frac{f \cdot (y - v_y)}{z}, \quad s(z) = \frac{f}{z}, \quad f = \text{fov\_scale} \cdot H$$
+On the normalized unit canvas $\Omega = [0, 1]^2$ (mapped via $(X, Y) = (uW, vH)$), let the vanishing point be $\mathbf{v} = (v_u, v_v) = (\text{vanish\_x\_pct} / 100,\; \text{horizon\_y\_pct} / 100) \in \Omega$ with normalized focal scale $f_v = \text{fov\_scale}$. The horizon partitions $\Omega = R_{\text{sky}} \sqcup R_{\text{ground}}$:
+$$R_{\text{sky}} = [0, 1] \times [0, v_v], \quad R_{\text{ground}} = [0, 1] \times [v_v, 1], \quad \mu(R_{\text{sky}}) = v_v, \quad \mu(R_{\text{ground}}) = 1 - v_v$$
+An element at depth $z > 0$ with normalized anchor $\mathbf{p} \in \Omega$ projects by central similarity $\lambda(z) = f_v / z$:
+$$\mathbf{p}_s = \mathbf{v} + \lambda(z)(\mathbf{p} - \mathbf{v}), \quad P_{\text{tile}} = \operatorname{conv}\{\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3, \mathbf{v}_4\} \subset R_{\text{ground}}$$
 
 ```text
 function project_perspective_stage(W, H, elements, vanish_x_pct, horizon_y_pct, fov_scale):
-  vx = (vanish_x_pct / 100.0) * W
-  vy = (horizon_y_pct / 100.0) * H
-  f = fov_scale * H
+  v = (vanish_x_pct / 100.0, horizon_y_pct / 100.0)
+  R_sky    = rect(0.0, 0.0, 1.0, v[1])
+  R_ground = rect(0.0, v[1], 1.0, 1.0 - v[1])
   projected = []
   for el in sort_back_to_front(elements):
-    scale = f / el.z
-    sx = vx + scale * (el.x - vx)
-    sy = vy + scale * (el.y - vy)
-    projected.append(stage_node(el, sx, sy, scale))
-  return (horizon_y=vy, vanish=(vx, vy), nodes=projected)
+    lam = fov_scale / el.z
+    p_s = (v[0] + lam * (el.u - v[0]), v[1] + lam * (el.v - v[1]))
+    projected.append(stage_node(el, p_s, px=(p_s[0] * W, p_s[1] * H), scale=lam))
+  return (R_sky, R_ground, v, projected)
 ```
 
 ## Grounded References & Standards

@@ -13,14 +13,20 @@ Product detail page pairing a multi-angle visual gallery on the left with a stic
 | `buybox_max_w` | length | $380\text{–}520\text{px}$ | `440px` | Maximum width of the sticky purchase column |
 
 ## Formula & Procedural Algorithm
-$$W_{\text{gallery}} = r \cdot (W - g), \quad W_{\text{buybox}} = \min\left(W_{\max}, (1 - r)(W - g)\right)$$
+On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$ and $\tilde{g} = g / W$, let $w_{\text{gal}} = r(1 - \tilde{g})$ and $w_{\text{buy}} = \min\bigl(W_{\max}/W,\, (1 - r)(1 - \tilde{g})\bigr)$. The split gallery and sticky buy-box occupy:
+$$R_{\text{gal}} = [0, w_{\text{gal}}] \times [0, 1] \subset \Omega, \quad R_{\text{buy}} = [w_{\text{gal}} + \tilde{g},\, w_{\text{gal}} + \tilde{g} + w_{\text{buy}}] \times [y_b, y_b + h_b] \subset \Omega$$
+where $y_b = \operatorname{clamp}(y_{\text{scroll}} / H,\, 0,\, 1 - h_b)$, $\mu(R_{\text{gal}}) = w_{\text{gal}}$, and $\mu(R_{\text{buy}}) = w_{\text{buy}} h_b$.
 
 ```text
-function layout_pdp_split(W, g, r, buybox_max_w, scroll_y):
-  w_gal = r * (W - g)
-  w_buy = min(buybox_max_w, (1 - r) * (W - g))
-  y_buy = clamp(scroll_y, 0, max(0, gallery_h - buybox_h))
-  return (rect(0, 0, w_gal, gallery_h), rect(w_gal + g, y_buy, w_buy, buybox_h))
+function layout_pdp_split(W, H, g, r, buybox_max_w, buybox_h, scroll_y):
+  g_norm = g / W
+  w_gal = r * (1 - g_norm)
+  w_buy = min(buybox_max_w / W, (1 - r) * (1 - g_norm))
+  hb = buybox_h / H
+  yb = clamp(scroll_y / H, 0, max(0, 1 - hb))
+  R_gal = omega_rect(0, w_gal, 0, 1)
+  R_buy = omega_rect(w_gal + g_norm, w_gal + g_norm + w_buy, yb, yb + hb)
+  return (R_gal, R_buy)
 ```
 
 ## Grounded References & Standards

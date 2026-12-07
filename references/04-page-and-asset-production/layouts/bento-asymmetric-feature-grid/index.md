@@ -13,16 +13,21 @@ Modular multi-cell grid combining heterogeneous card spans (2x1, 1x2, 2x2) withi
 | `min_card_span` | columns | $3\text{–}6$ | `4` | Minimum column span per feature card on desktop |
 
 ## Formula & Procedural Algorithm
-$$u = \frac{W - g(C - 1)}{C}, \quad W_{\text{cell}}(s) = s \cdot u + (s - 1) \cdot g$$
+On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$ and normalized gutter $\tilde{g} = g / W$, the unit column track is $\tilde{u} = \frac{1 - \tilde{g}(C - 1)}{C}$. Each heterogeneous cell with span $(s_c, s_r)$ at $(c, r)$ occupies:
+$$R_{c,r} = [x_0, x_0 + w_s] \times [y_0, y_0 + h_s] \subset \Omega, \quad w_s = s_c \tilde{u} + (s_c - 1)\tilde{g}, \quad h_s = \frac{W}{H}\bigl(s_r \tilde{u} + (s_r - 1)\tilde{g}\bigr)$$
+with $x_0 = c(\tilde{u} + \tilde{g})$, $y_0 = r \frac{W}{H}(\tilde{u} + \tilde{g})$, area measure $\mu(R_{c,r}) = w_s h_s$, and cell aspect ratio $\rho = \frac{w_s W}{h_s H}$.
 
 ```text
-function place_bento_grid(W, C, g, spans):
-  u = (W - g * (C - 1)) / C
+function place_bento_grid(W, H, C, g, spans):
+  g_norm = g / W
+  u_norm = (1 - g_norm * (C - 1)) / C
   cells = []
   for (col, row, cs, rs) in spans:
-    x = col * (u + g)
-    y = row * (u + g)
-    cells.append(rect(x, y, cs * u + (cs - 1) * g, rs * u + (rs - 1) * g))
+    x0 = col * (u_norm + g_norm)
+    y0 = row * (W / H) * (u_norm + g_norm)
+    ws = cs * u_norm + (cs - 1) * g_norm
+    hs = (W / H) * (rs * u_norm + (rs - 1) * g_norm)
+    cells.append(omega_rect(x0, x0 + ws, y0, y0 + hs))
   return cells
 ```
 

@@ -13,17 +13,21 @@ Deliberately fragmented, anti-hierarchical collage layout combining mismatched t
 | `overlap_pct` | percent | $5\text{–}30$ | `14` | Maximum allowed bounding-box intersection ratio between adjacent fragments |
 
 ## Formula & Procedural Algorithm
-$$\theta_i \in [-\theta_{\max}, \theta_{\max}], \quad S_i = S_0 \cdot v^{u_i}, \quad \text{IoU}(B_i, B_j) = \frac{|B_i \cap B_j|}{|B_i \cup B_j|} \le \frac{\text{overlap\_pct}}{100}$$
+On the normalized canvas $\Omega = [0, 1]^2$, each cutout fragment $R_{\text{base}, i} \subset \Omega$ with local centroid $\mathbf{c}_i$ undergoes a similarity transform with scale $\lambda_i = v^{u_i}$ and rotation $\theta_i \in [-\theta_{\max}, \theta_{\max}]$:
+$$R'_i = \lambda_i \mathbf{R}(\theta_i)(R_{\text{base}, i} - \mathbf{c}_i) + \mathbf{c}_i + \mathbf{t}_i \subset \Omega, \quad \mu(R'_i) = \lambda_i^2 \mu(R_{\text{base}, i})$$
+subject to bounded pairwise overlap $\operatorname{IoU}(R'_i, R'_j) = \frac{\mu(R'_i \cap R'_j)}{\mu(R'_i \cup R'_j)} \le \frac{\text{overlap\_pct}}{100}$.
 
 ```text
 function layout_anti_grid_cutouts(W, H, fragments, jitter_deg, scale_var, overlap_pct):
   placed = []
   max_iou = overlap_pct / 100.0
   for frag in fragments:
-    scale = frag.base_scale * pow(scale_var, seeded_uniform(frag.id, -0.5, 0.5))
-    angle = seeded_uniform(frag.id, -jitter_deg, jitter_deg)
-    pos = find_slot_with_bounded_overlap(W, H, frag.size * scale, placed, max_iou)
-    placed.append(cutout_node(frag, pos, scale, angle))
+    scale = pow(scale_var, seeded_uniform(frag.id, -0.5, 0.5))
+    theta = deg_to_rad(seeded_uniform(frag.id, -jitter_deg, jitter_deg))
+    R_base = omega_rect(0, frag.w / W, 0, frag.h / H)
+    t = find_slot_with_bounded_iou(R_base, scale, theta, placed, max_iou)
+    R_prime = similarity_transform(R_base, scale, theta, t)
+    placed.append(R_prime)
   return placed
 ```
 

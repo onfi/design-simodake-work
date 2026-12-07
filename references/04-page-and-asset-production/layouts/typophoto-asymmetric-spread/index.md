@@ -13,16 +13,21 @@ Dual-page editorial spread fusing high-contrast photographic plates with bold ty
 | `rule_weight` | length | $2\text{–}12\text{px}$ | `6px` | Stroke thickness of structural typographic bars and dividers |
 
 ## Formula & Procedural Algorithm
-$$W_{\text{spread}} = 2 W_{\text{page}} + g, \quad A_{\text{photo}} = r_{\text{photo}} \cdot W_{\text{spread}} \cdot H, \quad \Delta x_{\text{bridge}} = W_{\text{page}} - x_{\text{anchor}}$$
+On the normalized spread canvas $\Omega = [0, 1]^2$ (mapped to physical spread $W_{\text{spread}} = 2 W_{\text{page}} + g$ via $(X, Y) = (u W_{\text{spread}}, v H)$), let $p = W_{\text{page}} / W_{\text{spread}}$, gutter $g_u = g / W_{\text{spread}}$, and rule thickness $t_v = \text{rule\_weight} / H$. The photographic plate, gutter-bridging rule, and asymmetric copy column occupy:
+$$R_{\text{photo}} = [1 - r_{\text{photo}},\; 1] \times [0, 0.78], \quad R_{\text{bar}} = [0.08 p,\; 1.25 p + g_u] \times [0.14,\; 0.14 + t_v]$$
+$$R_{\text{copy}} = [0.08 p,\; 1 - r_{\text{photo}} - 0.04 p] \times [0.24, 0.92]$$
+with area measures $\mu(R_{\text{photo}}) = 0.78\, r_{\text{photo}}$, $\mu(R_{\text{bar}}) = (1.17 p + g_u) t_v$, and $\mu(R_{\text{copy}}) = 0.68(1 - r_{\text{photo}} - 0.12 p)$.
 
 ```text
 function layout_typophoto_spread(W_page, H, gutter_px, photo_share, rule_weight):
-  W_spread = 2 * W_page + gutter_px
-  photo_w = photo_share * W_spread
-  photo_plate = rect(x=W_spread - photo_w, y=0, w=photo_w, h=0.78 * H)
-  bridge_bar = rect(x=0.08 * W_page, y=0.14 * H, w=W_page + gutter_px + 0.25 * W_page, h=rule_weight)
-  copy_col = rect(x=0.08 * W_page, y=0.24 * H, w=W_spread - photo_w - 0.12 * W_page, h=0.68 * H)
-  return (photo_plate, bridge_bar, copy_col)
+  W_spread = 2.0 * W_page + gutter_px
+  p = W_page / W_spread
+  g_u = gutter_px / W_spread
+  t_v = rule_weight / H
+  R_photo = rect(1.0 - photo_share, 0.0, photo_share, 0.78)
+  R_bar   = rect(0.08 * p, 0.14, 1.17 * p + g_u, t_v)
+  R_copy  = rect(0.08 * p, 0.24, 1.0 - photo_share - 0.12 * p, 0.68)
+  return (scale(R_photo, W_spread, H), scale(R_bar, W_spread, H), scale(R_copy, W_spread, H))
 ```
 
 ## Grounded References & Standards

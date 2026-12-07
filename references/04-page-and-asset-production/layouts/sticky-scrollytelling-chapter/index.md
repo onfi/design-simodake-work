@@ -13,14 +13,19 @@ Narrative progression layout where a pinned visual stage updates statefully as d
 | `step_vh` | viewport % | $60\text{–}110$ | `85` | Vertical scroll distance per narrative chapter |
 
 ## Formula & Procedural Algorithm
-$$i_{\text{active}} = \left\lfloor \frac{y_{\text{scroll}} - y_{\text{start}}}{\text{step\_vh} \cdot H_{\text{vp}} / 100} \right\rfloor, \quad i \in [0, N - 1]$$
+On the normalized viewport canvas $\Omega = [0, 1]^2$ (mapped via $(X, Y) = (uW, vH_{\text{vp}})$) with media-column proportion $r_{\text{media}} = \text{media\_col}$, the viewport partitions as $\Omega = R_{\text{narrative}} \sqcup R_{\text{stage}}$:
+$$R_{\text{narrative}} = [0,\; 1 - r_{\text{media}}] \times [0, 1], \quad R_{\text{stage}} = [1 - r_{\text{media}},\; 1] \times [0, 1]$$
+with area measures $\mu(R_{\text{narrative}}) = 1 - r_{\text{media}}$ and $\mu(R_{\text{stage}}) = r_{\text{media}}$. Across $N$ narrative chapters with step height $\Delta y_{\text{step}} = \frac{\text{step\_vh}}{100} H_{\text{vp}}$, the active chapter index is:
+$$i_{\text{active}} = \text{clamp}\!\left(\left\lfloor \frac{y_{\text{scroll}} - y_{\text{start}}}{\Delta y_{\text{step}}} \right\rfloor,\; 0,\; N - 1\right)$$
 
 ```text
-function evaluate_scrollytelling(scroll_y, y_start, H_vp, step_vh, N):
+function evaluate_scrollytelling(W, H_vp, scroll_y, y_start, step_vh, N, media_col=0.58):
+  R_narrative = rect(0.0, 0.0, 1.0 - media_col, 1.0)
+  R_stage     = rect(1.0 - media_col, 0.0, media_col, 1.0)
   step_px = (step_vh / 100.0) * H_vp
   idx = clamp(floor((scroll_y - y_start) / step_px), 0, N - 1)
   progress = clamp(((scroll_y - y_start) % step_px) / step_px, 0.0, 1.0)
-  return (idx, progress)
+  return (scale(R_narrative, W, H_vp), scale(R_stage, W, H_vp), idx, progress)
 ```
 
 ## Grounded References & Standards

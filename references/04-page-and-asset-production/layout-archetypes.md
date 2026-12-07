@@ -62,6 +62,10 @@ Select the optimal layout archetype **per page or print spread** using Phase 2's
 - **Jan Tschichold**, *The Form of the Book* (Van de Graaf Canon).
 - **ISO 216**, A-series proportional geometry ($1:\sqrt{2}$).
 
+## Plane-Geometry Region Notation ($\Omega = [0,1]^2$)
+Every layout formula defines explicit element coordinates, similarity transforms ($\lambda \mathbf{R}(\theta)\mathbf{p} + \mathbf{t}$), angles ($\theta$), and area measures ($\mu(R)$) on the normalized canvas $\Omega = [0,1]^2$:
+$$R_{\text{id}} = [x_0, x_1] \times [y_0, y_1] \subset \Omega, \quad \mu(R_{\text{id}}) = (x_1 - x_0)(y_1 - y_0)$$
+
 ## Layout Skeleton Divergence Protocol (Phase 2)
 Never render 4 Phase 2 proposals using the same vertical stack (`Hero -> 2 Cards -> 5 Steps`). Use [layout-skeleton-catalog.md](layout-skeleton-catalog.md) to mix **Mode A (32-Skeleton Family Catalog)** and **Mode B (Random-Seed Mathematical Layout Synthesis)** across proposals:
 - **Split / Sticky Hero** (`split-screen-sticky-hero`)

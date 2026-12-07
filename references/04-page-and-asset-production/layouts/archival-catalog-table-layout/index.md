@@ -13,13 +13,19 @@ High-density, monospace-aligned tabular catalog for datasets, archives, or finan
 | `mono_cols` | boolean | `true` | `false` | `true` | Enforces tabular-nums for numeric columns |
 
 ## Formula & Procedural Algorithm
-$$W_{\text{table}} = \sum_{j=1}^{M} W_{\text{col}, j}, \quad \text{rows\_visible} = \left\lfloor \frac{H_{\text{vp}} - H_{\text{header}}}{H_{\text{row}}} \right\rfloor$$
+On the normalized canvas $\Omega = [0, 1]^2$ mapped via $(X, Y) = (uW_{\text{table}}, vH_{\text{vp}})$, let $h_0 = H_{\text{header}} / H_{\text{vp}}$ and $\Delta y = H_{\text{row}} / H_{\text{vp}}$. The sticky header and table cells partition $\Omega$ as:
+$$R_{\text{header}} = [0, 1] \times [0, h_0] \subset \Omega, \quad R_{i,j} = [x_{j-1}, x_j] \times [h_0 + i\,\Delta y,\, h_0 + (i+1)\Delta y] \subset \Omega$$
+where $x_j - x_{j-1} = W_{\text{col}, j} / W_{\text{table}}$, $\mu(R_{i,j}) = (x_j - x_{j-1})\Delta y$, and $\text{rows\_visible} = \lfloor (1 - h_0) / \Delta y \rfloor$.
 
 ```text
 function layout_archival_table(H_vp, row_h, header_h, col_widths):
   total_w = sum(col_widths)
-  visible_rows = floor((H_vp - header_h) / row_h)
-  return (total_w, visible_rows)
+  h0 = header_h / H_vp
+  dy = row_h / H_vp
+  visible_rows = floor((1 - h0) / dy)
+  # Normalized Omega = [0, 1]^2 cell regions R_{i,j}
+  x_edges = prefix_sums(col_widths) / total_w
+  return (total_w, visible_rows, h0, dy, x_edges)
 ```
 
 ## Grounded References & Standards

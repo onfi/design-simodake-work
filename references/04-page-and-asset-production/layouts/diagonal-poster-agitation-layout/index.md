@@ -13,16 +13,19 @@ High-energy diagonal composition rotating primary typographic beams, photographi
 | `wedge_contrast` | ratio | $0.60\text{–}0.95$ | `0.85` | Luminance separation between intersecting diagonal planes and background |
 
 ## Formula & Procedural Algorithm
-$$x' = x \cos\theta - y \sin\theta, \quad y' = x \sin\theta + y \cos\theta, \quad L_{\text{diag}} = W \cos\theta + H \sin\theta$$
+On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$ and oblique angle $\theta = \text{axis\_deg} \cdot \frac{\pi}{180}$, let $b = \text{beam\_ratio}$ and $L = \cos\theta + \tfrac{H}{W}\sin\theta$. Defining the centered beam $R_0 = [-\tfrac{L}{2}, \tfrac{L}{2}] \times [-\tfrac{b}{2}, \tfrac{b}{2}]$, the primary beam and counter-wedge are rigid/similarity transforms clipped to $\Omega$:
+$$R'_{\text{beam}} = \bigl(\mathbf{R}(-\theta) R_0 + \mathbf{c}_1\bigr) \cap \Omega, \quad R'_{\text{wedge}} = \bigl(\lambda \mathbf{R}(\theta) R_0 + \mathbf{c}_2\bigr) \cap \Omega$$
+where $\mathbf{c}_1 = (0.50, 0.45)$, $\mathbf{c}_2 = (0.65, 0.72)$, $\lambda = 0.60$, and $\mu(R'_{\text{beam}}) \le L b$.
 
 ```text
 function layout_diagonal_agitation(W, H, axis_deg, beam_ratio):
   theta = deg_to_rad(axis_deg)
-  beam_h = beam_ratio * H
-  diag_span = W * cos(theta) + H * sin(theta)
-  primary_beam = rotated_rect(cx=0.5 * W, cy=0.45 * H, w=diag_span, h=beam_h, angle=-theta)
-  counter_wedge = rotated_rect(cx=0.65 * W, cy=0.72 * H, w=0.6 * diag_span, h=0.5 * beam_h, angle=theta)
-  return clip_to_canvas([primary_beam, counter_wedge], W, H)
+  b = beam_ratio
+  L = cos(theta) + (H / W) * sin(theta)
+  R0 = omega_rect(-L / 2, L / 2, -b / 2, b / 2)
+  R_beam = intersect(rigid_transform(R0, theta=-theta, t=(0.50, 0.45)), Omega)
+  R_wedge = intersect(similarity_transform(R0, scale=0.60, theta=theta, t=(0.65, 0.72)), Omega)
+  return (R_beam, R_wedge)
 ```
 
 ## Grounded References & Standards

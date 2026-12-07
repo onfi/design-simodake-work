@@ -13,20 +13,22 @@ Scientific field-dossier and archival plate layout pairing an oversized numbered
 | `meta_cols` | integer | $2\text{–}4$ | `3` | Number of tabular taxonomy and observation columns in the metadata matrix |
 
 ## Formula & Procedural Algorithm
-$$W_{\text{plate}} = r_{\text{plate}} \cdot W_{\text{inner}}, \quad W_{\text{meta}} = W_{\text{inner}} - W_{\text{plate}} - g, \quad t_k = k \cdot \Delta_{\text{ruler}}, \quad k \in \left\{0, \dots, \left\lfloor \frac{L_{\text{edge}}}{\Delta_{\text{ruler}}} \right\rfloor\right\}$$
+On the normalized unit canvas $\Omega = [0, 1]^2$ (mapped via $(X, Y) = (uW, vH)$) with normalized margins $m_u = m / W$, $m_v = m / H$ and gutter $g_u = g / W$, the inner frame $R_{\text{inner}} = [m_u, 1 - m_u] \times [m_v, 1 - m_v] \subset \Omega$ has width $w_{\text{in}} = 1 - 2m_u$ and height $h_{\text{in}} = 1 - 2m_v$. It partitions into the specimen plate $R_{\text{plate}}$ and $C_{\text{meta}}$ taxonomy columns $R_{\text{col},c}$:
+$$R_{\text{plate}} = [m_u,\; m_u + w_p] \times [m_v,\; 1 - m_v], \quad w_p = r_{\text{plate}} \cdot w_{\text{in}}, \quad \mu(R_{\text{plate}}) = w_p h_{\text{in}}$$
+$$R_{\text{col},c} = [x_c,\; x_c + w_c] \times [m_v,\; 1 - m_v], \quad w_c = \frac{w_{\text{in}} - w_p - g_u}{C_{\text{meta}}}, \quad x_c = m_u + w_p + g_u + c \cdot w_c, \quad \mu(R_{\text{col},c}) = w_c h_{\text{in}}$$
+Perimeter scale ticks sit at normalized coordinates $u_k = m_u + k \Delta u$ for $\Delta u = \text{ruler\_step\_px} / W$ and $k \in \{0, \dots, \lfloor w_p / \Delta u \rfloor\}$.
 
 ```text
 function layout_specimen_dossier(W, H, plate_ratio, ruler_step_px, meta_cols, margin=24, gap=16):
-  W_in = W - 2 * margin
-  H_in = H - 2 * margin
-  plate_w = plate_ratio * W_in
-  plate = rect(margin, margin, plate_w, H_in)
-  ticks = [k * ruler_step_px for k in range(floor(plate_w / ruler_step_px) + 1)]
-  meta_x = margin + plate_w + gap
-  meta_w = W_in - plate_w - gap
-  col_w = meta_w / meta_cols
-  dossier_grid = [rect(meta_x + c * col_w, margin, col_w, H_in) for c in range(meta_cols)]
-  return (plate, ticks, dossier_grid)
+  m_u, m_v, g_u = margin / W, margin / H, gap / W
+  w_in, h_in = 1.0 - 2.0 * m_u, 1.0 - 2.0 * m_v
+  w_p = plate_ratio * w_in
+  R_plate = rect(m_u, m_v, w_p, h_in)
+  du = ruler_step_px / W
+  ticks = [m_u + k * du for k in range(floor(w_p / du) + 1)]
+  w_c = (w_in - w_p - g_u) / meta_cols
+  dossier_cols = [rect(m_u + w_p + g_u + c * w_c, m_v, w_c, h_in) for c in range(meta_cols)]
+  return (scale(R_plate, W, H), [u * W for u in ticks], [scale(R, W, H) for R in dossier_cols])
 ```
 
 ## Grounded References & Standards

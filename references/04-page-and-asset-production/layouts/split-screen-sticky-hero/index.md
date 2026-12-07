@@ -13,14 +13,19 @@ Dual-column viewport-height composition pairing a fixed or sticky visual/interac
 | `gap` | length | $0\text{–}32\text{px}$ | `0px` | Gutter between the two split panes |
 
 ## Formula & Procedural Algorithm
-$$W_{\text{left}} = r \cdot (W - g), \quad W_{\text{right}} = (1 - r) \cdot (W - g), \quad y_{\text{sticky}} = \text{clamp}(y_{\text{scroll}}, 0, H_{\text{content}} - H_{\text{vp}})$$
+On the normalized viewport canvas $\Omega = [0, 1]^2$ (mapped via $(X, Y) = (uW, vH_{\text{vp}})$) with split ratio $r = \text{split\_ratio}$ and normalized gutter $g_u = g / W$, the two panes partition the active width:
+$$R_{\text{left}} = [0,\; w_L] \times [0, 1], \quad R_{\text{right}} = [w_L + g_u,\; 1] \times [0, 1], \quad w_L = r(1 - g_u), \quad w_R = (1 - r)(1 - g_u)$$
+with area measures $\mu(R_{\text{left}}) = w_L$, $\mu(R_{\text{right}}) = w_R$, and sticky vertical clamp $y_{\text{pin}} = \text{clamp}(y_{\text{scroll}}, 0, \max(0, H_{\text{content}} - H_{\text{vp}}))$.
 
 ```text
-function layout_split_sticky(W, H_vp, r, g, scroll_y, content_h):
-  w_left = r * (W - g)
-  w_right = (1 - r) * (W - g)
+function layout_split_sticky(W, H_vp, r, g, scroll_y, content_h, sticky_side="right"):
+  g_u = g / W
+  w_L = r * (1.0 - g_u)
+  w_R = (1.0 - r) * (1.0 - g_u)
+  R_left  = rect(0.0, 0.0, w_L, 1.0)
+  R_right = rect(w_L + g_u, 0.0, w_R, 1.0)
   y_pin = clamp(scroll_y, 0, max(0, content_h - H_vp))
-  return (rect(0, 0, w_left, content_h), rect(w_left + g, y_pin, w_right, H_vp))
+  return (scale(R_left, W, H_vp), scale(R_right, W, H_vp), y_pin, sticky_side)
 ```
 
 ## Grounded References & Standards

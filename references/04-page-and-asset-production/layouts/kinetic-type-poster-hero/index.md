@@ -13,13 +13,16 @@ Typographic-first hero treating oversized display letterforms as structural arch
 | `line_height` | unitless | $0.82\text{–}1.00$ | `0.88` | Tight vertical leading for poster-like density |
 
 ## Formula & Procedural Algorithm
-$$S_{\text{font}} = \text{clamp}(S_{\min}, \frac{\text{scale\_vw}}{100} \cdot W, S_{\max}), \quad \Delta x_{\text{scroll}} = k \cdot \frac{y_{\text{scroll}}}{H_{\text{vp}}}$$
+On the normalized unit canvas $\Omega = [0, 1]^2$ (mapped to physical dimensions via $(X, Y) = (uW, vH_{\text{vp}})$), define the full-bleed stage $R_{\text{stage}} = [0, 1] \times [0, 1] = \Omega$ ($\mu(R_{\text{stage}}) = 1$) and the kinetic display frame $R_{\text{type}} = [x_0, x_1] \times [y_0, y_1] \subset \Omega$ with area $\mu(R_{\text{type}}) = (x_1 - x_0)(y_1 - y_0)$. Under normalized scroll progress $s = \text{clamp}(y_{\text{scroll}} / H_{\text{vp}}, 0, 1)$, the frame undergoes horizontal translation $\mathbf{t}(s) = (k s, 0)$ with $\theta = 0^\circ$:
+$$R'_{\text{type}}(s) = R_{\text{type}} + \mathbf{t}(s), \quad S_{\text{font}} = \text{clamp}\!\left(S_{\min},\; \frac{\text{scale\_vw}}{100} \cdot W,\; S_{\max}\right), \quad \Delta v = \text{line\_height} \cdot \frac{S_{\text{font}}}{H_{\text{vp}}}$$
 
 ```text
-function compute_kinetic_type(W, H_vp, scroll_y, scale_vw, tracking, lh):
+function compute_kinetic_type(W, H_vp, scroll_y, scale_vw, tracking, lh, k=0.08):
   font_px = clamp(48, (scale_vw / 100.0) * W, 220)
-  shift_x = (scroll_y / H_vp) * (0.08 * W)
-  return text_frame(size=font_px, tracking=tracking, leading=lh, offset_x=shift_x)
+  s = clamp(scroll_y / H_vp, 0.0, 1.0)
+  R_type = rect(0.05, 0.15, 0.90, 0.70)        # normalized in Omega = [0, 1]^2
+  R_prime = translate(R_type, dx=k * s, dy=0)
+  return text_frame(region=R_prime, px_rect=scale(R_prime, W, H_vp), size=font_px, tracking=tracking, leading=lh)
 ```
 
 ## Grounded References & Standards

@@ -12,8 +12,8 @@ Enforces an austere tri-value propaganda and avant-garde editorial palette built
 | `paper_lightness` | OKLCH $L$ | $0.91\text{–}0.97$ | `0.95` | Warm off-white paper ground |
 
 ## Formula & Procedural Algorithm
-All chromatic energy is concentrated into a single signal red ($C_{\text{signal}} \ge 0.22$) while surfaces and typography remain strictly achromatic ($C \le 0.015$):
-$$C_{\text{neutral}} \le 0.015, \qquad L_{\text{paper}} - L_{\text{ink}} \ge 0.78, \qquad C_{\text{signal}} \in [0.22, 0.27]$$
+All chromatic energy is concentrated into a single signal red ($C_{\text{signal}} \ge 0.22$) over a 3-region partition $\Omega = R_{\text{paper}} \sqcup R_{\text{ink}} \sqcup R_{\text{signal}} \subset [0,1]^2$ with adjacency constraint:
+$$C_{\text{neutral}} \le 0.015, \quad \mu(R_{\text{paper}}) \ge 0.55, \quad \mu(R_{\text{signal}}) \in [0.08, 0.22], \quad \dim(\partial R_i \cap \partial R_j) = 1 \implies c(R_i) \neq c(R_j)$$
 
 ```text
 function build_constructivist_palette(h_red = 27, L_paper = 0.95):

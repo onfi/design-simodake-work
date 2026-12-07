@@ -13,8 +13,8 @@ Enforces strict visual-weight budgeting across the viewport: $60\%$ neutral canv
 | `accent_pct` | percentage ($\%$) | $5\text{–}15$ | `10` | High-chroma focal accent area budget |
 
 ## Formula & Procedural Algorithm
-Area-weighted chroma is conserved by coupling surface area $A_i$ inversely with chroma $C_i$:
-$$\sum_{i} A_i = 1.0, \qquad A_{\text{accent}} \le 0.10 \implies C_{\text{accent}} \gg C_{\text{dominant}}$$
+Partition the unit canvas $\Omega = [0,1]^2$ into measurable color regions $\Omega = \bigsqcup_{i=1}^{3} R_i$ with Lebesgue area measure $\mu(R_i)$ and adjacency-coloring guard:
+$$\mu(R_{\text{dom}}) = 0.60, \quad \mu(R_{\text{sec}}) = 0.30, \quad \mu(R_{\text{acc}}) = 0.10, \quad \dim(\partial R_i \cap \partial R_j) = 1 \implies c(R_i) \neq c(R_j)$$
 
 ```text
 function validate_60_30_10_budget(areas, chromas):

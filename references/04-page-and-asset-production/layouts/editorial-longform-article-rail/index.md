@@ -13,14 +13,19 @@ Reading-optimized single-column prose measure flanked by a narrow marginalia rai
 | `rail_gap` | length | $32\text{–}64\text{px}$ | `48px` | Separation between prose column and rail |
 
 ## Formula & Procedural Algorithm
-$$W_{\text{total}} = W_{\text{prose}}(66\text{ch}) + g_{\text{rail}} + W_{\text{rail}}, \quad \text{margin} = \frac{W_{\text{vp}} - W_{\text{total}}}{2}$$
+On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW_{\text{vp}}, vH)$, let $w_p = W_{\text{prose}}(66\text{ch}) / W_{\text{vp}}$, $w_r = W_{\text{rail}} / W_{\text{vp}}$, $\tilde{g} = g_{\text{rail}} / W_{\text{vp}}$, and $x_p = \max\bigl(24 / W_{\text{vp}},\, \tfrac{1 - (w_p + \tilde{g} + w_r)}{2}\bigr)$. The prose and marginalia rail regions are:
+$$R_{\text{prose}} = [x_p,\, x_p + w_p] \times [0, 1] \subset \Omega, \quad R_{\text{rail}} = [x_p + w_p + \tilde{g},\, x_p + w_p + \tilde{g} + w_r] \times [0, 1] \subset \Omega$$
+with area measures $\mu(R_{\text{prose}}) = w_p$, $\mu(R_{\text{rail}}) = w_r$, and prose-to-rail ratio $w_p / w_r$.
 
 ```text
 function layout_longform_rail(W_vp, prose_px, rail_w, rail_gap):
-  total_w = prose_px + rail_gap + rail_w
-  x_prose = max(24, (W_vp - total_w) / 2)
-  x_rail = x_prose + prose_px + rail_gap
-  return (rect(x_prose, 0, prose_px, H), rect(x_rail, 0, rail_w, H))
+  wp = prose_px / W_vp
+  wr = rail_w / W_vp
+  g_norm = rail_gap / W_vp
+  xp = max(24 / W_vp, (1 - (wp + g_norm + wr)) / 2)
+  R_prose = omega_rect(xp, xp + wp, 0, 1)
+  R_rail = omega_rect(xp + wp + g_norm, xp + wp + g_norm + wr, 0, 1)
+  return (R_prose, R_rail)
 ```
 
 ## Grounded References & Standards

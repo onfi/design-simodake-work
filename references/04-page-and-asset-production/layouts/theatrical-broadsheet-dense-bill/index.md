@@ -13,18 +13,22 @@ High-density letterpress-inspired broadsheet packing stacked horizontal banners,
 | `type_contrast` | ratio | $3.0\text{–}8.0$ | `5.5` | Scale ratio between the headline display tier and fine-print billing rows |
 
 ## Formula & Procedural Algorithm
-$$h_i = H_{\text{inner}} \cdot \frac{w_i / \sqrt{m_i}}{\sum_{j=1}^{N} w_j / \sqrt{m_j}}, \quad S_{\text{tier},i} = \text{clamp}\!\left(S_{\min},\; \frac{W_{\text{inner}}}{c_i \cdot k_{\text{glyph}}},\; S_{\max}\right)$$
+On the normalized unit canvas $\Omega = [0, 1]^2$ (mapped via $(X, Y) = (uW, vH)$) with normalized margins $m_u = m_x / W$, $m_v = m_y / H$, the inner broadsheet $R_{\text{inner}} = [m_u, 1 - m_u] \times [m_v, 1 - m_v] \subset \Omega$ ($w_{\text{in}} = 1 - 2m_u$, $h_{\text{in}} = 1 - 2m_v$) partitions vertically into $N$ edge-to-edge bands $R_{\text{inner}} = \bigsqcup_{i=1}^{N} R_i$:
+$$R_i = [m_u,\; 1 - m_u] \times [y_{i-1},\; y_i], \quad h_i = y_i - y_{i-1} = h_{\text{in}} \cdot \frac{w_i / \sqrt{m_i}}{\sum_{j=1}^{N} w_j / \sqrt{m_j}}, \quad \mu(R_i) = w_{\text{in}} h_i$$
+with display type scale per tier clamped to $S_{\text{tier},i} = \text{clamp}\!\left(S_{\min},\; \frac{w_{\text{in}} W}{c_i \cdot k_{\text{glyph}}},\; S_{\max}\right)$.
 
 ```text
-function layout_theatrical_broadsheet(W, H, tiers, rule_density, type_contrast):
-  y = margin_y
-  H_inner = H - 2 * margin_y
+function layout_theatrical_broadsheet(W, H, tiers, rule_density, type_contrast, mx=16, my=16):
+  m_u, m_v = mx / W, my / H
+  w_in, h_in = 1.0 - 2.0 * m_u, 1.0 - 2.0 * m_v
+  y = m_v
   total_weight = sum(t.weight / sqrt(t.lines) for t in tiers)
   bands = []
   for t in tiers:
-    band_h = H_inner * ((t.weight / sqrt(t.lines)) / total_weight)
-    bands.append(horizontal_band(x=margin_x, y=y, w=W - 2 * margin_x, h=band_h, rule=t.has_rule))
-    y += band_h
+    h_i = h_in * ((t.weight / sqrt(t.lines)) / total_weight)
+    R_i = rect(m_u, y, w_in, h_i)               # normalized in Omega = [0, 1]^2
+    bands.append((R_i, scale(R_i, W, H), t.has_rule))
+    y += h_i
   return bands
 ```
 

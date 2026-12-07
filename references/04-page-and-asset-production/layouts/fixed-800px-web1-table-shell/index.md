@@ -13,16 +13,24 @@ Early-web fixed-width ($760\text{–}800\text{px}$) nested-cell layout frame bou
 | `cell_pad` | length | $4\text{–}12\text{px}$ | `8px` | Uniform internal cell padding inside structural compartments |
 
 ## Formula & Procedural Algorithm
-$$x_0 = \max\!\left(0,\; \left\lfloor \frac{W_{\text{vp}} - W_{\text{shell}}}{2} \right\rfloor\right), \quad W_{\text{main}} = W_{\text{shell}} - W_{\text{nav}} - 3 b$$
+On the normalized canvas $\Omega = [0, 1]^2$ with $(X, Y) = (uW_{\text{vp}}, vH_{\text{vp}})$, let $w_s = \min(1, W_{\text{shell}} / W_{\text{vp}})$, $x_0 = \max\bigl(0,\, \tfrac{1 - w_s}{2}\bigr)$, $h_b = 90 / H_{\text{vp}}$, $w_n = W_{\text{nav}} / W_{\text{vp}}$, $\tilde{b}_x = b / W_{\text{vp}}$, $\tilde{b}_y = b / H_{\text{vp}}$, and $w_m = w_s - w_n - 3\tilde{b}_x$. The table shell partitions into:
+$$R_{\text{banner}} = [x_0,\, x_0 + w_s] \times [0, h_b] \subset \Omega, \quad R_{\text{nav}} = [x_0,\, x_0 + w_n] \times [h_b + \tilde{b}_y, 1] \subset \Omega$$
+$$R_{\text{main}} = [x_0 + w_n + \tilde{b}_x,\, x_0 + w_n + \tilde{b}_x + w_m] \times [h_b + \tilde{b}_y, 1] \subset \Omega$$
+with $\mu(R_{\text{banner}}) = w_s h_b$, $\mu(R_{\text{nav}}) = w_n(1 - h_b - \tilde{b}_y)$, and $\mu(R_{\text{main}}) = w_m(1 - h_b - \tilde{b}_y)$.
 
 ```text
 function layout_web1_table_shell(W_vp, H_vp, shell_w, nav_w, cell_pad, border=1):
-  x0 = max(0, floor((W_vp - shell_w) / 2))
-  banner = rect(x0, 0, shell_w, 90)
-  nav_col = rect(x0, 90 + border, nav_w, H_vp - 90 - border)
-  main_w = shell_w - nav_w - 3 * border
-  main_col = rect(x0 + nav_w + border, 90 + border, main_w, H_vp - 90 - border)
-  return (inset(banner, cell_pad), inset(nav_col, cell_pad), inset(main_col, cell_pad))
+  ws = min(1.0, shell_w / W_vp)
+  x0 = max(0.0, (1.0 - ws) / 2)
+  hb = 90 / H_vp
+  wn = nav_w / W_vp
+  bx = border / W_vp
+  by = border / H_vp
+  wm = ws - wn - 3 * bx
+  R_banner = omega_rect(x0, x0 + ws, 0, hb)
+  R_nav = omega_rect(x0, x0 + wn, hb + by, 1.0)
+  R_main = omega_rect(x0 + wn + bx, x0 + wn + bx + wm, hb + by, 1.0)
+  return (inset(R_banner, cell_pad), inset(R_nav, cell_pad), inset(R_main, cell_pad))
 ```
 
 ## Grounded References & Standards

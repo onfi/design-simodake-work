@@ -7,7 +7,7 @@ Prevent identical vertical-stack layouts across proposals by combining **Mode A 
 ## 1. Two Complementary Layout Divergence Modes
 
 - **Mode A — Family-Grouped Layout Catalog (Curated / Drawn)**: Select intentionally or draw mechanically (`shuf` / PowerShell `Get-Random` / Python / Node) from the 8 structural families × 4 skeletons below, excluding previously shown skeletons.
-- **Mode B — Random-Seed Mathematical Layout Synthesis**: Mechanically draw a proportional system ($\phi \approx 1.618$, $\sqrt{2} \approx 1.414$, Van de Graaf $2:3:4:6$, Musical Fourth $4:3$, or Fibonacci `1:2:3:5`), a primary split axis, and a whitespace target $W_{\text{space}} \in [0.25, 0.58]$, then synthesize a fresh grid validated against **Birkhoff Order/Complexity** ($M = O/C$) and **Ngo 14 Interface Measures** (composite harmony $\ge 0.75$).
+- **Mode B — Random-Seed Mathematical & Plane-Geometry Layout Synthesis**: Mechanically draw a plane-geometry system (**Dynamic Symmetry Armature**, **Fibonacci Spiral Partition**, **Polar/Radial Orbit**, **Oblique Diagonal Shear**, or **Van de Graaf $2:3:4:6$ Canon**) and synthesize explicit $\Omega = [0,1]^2$ region sets $R_i = [x_0, x_1]\times[y_0, y_1]$, similarity transforms $\lambda \mathbf{R}(\theta)\mathbf{p}+\mathbf{t}$, and area measures $\mu(R_i)$ with whitespace $\mu(R_{\text{empty}}) \in [0.25, 0.58]$. Validate against **Birkhoff Order/Complexity** ($M = O/C$) and **Ngo 14 Interface Measures** ($\ge 0.75$).
 - **Flexible Phase 2 Mixing**: Mix Mode A and Mode B across proposals so no two candidates share the same page skeleton.
 
 ```text
