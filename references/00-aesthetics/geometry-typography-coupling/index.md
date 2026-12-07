@@ -8,16 +8,17 @@ Establishes a strict separation between the **Geometric Layer** $\mathcal{G} = \
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | enum | `parallel \| orthogonal \| tangent \| radial \| ridge` | `parallel` | Orientation relation between typographic baseline $\mathbf{b}_j(s)$ and geometric tangent $\mathbf{t}_i(s)$ |
+| `mode` | enum | `parallel \| edge_lerp \| orthogonal \| tangent \| radial \| ridge \| horizontal \| vertical` | `parallel` | Orientation operator derived from cut segments $\partial F_i$ or orthogonal axes ($0^\circ / 90^\circ$) |
+| `lerp_t` | ratio $t$ | $0.0\text{–}1.0$ | `0.5` | Angular interpolation weight $\theta_T = (1-t)\theta_1 + t\theta_2$ between two cut edges $e_1, e_2 \subset \partial F_i$ |
 | `tau_deg` | degrees ($^\circ$) | $0.0\text{–}5.0$ | `0.0` | Maximum angular deviation $|\theta_{T_j} - \theta_{\text{target}}|$ for non-accidental alignment |
 | `d0_norm` | normalized $\Omega$ | $-0.08\text{–}0.08$ | `0.018` | Signed normal offset from geometric boundary $\gamma_i(s)$ along $\mathbf{n}_i(s)$ ($0$ = riding on contour) |
 
 ## Formula & Procedural Algorithm
 On $\Omega = [0, 1]^2$ with $(X, Y) = (uW, vH)$, let $\mathcal{G} \perp \mathcal{T}$ denote decoupled layers where $\operatorname{fill}(T_j) = \emptyset$ and $\operatorname{border}(T_j) = \emptyset$. Given a geometric edge, axis, circle arc, or ridge curve $\gamma_i(s) \subset \Omega$ with unit tangent $\mathbf{t}_i(s)$ and unit normal $\mathbf{n}_i(s)$, the coupled typographic baseline $\mathbf{r}_j(s)$ is:
 $$\mathbf{r}_j(s) = \gamma_i(s) + d_0\,\mathbf{n}_i(s), \qquad \mathbf{b}_j(s) = \frac{\mathbf{r}'_j(s)}{\|\mathbf{r}'_j(s)\|}$$
-satisfying $|\theta_{T_j}(s) - \theta_{G_i}(s)| \le \tau$ (for `parallel` / `ridge`), $|\theta_{T_j}(s) - (\theta_{G_i}(s) \pm 90^\circ)| \le \tau$ (for `orthogonal`), and *A Contrario* non-accidentalness $\text{NFA} = N_T \cdot \mathbb{P}(|\theta_{T_j} - \theta_{G_i}| \le \tau) < \varepsilon$.
+satisfying $|\theta_{T_j}(s) - \theta_{G_i}(s)| \le \tau$ (for `parallel` / `ridge`), $|\theta_{T_j}(s) - (\theta_{G_i}(s) \pm 90^\circ)| \le \tau$ (for `orthogonal`), **cut-edge angular interpolation** $\theta_{T_j} = (1 - t)\theta_{e_1} + t\theta_{e_2}$ between two boundary cut segments $e_1, e_2 \subset \partial F_i$ (e.g., $t = 0.75$ inside a radial sector $F_4$, or bisector $t = 0.50$), or simple axis-aligned **horizontal ($0^\circ$) / vertical ($90^\circ$)** baselines. *A Contrario* non-accidentalness holds via $\text{NFA} = N_T \cdot \mathbb{P}(|\theta_{T_j} - \theta_{\text{ref}}| \le \tau) < \varepsilon$.
 
-For direct LLM authoring, symbolic geometric references may be used interchangeably with explicit vectors—for example, given triangle $\triangle ABC \in \mathcal{G}$ or circle $C_1(\mathbf{c}, R) \in \mathcal{G}$, binding naked text $T_1$ as `parallel_to(edge="AC", d0=0.02)` (baseline parallel to edge $AC$ at normal offset $d_0$) or `tangent_to(circle="C1", theta=45deg)`.
+For direct LLM authoring, symbolic geometric references may be used interchangeably with explicit vectors—for example, `edge_lerp(e1="top", e2="bottom", t=0.75)` on face $F_4$, `parallel_to(edge="AC", d0=0.02)` on $\triangle ABC$, or `horizontal` / `vertical` when simplicity or narrow-flank legibility governs.
 
 ```text
 function couple_naked_typography(G_curve, text_run, mode = "parallel", d0 = 0.018, tau_deg = 0.0):
