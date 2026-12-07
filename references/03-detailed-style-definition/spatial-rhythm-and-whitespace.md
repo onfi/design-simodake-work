@@ -72,6 +72,16 @@ function validate_containment(g_micro, g_intra, p_container, g_inter, p_section)
 - [Subgrid Card Alignment](spacing-and-grid-systems/subgrid-card-alignment/index.md)
 - [Full-Bleed Breakout Container](spacing-and-grid-systems/full-bleed-breakout-container/index.md)
 - [Optical Margin & Inset Compensation](spacing-and-grid-systems/optical-margin-and-inset-compensation/index.md)
+- [Diagonal-Axis Constructivist Grid](spacing-and-grid-systems/diagonal-axis-constructivist-grid/index.md)
+- [Mandala Radial Concentric Grid](spacing-and-grid-systems/mandala-radial-concentric-grid/index.md)
+- [Hyper-Dense Annotated Margin Grid](spacing-and-grid-systems/hyper-dense-annotated-margin-grid/index.md)
+- [Neoplastic Orthogonal Partition Grid](spacing-and-grid-systems/neoplastic-orthogonal-partition-grid/index.md)
+- [Vorticist Acute Wedge Grid](spacing-and-grid-systems/vorticist-acute-wedge-grid/index.md)
+- [Symmetric Perspective Horizon Grid](spacing-and-grid-systems/symmetric-perspective-horizon-grid/index.md)
+- [Broken Deconstructed Overlap Grid](spacing-and-grid-systems/broken-deconstructed-overlap-grid/index.md)
+- [Square Jacket Band Partition Grid](spacing-and-grid-systems/square-jacket-band-partition-grid/index.md)
+- [Specimen Index Callout Grid](spacing-and-grid-systems/specimen-index-callout-grid/index.md)
+- [Continuous Folio Data Layer Grid](spacing-and-grid-systems/continuous-folio-data-layer-grid/index.md)
 
 ---
 

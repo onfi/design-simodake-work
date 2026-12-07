@@ -11,7 +11,7 @@ $$f_n = f_0 \cdot r^n, \quad n \in \{-2, -1, 0, 1, 2, 3, 4, 5\}$$
 
 ---
 
-## 2. Master Selection Index (20 Typography Systems & Techniques)
+## 2. Master Selection Index (34 Typography Systems & Techniques)
 
 | Typography System / Technique | Pairing / Focus | Scale Ratio $r$ | When to Choose | Deep-Dive Reference |
 | :--- | :--- | :--- | :--- | :--- |
@@ -35,6 +35,20 @@ $$f_n = f_0 \cdot r^n, \quad n \in \{-2, -1, 0, 1, 2, 3, 4, 5\}$$
 | **Modular Ratio & Musical Scale** | Geometric interval progression | $1.125 - 1.618$ | Systematic multi-level type hierarchies | [typography/modular-ratio-musical-scale/index.md](typography/modular-ratio-musical-scale/index.md) |
 | **Fluid Viewport Clamp Type** | Linear `clamp()` interpolation | Continuous | Smooth responsive scaling without breakpoint jumps | [typography/fluid-viewport-clamp-type/index.md](typography/fluid-viewport-clamp-type/index.md) |
 | **Micro-Label & Overline Metadata** | Wide-tracked uppercase micro | $1.000 - 1.125$ | Eyebrows, badges, timestamps, status tags | [typography/micro-label-and-overline-metadata/index.md](typography/micro-label-and-overline-metadata/index.md) |
+| **Words-in-Freedom Radial Scatter** | Centrifugal polar dispersion | $1.200 - 2.400$ | Acoustic posters, non-linear expressive layouts | [typography/words-in-freedom-radial-scatter/index.md](typography/words-in-freedom-radial-scatter/index.md) |
+| **Ransom Cutout Mixed-Font** | Heterogeneous glyph scraps | $1.000 - 1.333$ | Zines, punk ephemera, collage titles | [typography/ransom-cutout-mixed-font/index.md](typography/ransom-cutout-mixed-font/index.md) |
+| **Stepped & Tilted Baseline Type** | Staircase + oblique baseline | $1.250 - 1.500$ | Campaign posters, diagonal section dividers | [typography/stepped-and-tilted-baseline-type/index.md](typography/stepped-and-tilted-baseline-type/index.md) |
+| **Calligraphic Brush Cover Lettering** | Broad-nib / pressure taper | $1.333 - 1.618$ | Editorial covers, cultural titles, artisanal packaging | [typography/calligraphic-brush-cover-lettering/index.md](typography/calligraphic-brush-cover-lettering/index.md) |
+| **Liquid Melted Distorted Display** | Viscous wave + drip warp | $1.414 - 2.000$ | Surreal display headers, music & festival posters | [typography/liquid-melted-distorted-display/index.md](typography/liquid-melted-distorted-display/index.md) |
+| **Modular Bitmap Pixel Typeface** | Integer-locked raster grid | $1.000 - 2.000$ | Retro computing UIs, LED signage, pixel-art HUDs | [typography/modular-bitmap-pixel-typeface/index.md](typography/modular-bitmap-pixel-typeface/index.md) |
+| **Concrete Spatial Pattern Poetry** | Silhouette character lattice | $1.000 - 1.125$ | Visual poetry, typographic diagrams, figure-ground art | [typography/concrete-spatial-pattern-poetry/index.md](typography/concrete-spatial-pattern-poetry/index.md) |
+| **Multi-Layer Discourse Annotated Type** | Polyphonic z-strata tracks | $1.200 - 1.414$ | Critical essays, parallel glosses, annotated spreads | [typography/multi-layer-discourse-annotated-type/index.md](typography/multi-layer-discourse-annotated-type/index.md) |
+| **Gothic Condensed Editorial Headline** | Narrow `wdth` + tall x-height | $1.333 - 1.618$ | Multi-column mastheads, high-density editorial titles | [typography/gothic-condensed-editorial-headline/index.md](typography/gothic-condensed-editorial-headline/index.md) |
+| **Chrome Inflated 3D Bubble Type** | SDF dome + specular chrome | $1.414 - 2.500$ | Volumetric hero graphics, metallic 3D lettering | [typography/chrome-inflated-3d-bubble-type/index.md](typography/chrome-inflated-3d-bubble-type/index.md) |
+| **Uppercase Italic Polemic Banner** | Oblique all-caps block | $1.250 - 1.500$ | Manifesto banners, urgent callouts, street posters | [typography/uppercase-italic-polemic-banner/index.md](typography/uppercase-italic-polemic-banner/index.md) |
+| **Hand-Scratched Jitter Title Type** | Stepped line-boil vertices | $1.333 - 2.000$ | Etched film titles, analog kinetic headings | [typography/hand-scratched-jitter-title-type/index.md](typography/hand-scratched-jitter-title-type/index.md) |
+| **Universal Lowercase Geometric Sans** | Single-case monolinear Sans | $1.200 - 1.333$ | Rationalist systems, minimalist modernist identities | [typography/universal-lowercase-geometric-sans/index.md](typography/universal-lowercase-geometric-sans/index.md) |
+| **Retro Rounded Kawaii Pop Type** | Soft terminals + sticker outline | $1.250 - 1.500$ | Pop packaging, playful hero titles, character UIs | [typography/retro-rounded-kawaii-pop-type/index.md](typography/retro-rounded-kawaii-pop-type/index.md) |
 
 ---
 
