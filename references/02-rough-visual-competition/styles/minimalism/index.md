@@ -10,6 +10,7 @@
 
 - **Salience**: Enforce $W(L_1) \ge 1.5\,W(L_2) \ge 2.25\,W(L_3)$ through scale and whitespace isolation.
 - **Print**: Uncoated matte paper stock, generous outer margins ($\ge 20\text{ mm}$), pure black $(0,0,0,100)$ text.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/centered-product-showcase-hero`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |

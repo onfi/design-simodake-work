@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.28, Radius: 0px, Border: 1px pixel-step, Shadow: 0px, Chroma: 0.14, TypeRatio: 1.333, Media: 0.30, Motion: 0.35)`
 - Crisp low-resolution grid aesthetic built around custom stepped bitmap letterforms, visible pixel-matrix structures, dot-matrix backdrops, and disciplined modular editorial columns. Ideal for electronic music labels, digital-craft publications, and retro-computing showcases.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/modular-bitmap-pixel-typeface`, `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/04-page-and-asset-production/illustrations/pixel-art-retro-sprites`, `@references/04-page-and-asset-production/vectors/dot-matrix-and-crosshair-backdrop`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/modular-bitmap-pixel-typeface`, `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/illustrations/pixel-art-retro-sprites`, `@references/04-page-and-asset-production/vectors/dot-matrix-and-crosshair-backdrop`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -16,8 +16,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho` (`partition_mode=modular` quantized to integer multiples of base pixel quantum $q$): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; column structure via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`. Visibility: `visible rule` (`1px` pixel-step borders) and `gap`. |
-| **Fill** | Dominant face is `pattern` (dot-matrix backdrop) or `void`; supporting faces are `type only` (stepped bitmap letterforms) and `photo` (pixel-art sprites). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=pattern_hatch, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Cut** | `ortho` (`partition_mode=modular` quantized to integer multiples of base pixel quantum $q$): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; column structure via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`; modular grid placement via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`. Visibility: `visible rule` (`1px` pixel-step borders) and `gap`. |
+| **Fill** | Dominant face is `pattern` (dot-matrix backdrop) or `void`; supporting faces are `type only` (stepped bitmap letterforms) and `photo` (pixel-art sprites). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=pattern_hatch, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. Palette discipline via `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`. |
 | **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` pixel-step border) or `gap`; Difference = `shared` (blocks sit on a unified dot-matrix ground); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = dot-matrix ground by area; Echo = integer pixel-quantum snapping repeats across glyphs, sprites, and rules; Balance, Depth order: Not specified. |
 
 ## Formula & Procedural Algorithm
