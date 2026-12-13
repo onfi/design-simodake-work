@@ -5,6 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.42, Radius: 0px, Border: 1–3px rule, Shadow: 0px, Chroma: 0.05, TypeRatio: 1.333, Media: 0.40, Motion: 0.15)`
 - Museum-like catalog index grids built from one repeated module (equal image tiles with the caption beneath, or equal full-width rows) pairing grotesque or editorial serif headings with small-caps or monospace timestamps, catalog numbers, and marginalia. Ideal for cultural institutions, design studios, fashion lookbooks, and research archives.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/swiss-objective`, `@references/03-detailed-style-definition/typography/micro-label-and-overline-metadata`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |

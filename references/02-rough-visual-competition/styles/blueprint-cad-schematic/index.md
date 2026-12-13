@@ -8,6 +8,7 @@
 - **Typography**: Technical monospace and geometric sans-serif; tabular numerals (`tnum`), uppercase micro-labels (`10px–11px`), and explicit dimension callouts ($r = 1.200$).
 - **Spatial Rhythm**: Exposed ortho-grid (`8px` minor, `64px` major), `1px` crosshair registration marks at intersections, and leader-line annotations.
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/03-detailed-style-definition/typography/dense-tabular-numeric-ui`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -18,8 +19,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho` (`partition_mode=modular` on a two-tier exposed drafting grid with `1px` crosshair registration marks): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; grid structure via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`. Visibility: `visible rule` (`1px` hairline borders, minor/major grid lines, and dimension leaders). |
-| **Fill** | Dominant face is `solid field` (deep cyan-navy drafting ground or crisp vellum-white); supporting faces are `pattern` (exposed minor/major ortho-grid with crosshairs), `type only` (technical monospace, tabular numerals, and dimension callouts), and `solid field` (single technical-amber callout). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Cut** | `ortho` (`partition_mode=modular` on a two-tier exposed drafting grid with `1px` crosshair registration marks): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; grid structure via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`; layout via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`. Visibility: `visible rule` (`1px` hairline borders, minor/major grid lines, and dimension leaders). |
+| **Fill** | Dominant face is `solid field` (deep cyan-navy drafting ground or crisp vellum-white); supporting faces are `pattern` (exposed minor/major ortho-grid with crosshairs), `type only` (technical monospace, tabular numerals, and dimension callouts), and `solid field` (single technical-amber callout). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=rule_hairline, adjacency_mode=shared_unified)`; contrast floor via `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`. |
 | **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` hairline and dimension leader lines); Difference = `shared` (schematic regions share the drafting ground, separated by hairline boundaries); Alternation: Not specified; Junction = `through` (minor/major ortho-grid lines cross at crosshair vertices). *Non-adjacent*: Dominance = drafting ground by area, with technical-amber as sole chromatic callout; Echo = `1px` crosshair registration marks repeat at every major grid vertex; Balance, Depth order: Not specified. |
 
 ## Formula & Procedural Algorithm

@@ -6,7 +6,7 @@
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.40, Radius: 14px, Border: 1px translucent, Shadow: 24px glow, Chroma: 0.19, TypeRatio: 1.250, Media: 0.15, Motion: 0.55)`
 - **Procedural Mesh Formula**: Place $k \in [3, 5]$ radial gradient emitters $(x_i, y_i, R_i, \text{oklch}(L_i, C_i, h_i))$ over a deep (`L=0.13`) or off-white (`L=0.98`) canvas with Gaussian diffusion $\sigma \ge 60\text{ px}$ and subtle film-grain noise ($\alpha \approx 0.03$) to prevent color banding.
 - **Color Interpolation**: Always interpolate between analogous hues ($h_0 \pm 30^\circ$) in **OKLCH** (never sRGB) so midpoints stay luminous.
-
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/atmospheric-mesh-gradient-stops`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`.
 - Slow ambient phase drift ($T \in [10, 20]\text{ s}$) on GPU `transform` only; instant freeze under `reduced-motion`.
 - Enforce local luminance contrast $|L^c| \ge 75$ over every mesh region.
 
@@ -19,8 +19,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)`; undivided continuous canvas with `invisible` cuts, optionally carrying rounded containers with a `1px` translucent `visible rule`. Partition ratios via Phase 4 layouts. |
-| **Fill** | Dominant face = `gradient` (deep or off-white canvas layered with diffused radial emitters in analogous OKLCH hues and subtle film-grain noise); supporting faces = `type only` or translucent `solid field` surfaces with soft glow. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=gradient_directed, edge_mode=none, adjacency_mode=shared_unified)`. |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)`; undivided continuous canvas with `invisible` cuts, optionally carrying rounded containers with a `1px` translucent `visible rule`. Partition ratios via `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`. |
+| **Fill** | Dominant face = `gradient` (deep or off-white canvas layered with diffused radial emitters in analogous OKLCH hues and subtle film-grain noise); supporting faces = `type only` or translucent `solid field` surfaces with soft glow. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=gradient_directed, edge_mode=none, adjacency_mode=shared_unified)` and `@references/03-detailed-style-definition/color-systems/atmospheric-mesh-gradient-stops`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (radial gradient emitters blend continuously with `invisible` boundaries; overlaid containers use a translucent `rule` or `gap`). Difference = `shared` (continuous analogous hue field) or `step` for overlaid surfaces. Alternation, Junction: Not specified. *Non-adjacent*: Dominance = continuous aurora mesh ground by area. Depth order = foreground type and translucent containers sit above the diffused mesh. Echo, Balance: Not specified. |
 
 ## Formula & Procedural Algorithm

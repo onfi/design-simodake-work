@@ -6,6 +6,7 @@
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.25, Radius: 20px, Border: 1px, Shadow: 10px, Chroma: 0.12, TypeRatio: 1.200, Media: 0.45, Motion: 0.35)`
 - **Geometry**: $C = 4\text{ or }6$ columns, uniform gutter $g \in [12, 24]\text{ px}$ left as a band of ground (cells never touch and no rule is drawn between them); cells span $(w_i \times h_i) \in \{1\times1, 2\times1, 1\times2, 2\times2\}$. Concentric inner radius $r_{\text{in}} = \max(0, r_{\text{out}} - p)$.
 - **Surface**: `surface-container` cards that share the ground tone or sit one lightness step from it, told apart by a `1px` subtle outline rather than by a strong fill; a soft shadow is optional. Cards alternate high-density UI/metric tiles with sparse typographic statements; a saturated fill is reserved for the hero cell.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/neo-grotesque-system`.
 
 - Anchor the grid with 1–2 `2x2` hero cells; keep `1x1` cells $\le 3$ data points each to prevent uniform visual noise.
 - Collapse multi-span cells cleanly to $1$-column stack on mobile ($W < 640\text{ px}$).

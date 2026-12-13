@@ -5,6 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.22, Radius: 0px, Border: 2px raw, Shadow: 0px, Chroma: 0.26, TypeRatio: 1.618, Media: 0.40, Motion: 0.70)`
 - Intentional structural subversion: asymmetric overlapping blocks, exposed raw grid lines, oversized colliding typography, and playable unconventional hero canvases—while keeping core navigation accessible. Ideal as the **1–2 bold/edgy options** in Phase 2 for indie studios, music/fashion, and challenger brands.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/complementary-split`, `@references/03-detailed-style-definition/typography/brutalist-experimental-display`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -15,8 +16,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with exposed raw grid lines and `nest`ed asymmetric overlapping blocks (`0px` raw edges, alternating horizontal offsets); Visibility = `visible rule` (exposed raw grid lines and `2px` raw block borders). Ratios via the Phase 4 partition catalog. |
-| **Fill** | Dominant face is a raw `solid field` ground; supporting blocks carry high-chroma `solid field` or `photo` fills and oversized colliding `type only` display type. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=thick_ink, adjacency_mode=strict_distinct)`. `gradient`, `pattern`: Not specified. |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with exposed raw grid lines and `nest`ed asymmetric overlapping blocks (`0px` raw edges, alternating horizontal offsets); Visibility = `visible rule` (exposed raw grid lines and `2px` raw block borders). Ratios via `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`. |
+| **Fill** | Dominant face is a raw `solid field` ground; supporting blocks carry high-chroma `solid field` or `photo` fills and oversized colliding `type only` display type. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=thick_ink, adjacency_mode=strict_distinct)` and `@references/03-detailed-style-definition/color-systems/complementary-split`. `gradient`, `pattern`: Not specified. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (bounded to $\le 2$ overlapping layers) and `rule` (`2px` raw borders and exposed grid lines). Difference = `distinct` (high-chroma blocks and colliding type against the ground). Alternation = alternating horizontal offset parity across stacked blocks. Junction: Not specified. *Non-adjacent*: Dominance = raw ground by area, with oversized colliding typography and accessible navigation as primary anchors. Echo: Not specified. Balance = `asymmetric counterweight`. Depth order = accessible navigation and foreground raw blocks sit above the exposed grid and background layers. |
 
 ## Formula & Procedural Algorithm
