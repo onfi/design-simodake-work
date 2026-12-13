@@ -20,7 +20,7 @@ Because any `Curated` decision (`Mode 1`, `Mode 2` Family, or `Mode 3` Item) dep
 
 | Order & Layer | Proposal 1 | Proposal 2 | Proposal 3 | Proposal 4 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Style** (12 Families × 8) | `Mode 1` | `Mode 3` | `Mode 3` | `Mode 4` |
+| **1. Style** (12 Families × 8) | `Mode 1` | `Mode 3` | `Mode 2` | `Mode 4` |
 | **2. Color** (8 Families × 6 / OKLCH) | `Mode 1` | `Mode 2` | `Mode 3` | `Mode 4` (Mode B OKLCH) |
 | **3. Partition / Skeleton** (8 Families × 6 / × 4) | `Mode 1` | `Mode 1` | `Mode 2` | `Mode 4` (Style-bounded) |
 | **4. Containment** (`70%` Frameless / `30%` Framed) | `Mode 1` | `Mode 1` | `Mode 4` | `Mode 4` |

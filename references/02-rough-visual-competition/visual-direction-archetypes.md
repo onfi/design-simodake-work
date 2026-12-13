@@ -8,20 +8,23 @@ Select **3–5 orthogonal directions** across **distinct aesthetic families** in
 $$\\vec{V} = (\\text{Whitespace},\\ \\text{Radius},\\ \\text{Border},\\ \\text{ShadowBlur},\\ \\text{Chroma},\\ \\text{TypeRatio},\\ \\text{MediaWeight},\\ \\text{MotionIntensity})$$
 
 ```text
-function select_ph2_progressive(families_12, shown_styles, n_proposals = 4):
-  // Proposal 1: 100% LLM-curated to Phase 1 brief
+function select_ph2_progressive(families_12, shown_styles):
+  // Follows the 4-Mode schedule in multi-concept-divergence-protocol.md:
+  // Proposal 1 (Mode 1): LLM curates Family F1 and Style S1
   F1 = agent_select_best_family(phase1_brief)
   S1 = agent_select_best_fit(F1.styles - shown_styles)
-  chosen = [S1]
 
-  // Proposals 2..n_proposals: progressively increase mechanical lottery across remaining families
-  remaining_families = families_12 - {F1}
-  for k in 2..n_proposals:
-    F_k = host_runtime_lottery(remaining_families, count = 1)
-    remaining_families = remaining_families - {F_k}
-    S_k = host_runtime_lottery(F_k.styles - shown_styles, count = 1) if k >= 3 else agent_select_best_fit(F_k.styles - shown_styles)
-    chosen.append(S_k)
-  return chosen
+  // Proposal 2 (Mode 3: Family-Lottery / Item-Curated): lottery draws Family F2, LLM selects best-fit Style S2
+  F2 = host_runtime_lottery(families_12 - {F1}, count = 1)
+  S2 = agent_select_best_fit(F2.styles - shown_styles)
+
+  // Proposal 3 (Mode 2: Family-Curated / Item-Lottery): LLM selects Family F3, lottery draws Style S3
+  F3 = agent_select_best_family(phase1_brief, exclude = {F1, F2})
+  S3 = host_runtime_lottery(F3.styles - shown_styles, count = 1)
+
+  // Proposal 4 (Mode 4: Full-Lottery): lottery draws Style S4 across all remaining styles
+  S4 = host_runtime_lottery(all_styles_96 - shown_styles - {S1, S2, S3}, count = 1)
+  return [S1, S2, S3, S4]
 ```
 
 ---
