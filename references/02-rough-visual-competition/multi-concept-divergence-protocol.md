@@ -49,7 +49,7 @@ function resolve_layers_sequentially(schedule_for_proposal, brief, shown, initia
 
 ## 2. Host-Environment Mechanical Lottery Rule
 
-- **Strictly forbid mental "random" picking**: Always execute the lottery for $F_3, F_4$ and $S_2, S_4$ using the user's actual execution environment (`shuf` in POSIX shell, `Get-Random` in PowerShell, or Python/Node `random` if available).
+- **Strictly forbid mental "random" picking**: Always execute the lottery using the host-runtime Node.js script `node scripts/lottery.mjs --phase 2` (passing `--p3-style-family`, `--p2-color-family`, `--p3-skeleton-family` as curated, and `--state .simodake-design/design-state.json` to exclude `shownStyles`), or POSIX `shuf` / PowerShell `Get-Random`. Curated layers/slots explicitly return `"キュレーション"`.
 - **Mandatory Tier-2 Read & Skeleton-Fidelity Rule (No Uniform Vertical-Stack Collapse)**: After drawing a `Partition / Skeleton`, you **MUST read its `layouts/<slug>/index.md`** (or `canvas-partition-catalog.md` pattern) and **implement that exact spatial geometry** in the HTML/CSS. **Never** draw a skeleton ID and then silently fall back to a generic "top title card + bottom section cards" vertical stack across proposals (even for single-page or spoiler-sensitive content—adapt the content *into* the drawn split/rail/obi/polar/diagonal geometry instead).
 - **Exclude `shown_styles`**: Read `shown_styles` from `.simodake-design/design-state.json` (if present) and exclude all previously proposed styles before drawing, then append the newly selected styles.
 

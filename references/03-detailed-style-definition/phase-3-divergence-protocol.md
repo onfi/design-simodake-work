@@ -15,6 +15,7 @@ Initial context locks `Style` (including its `Cut Family` and `Face Relations` i
 | **3. Typography Scale & Pairing** (Class × Scale $r$) | `Mode 1` | `Mode 1` | `Mode 2` | `Mode 4` |
 | **4. Logo & UI Surface Finish** (Logo × Relief/Motion) | `Mode 1` | `Mode 1` | `Mode 2` | `Mode 4` |
 
+- **Host-Runtime Lottery Script**: Execute `node scripts/lottery.mjs --phase 3 --locked-style "<slug>"` (plus `--p3-color-family "<family>"` once curated) so lottery slots are drawn mechanically from the catalogs and curated slots explicitly return `"キュレーション"`.
 - **Hard Guardrails (Non-Negotiable Across All 4 Proposals)**:
   - All 4 proposals must satisfy `phase-3-evaluation-rubric.md` (WCAG 2.2 AA & APCA $|L^c| \ge 75$ body / $\ge 45$ UI, 6-role color tokens, 8-state UI FSM, monochrome logo parity, `reduced-motion` fallback).
   - Exclude any palette in `shown_palettes` when drawing via `Mode 2`, `Mode 3`, or `Mode 4`.
