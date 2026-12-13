@@ -37,6 +37,14 @@ function resolve_phase3_proposals(locked_phase2_style, brief, shown_palettes):
 
 ---
 
-## 2. Grounded References & Standards
+## 2. Per-Layer Selection Explanation (Chat Summary)
+
+When presenting the 4 detailed style-sheet proposals in chat, **explain for every proposal and every one of the 4 finishing layers** (`1. 6-Role Color & Polarity`, `2. Sliced-Face Fill & Edge`, `3. Typography Scale & Pairing`, `4. Logo & UI Surface Finish`):
+- **How it was selected**: whether it was curated from the brief/prior layers, family-curated + item-lottery, family-lottery + item-curated, or full lottery—and how it respects the locked Phase 2 Style's `Cut` and `Face Relations` rules.
+- **Why it fits**: the design rationale linking it to the locked Phase 2 Style and the preceding layers in the top-to-bottom sequence, written in natural designer language rather than raw internal mode codes.
+
+---
+
+## 3. Grounded References & Standards
 - **Samantha Warren (2012)**, *Style Tiles* (comparative design-system evaluation).
 - **W3C**, *WCAG 2.2 AA* & **Andrew Somers / Myndex**, *APCA* ($|L^c| \ge 75$ body / $\ge 45$ UI).
