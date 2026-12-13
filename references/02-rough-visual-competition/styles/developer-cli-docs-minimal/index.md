@@ -7,7 +7,7 @@
 - **Color & Polarity**: Dual-polarity neutral ground (`oklch(0.14 0.008 250)` dark or `oklch(0.99 0.002 250)` light) with `1px` crisp structural borders and single semantic syntax accent. Body APCA $|L^c| \ge 85$.
 - **Typography**: Clean *Neo-Grotesque* for prose ($r = 1.200$) paired with high-legibility *Monospace* for inline flags, command blocks, and API signatures.
 - **Spatial Rhythm**: 3-zone documentation shell (sticky nav rail, `68ch` centered prose, right-hand anchor TOC) with `1px` hairline separators.
-- **Companion Techniques**: `@references/04-page-and-asset-production/layouts/documentation-three-column-layout`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/ui-recipes/keyboard-shortcut-cheat-sheet`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/adaptive-light-dark-inversion`, `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/typography/technical-developer-mono`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/documentation-three-column-layout`, `@references/04-page-and-asset-production/ui-recipes/keyboard-shortcut-cheat-sheet`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -19,7 +19,7 @@
 | Row | Rule |
 | :--- | :--- |
 | **Cut** | `ortho` (3-zone documentation shell: sticky nav rail, centered prose column, right-hand TOC): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; zone widths via `@references/04-page-and-asset-production/layouts/documentation-three-column-layout`. Visibility: `visible rule` (`1px` crisp structural hairline borders). |
-| **Fill** | Dominant face is `void` (dual-polarity neutral ground); supporting faces are `type only` (neo-grotesque prose and monospace code/flags) and `solid field` (subtle code-block/callout surfaces with single semantic syntax accent). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Fill** | Dominant face is `void` (dual-polarity neutral ground); supporting faces are `type only` (neo-grotesque prose and monospace code/flags) and `solid field` (subtle code-block/callout surfaces with single semantic syntax accent). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=shared_unified)`, `@references/03-detailed-style-definition/color-systems/adaptive-light-dark-inversion`, `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`. |
 | **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` hairline separators between nav rail, prose, and TOC); Difference = `shared` (all zones share the neutral ground, with code blocks as subtle tonal steps); Alternation: Not specified; Junction = `through` (full-height column separators). *Non-adjacent*: Dominance = centered prose column by area and reading focus; Echo, Balance, Depth order: Not specified. |
 
 ## Formula & Procedural Algorithm
