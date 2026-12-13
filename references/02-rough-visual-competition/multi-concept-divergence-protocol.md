@@ -86,16 +86,16 @@ $$d(\vec{V}_i, \vec{V}_j) = \|\vec{V}_i - \vec{V}_j\|_2 > 0$$
 
 Serve each concept via `?variant=<id>` or separate pure visual HTML files (zero `<input>` clutter, `dblclick` annotation enabled).
 
-**Mandatory Per-Layer Selection Explanation (Chat Summary)**: When presenting Proposals 1–4(5) in chat, **explain for every proposal and every one of the 6 layers** (`Style`, `Color`, `Partition / Skeleton`, `Containment`, `Spatial Density`, `Typography`) **how it was selected** (e.g., curated from the brief & prior layers, family curated + item drawn by lottery, family drawn by lottery + item curated, full lottery, or overridden by `Style Precedence`) and **why** that choice fits—using natural designer language rather than raw internal mode codes.
+**Mandatory Per-Layer Selection Explanation (Chat Summary)**: When presenting Proposals 1–4(5) in chat, **explicitly name the selected representative style (and its family)** for each proposal and **explain for every one of the 6 layers** (`Style`, `Color`, `Partition / Skeleton`, `Containment`, `Spatial Density`, `Typography`) **what was selected**, **how it was selected** (e.g., curated from the brief & prior layers, family curated + item drawn by lottery, family drawn by lottery + item curated, full lottery, or overridden by `Style Precedence`), and **why** that choice fits—using natural designer language rather than raw internal mode codes.
 
 ```text
-Concept C_k: [Style Name + Color System + Tone Metaphor]
+Concept C_k: [Representative Style Name (Family) + Color System + Tone Metaphor]
   1. Global Shell: [Header Archetype + Footer Archetype]
   2. Style Vector V_k: (Whitespace, Radius, Border, ShadowBlur, Chroma, TypeRatio, MediaWeight, MotionIntensity)
   3. 6-Role Palette (OKLCH): Primary, Secondary, Tertiary, Surface Tiers, Neutral, Semantic + APCA |Lc| check
   4. Type Pairing: Heading font class + Body font class + Scale r
   5. Sample UI & Copy Tone: Sample Heading + Subcopy + Primary/Secondary/Tertiary controls + Card
-  6. Per-Layer Selection Rationale (6 layers): [How each layer was chosen (curated vs. lottery / Style Precedence) & why]
+  6. Per-Layer Selection Rationale (6 layers): [Representative Style + each layer's selected item, how chosen (curated vs. lottery / Style Precedence) & why]
   7. Trade-offs: [Strengths vs. Risks relative to Phase 1 KPI]
 ```
 

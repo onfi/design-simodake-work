@@ -39,9 +39,10 @@ function resolve_phase3_proposals(locked_phase2_style, brief, shown_palettes):
 
 ## 2. Per-Layer Selection Explanation (Chat Summary)
 
-When presenting the 4 detailed style-sheet proposals in chat, **explain for every proposal and every one of the 4 finishing layers** (`1. 6-Role Color & Polarity`, `2. Sliced-Face Fill & Edge`, `3. Typography Scale & Pairing`, `4. Logo & UI Surface Finish`):
-- **How it was selected**: whether it was curated from the brief/prior layers, family-curated + item-lottery, family-lottery + item-curated, or full lottery—and how it respects the locked Phase 2 Style's `Cut` and `Face Relations` rules.
-- **Why it fits**: the design rationale linking it to the locked Phase 2 Style and the preceding layers in the top-to-bottom sequence, written in natural designer language rather than raw internal mode codes.
+When presenting the 4 detailed style-sheet proposals in chat, **explicitly state the locked Phase 2 representative style** (and its family) governing the round, and **explain for every proposal and every one of the 4 finishing layers** (`1. 6-Role Color & Polarity`, `2. Sliced-Face Fill & Edge`, `3. Typography Scale & Pairing`, `4. Logo & UI Surface Finish`):
+- **What was selected**: the specific palette/color system, fill/edge posture, typography pairing/scale, and logo/UI finish chosen for that proposal.
+- **How it was selected**: whether it was curated from the brief/prior layers, family-curated + item-lottery, family-lottery + item-curated, or full lottery—and how it respects the locked Phase 2 representative style's `Cut` and `Face Relations` rules.
+- **Why it fits**: the design rationale linking it to the locked Phase 2 representative style and the preceding layers in the top-to-bottom sequence, written in natural designer language rather than raw internal mode codes.
 
 ---
 
