@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.10, Radius: 0px, Border: 3px solid, Shadow: 0px, Chroma: 0.24, TypeRatio: 1.618, Media: 0.60, Motion: 0.25)`
 - Dense, high-impact avant-garde theatrical broadsheet style combining silkscreen ink bleed, saturated mineral pigments, vertical and diagonal display typography, and dramatic crowd-bill saturation.
-- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill`, `@references/03-detailed-style-definition/color-systems/underground-woodblock-mineral-ink`, `@references/03-detailed-style-definition/surfaces-and-elevation/silkscreen-rough-ink-bleed-surface`.
+- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill`, `@references/03-detailed-style-definition/color-systems/underground-woodblock-mineral-ink`, `@references/03-detailed-style-definition/surfaces-and-elevation/silkscreen-rough-ink-bleed-surface`, `@references/03-detailed-style-definition/typography/japanese-vertical-tategaki`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |

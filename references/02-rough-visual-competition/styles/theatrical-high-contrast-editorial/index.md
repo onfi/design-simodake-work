@@ -7,7 +7,7 @@
 - **Concept & Tone**: Dramatic stage-lit editorial direction built on chiaroscuro photography, monumental scale jumps, sculptural serif/grotesque tension, and fearless negative space that frames subjects like theatrical prosceniums.
 - **Color & Polarity**: Deep stage obsidian (`oklch(0.10 0.01 260)`) and crisp gallery ivory (`oklch(0.97 0.005 90)`) anchored by a single dramatic vermilion or crimson spotlight (`oklch(0.52 0.24 25)`).
 - **Typography**: Monumental *Editorial Serif Contrast* or *Compressed Gothic* headlines at golden-ratio scale ($1.618$) against whisper-quiet tracked captions.
-- **Companion Techniques**: `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/typography/oversized-display-poster`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`.
+- **Companion Techniques**: `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/typography/oversized-display-poster`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -18,7 +18,7 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho`, often `undivided` (single stage void with asymmetric subject framing): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)`; framing offsets via Phase 4 layouts. Visibility: `invisible` (chiaroscuro figure-ground separation with sharp `0px` edges, plus a short accent rule). |
+| **Cut** | `ortho`, often `undivided` (single stage void with asymmetric subject framing): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)`; framing offsets via `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`. Visibility: `invisible` (chiaroscuro figure-ground separation with sharp `0px` edges, plus a short accent rule). |
 | **Fill** | Dominant face is `void` (deep stage obsidian) or `photo` (chiaroscuro plate); supporting faces are `type only` (monumental serif/grotesque headlines and tracked captions) and `solid field` (single crimson/vermilion spotlight accent). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=none, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (monumental headline overlaps the chiaroscuro plate) or `field edge`; Difference = `distinct` (high-contrast chiaroscuro separation); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = stage void and chiaroscuro plate by area, with the crimson accent as sole chromatic signal; Balance = `asymmetric counterweight`; Echo: Not specified; Depth order = headline sits above photographic plate. |
 
