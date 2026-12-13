@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.25, Radius: 0px, Border: 3px solid, Shadow: 0px, Chroma: 0.24, TypeRatio: 1.618, Media: 0.35, Motion: 0.45)`
 - Structural poster geometry anchored by one dominant diagonal axis (measured between about $10^\circ$ and $70^\circ$ off the horizontal; some works stay axis-aligned), stark vermilion-black-bone triad, heavy geometric rule bars, and bold constructivist sans-serif wedges.
-- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/constructivist-wedge-and-circle`.
+- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/constructivist-wedge-and-circle`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |

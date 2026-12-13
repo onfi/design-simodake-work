@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.15, Radius: 0px, Border: 1px dashed, Shadow: 2px 2px 0px, Chroma: 0.18, TypeRatio: 1.778, Media: 0.55, Motion: 0.65)`
 - Deliberately anti-hierarchical photomontage and ransom-note typographic collisions combining disparate typefaces, rotated clippings, rough paper edges, and absurdist spatial juxtaposition.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/04-page-and-asset-production/motion-and-interaction/jitter-frame-title-sequence`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`, `@references/04-page-and-asset-production/motion-and-interaction/jitter-frame-title-sequence`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -16,8 +16,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `nest` with `diag` (free-angle scissor-cut and torn clippings overlapping in an anti-hierarchical field): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; collision placement via `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`. Visibility: `visible rule` (`1px` dashed clipping borders with `2px` hard shadow). |
-| **Fill** | Dominant face is `photo` (photomontage clippings) and `type only` (disparate mixed-face ransom-note strips) over a `solid field` ground. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`. |
+| **Cut** | `nest` with `diag` (free-angle scissor-cut and torn clippings overlapping in an anti-hierarchical field): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; collision placement via `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid` and `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`. Visibility: `visible rule` (`1px` dashed clipping borders with `2px` hard shadow). |
+| **Fill** | Dominant face is `photo` (photomontage clippings) and `type only` (disparate mixed-face ransom-note strips) over a `solid field` warm newsprint paper ground (`@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (fragments collide and layer across arbitrary angles); Difference = `distinct` (adjacent clippings deliberately switch typeface family and scale); Alternation = successive fragments enforce distinct font families; Junction: Not specified. *Non-adjacent*: Dominance, Echo, Balance: Not specified (deliberately anti-hierarchical); Depth order = sequential z-index stacking of overlapping clippings. |
 
 ## Formula & Procedural Algorithm

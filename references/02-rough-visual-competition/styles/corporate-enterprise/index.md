@@ -8,6 +8,7 @@
 - **Geometry**: Clean 2-tier elevation, explicit `1px` input/card boundaries, tabular numerals in all data/pricing matrices.
 
 - Differentiate through razor-sharp microtypography, real interactive product tables, and consistent `24×24` optical iconography rather than generic stock imagery.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/neo-grotesque-system`
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
