@@ -7,7 +7,7 @@
 - **Concept & Tone**: High-voltage underground flyer and club-poster aesthetic driven by blacklight-fluorescent inks, torn ransom-cutout typography, stencil spray masks, and kinetic hazard-stripe framing.
 - **Color & Polarity**: Deep UV blacklight void (`oklch(0.10 0.02 285)`) with ultra-high-chroma neon lime (`oklch(0.89 0.26 132)`), hot acid pink (`oklch(0.67 0.29 345)`), and electric violet (`oklch(0.58 0.28 300)`).
 - **Typography**: *Ransom Cutout Mixed Font* and *Brutalist Experimental Display* colliding with bold stencil caps and warning-strip tickers.
-- **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/04-page-and-asset-production/vectors/barcode-and-warning-hazard-stripes`.
+- **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/surfaces-and-elevation/silkscreen-rough-ink-bleed-surface`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`, `@references/04-page-and-asset-production/vectors/barcode-and-warning-hazard-stripes`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -18,7 +18,7 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `nest` + `strip` (torn ransom-cutout tiles and diagonal hazard-stripe bands over a blacklight void): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`. Visibility: `visible rule` (`2px` dashed borders and hazard-stripe framing). |
+| **Cut** | `nest` + `strip` (torn ransom-cutout tiles and diagonal hazard-stripe bands over a blacklight void): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`. Visibility: `visible rule` (`2px` dashed borders and hazard-stripe framing). |
 | **Fill** | Dominant face is `void` (deep UV blacklight void); supporting faces are `solid field` (ultra-high-chroma neon lime, acid pink, and electric violet tiles), `pattern` (diagonal hazard stripes and stencil spray grain), and `type only` (ransom cutout and stencil caps). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (ransom glyphs and stencil masks layered over blacklight void and hazard strips); Difference = `distinct` (fluorescent neon foregrounds against deep UV void); Alternation = hazard stripes alternate neon and void bands, while ransom glyphs vary tilt and neon fill; Junction: Not specified. *Non-adjacent*: Dominance = deep UV void by area; Echo = fluorescent neon accents and stencil grain recur across the canvas; Balance: Not specified; Depth order = stencil grain and ransom tiles sit above the blacklight void. |
 
