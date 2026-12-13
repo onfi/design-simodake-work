@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.36, Radius: 0px, Border: 1px hairline, Shadow: 0px, Chroma: 0.08, TypeRatio: 1.250, Media: 0.55, Motion: 0.15)`
 - Atmospheric square record-sleeve and obi-band compositional system featuring nocturnal dark-first palettes, oxidized sepia or scratched celluloid textures, and understated typographic tracklists.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`, `@references/03-detailed-style-definition/color-systems/sepia-oxidized-nocturnal`, `@references/03-detailed-style-definition/typography/micro-label-and-overline-metadata`, `@references/04-page-and-asset-production/layouts/sleeve-square-obi-band-layout`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |

@@ -7,7 +7,7 @@
 - **Color & Polarity**: High-saturation triadic or tetradic accents (`chroma >= 0.20`) anchored on a clean light canvas (`oklch(0.98 0.01 95)`) with crisp dark outlines (`oklch(0.18 0.02 260)`). Body APCA $|L^c| \ge 80$.
 - **Typography**: Friendly *Rounded Geometric Sans* for headlines ($r = 1.333$) paired with crisp readable sans-serif for body copy and tabular numerals for scores/counters.
 - **Spatial Rhythm**: Tactile pill buttons and chunky cards with `2px–3px` solid borders and hard offset drop-shadows (`0 4px 0`) that depress on active press.
-- **Companion Techniques**: `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/motion-and-interaction/spring-physics-micro-interaction`, `@references/00-layout-primitives/cluster`.
+- **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/triadic-tetradic`, `@references/03-detailed-style-definition/typography/retro-rounded-kawaii-pop-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/motion-and-interaction/spring-physics-micro-interaction`, `@references/00-layout-primitives/cluster`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -19,7 +19,7 @@
 | Row | Rule |
 | :--- | :--- |
 | **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with `nest`ed rounded-pill controls and chunky cards (`20px` base radius scaled by `radius_scale`); Visibility = `visible rule` (`2px`–`3px` solid dark outlines). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
-| **Fill** | Dominant face is a clean light `solid field` canvas; supporting cards and pill controls carry high-saturation triadic or tetradic `solid field` fills with crisp dark outlines. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=thick_ink, adjacency_mode=strict_distinct)` and `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`. `gradient`, `photo`, `pattern`: Not specified. |
+| **Fill** | Dominant face is a clean light `solid field` canvas; supporting cards and pill controls carry high-saturation triadic or tetradic `solid field` fills (`@references/03-detailed-style-definition/color-systems/triadic-tetradic`) with crisp dark outlines. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=thick_ink, adjacency_mode=strict_distinct)` and `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`. `gradient`, `photo`, `pattern`: Not specified. |
 | **Face Relations** | *Adjacent*: Boundary = `rule` (`2px`–`3px` dark outline) and `gap` between cards and pills, with `overlap` where controls cast hard `0 4px 0` vertical offset shadows. Difference = `distinct` (high-chroma triadic/tetradic fills on clean light canvas). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = clean light canvas by area; high-saturation pills and cards carry accent contrast. Echo, Balance: Not specified. Depth order = bordered controls sit above their hard `4px` bottom offset shadow, which sits above the light canvas. |
 
 ## Formula & Procedural Algorithm

@@ -6,7 +6,7 @@
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.38, Radius: 24px, Border: 0px, Shadow: 24px dual, Chroma: 0.12, TypeRatio: 1.250, Media: 0.40, Motion: 0.45)`
 - **Surface**: Large rounded containers ($r \in [20, 32]\text{ px}$), three shadow layers: an inner top-left highlight, an inner bottom-right shade, and an outer bottom-right shadow ($\alpha \in [0.18, 0.50]$, grey or tinted with the surface hue). Containers differ in hue or tone from the ground they sit on.
 - **Typography**: *Humanist Warm* with open apertures; body $\ge 16\text{ px}$.
-
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/pastel-chalk-desaturated`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/03-detailed-style-definition/surfaces-and-elevation/claymorphic-inflated-surface`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`.
 - Pair soft clay containers with high-contrast primary CTAs (APCA $|L^c| \ge 75$) so hierarchy never turns mushy.
 - Use underdamped spring motion ($\zeta \in [0.70, 0.85]$) for tactile bounce.
 

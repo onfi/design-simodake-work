@@ -9,6 +9,7 @@
 
 - **Web**: Serve DPR-matched `AVIF`/`WebP` with explicit `aspect_ratio`.
 - **Print**: Enforce $\text{PPI}_{\text{eff}} \ge 300\text{ ppi}$ and $3\text{ mm}$ bleed on full-bleed photos.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -19,8 +20,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` using an undivided full-bleed frame or `ortho` editorial regions (`2px` corners) aligned to Rule-of-Thirds focal coordinates; Visibility = `color-field edge` or `visible rule` (`0px`–`1px` border). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
-| **Fill** | Dominant face is `photo` (DPR-matched high-resolution imagery); supporting overlay carries a directional `gradient` scrim (`alpha` $0.45\text{–}0.75$) and `type only` headline/CTA. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=none, adjacency_mode=strict_distinct)`. `solid field`, `pattern`: Not specified. |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` using an undivided full-bleed frame or `ortho` editorial regions (`2px` corners) aligned to Rule-of-Thirds focal coordinates; Visibility = `color-field edge` or `visible rule` (`0px`–`1px` border). Ratios via `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, or the Phase 4 partition catalog. |
+| **Fill** | Dominant face is `photo` (DPR-matched high-resolution imagery); supporting overlay carries a directional `gradient` scrim (`alpha` $0.45\text{–}0.75$) and `type only` headline/CTA paired with `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=none, adjacency_mode=strict_distinct)`. `solid field`, `pattern`: Not specified. |
 | **Face Relations** | *Adjacent*: Boundary = `field edge` (full-bleed or `0px`–`1px` framed photo) and `overlap` (directional gradient scrim and headline/CTA over photo). Difference = `distinct` (scrimmed text contrast APCA $|L^c| \ge 75$ against photographic highlights). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = photography by area, with human gaze vectors orienting attention toward the primary headline/CTA. Echo, Balance: Not specified. Depth order = headline/CTA sits above the directional gradient scrim, which sits above the photograph. |
 
 ## Formula & Procedural Algorithm
