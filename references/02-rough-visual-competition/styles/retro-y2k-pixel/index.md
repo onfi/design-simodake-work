@@ -5,8 +5,8 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.25, Radius: 0-4px, Border: 2px beveled/solid, Shadow: 4px hard, Chroma: 0.20, TypeRatio: 1.250, Media: 0.45, Motion: 0.40)`
 - **Surface Details**: Beveled window borders, dithered gradients, bitmap/monospace display accents, subtle CRT scanline or paper-grain overlays.
-
 - Never mimic 1990s tiny $10\text{ px}$ bitmap text for body copy; keep body $\ge 15 - 16\text{ px}$ with APCA $|L^c| \ge 75$ and full responsive stacking on mobile.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/modular-bitmap-pixel-typeface`, `@references/03-detailed-style-definition/typography/technical-developer-mono`, `@references/03-detailed-style-definition/surfaces-and-elevation/retro-beveled-os-window-chrome`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/layouts/multi-window-desktop-canvas`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -17,8 +17,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with `nest`ed rectangular application windows (`0px`–`4px` corners) and a top titlebar strip; Visibility = `visible rule` (`2px` beveled/solid window borders). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
-| **Fill** | Dominant ground and window interiors carry `solid field` or dithered `gradient` fills; supporting surfaces carry `pattern` (subtle CRT scanline or paper-grain overlays) and `type only` monospace/bitmap display accents. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=bevel, adjacency_mode=strict_distinct)`. `photo`: Not specified. |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with `nest`ed rectangular application windows (`0px`–`4px` corners) and a top titlebar strip; Visibility = `visible rule` (`2px` beveled/solid window borders). Ratios via `@references/04-page-and-asset-production/layouts/multi-window-desktop-canvas`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, or the Phase 4 partition catalog. |
+| **Fill** | Dominant ground and window interiors carry `solid field` or dithered `gradient` fills; supporting surfaces carry `pattern` (subtle CRT scanline or paper-grain overlays) and `type only` monospace/bitmap display accents. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=bevel, adjacency_mode=strict_distinct)` with `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`. `photo`: Not specified. |
 | **Face Relations** | *Adjacent*: Boundary = `rule` (`2px` beveled/solid border) and `overlap` (hard `4px` offset shadow or stacked windows). Difference = `distinct` between window titlebar/chrome and light window body. Alternation, Junction: Not specified. *Non-adjacent*: Dominance = light window body or ground by area; titlebar and beveled chrome mark interactive frames. Echo, Balance: Not specified. Depth order = foreground windows and `4px` hard offset shadows sit above the desktop ground. |
 
 ## Formula & Procedural Algorithm

@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.22, Radius: 0px, Border: 2px dashed, Shadow: 3px offset, Chroma: 0.25, TypeRatio: 1.414, Media: 0.45, Motion: 0.20)`
 - Raw stencil duplicator and photocopied indie zine aesthetic featuring halftone grain, misaligned CMYK/spot-ink overprint layers, cut-and-paste collage edges, and distressed stencil or typewriter typography.
-- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/fractal-noise-paper-grain-filter`, `@references/03-detailed-style-definition/color-systems/duotone-stencil-overprint`, `@references/04-page-and-asset-production/motion-and-interaction/staggered-cascade-entrance`.
+- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/fractal-noise-paper-grain-filter`, `@references/03-detailed-style-definition/color-systems/duotone-stencil-overprint`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-plate-misregistered-overprint`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`, `@references/04-page-and-asset-production/motion-and-interaction/staggered-cascade-entrance`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -16,7 +16,7 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; cut-and-paste rectangular collage plates (`0px` radius) with `2px` dashed `visible rule` borders or cut-paper `color-field edge`s, offset in misaligned spot-ink layers. Partition ratios via Phase 4 layouts. |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; cut-and-paste rectangular collage plates (`0px` radius) with `2px` dashed `visible rule` borders or cut-paper `color-field edge`s, offset in misaligned spot-ink layers. Partition ratios via `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`. |
 | **Fill** | Dominant face = `void` (grainy paper ground); supporting faces = `pattern` (halftone grain) and `solid field` or `photo` plates rendered in misaligned CMYK/spot-ink multiply overprint layers with distressed stencil `type only`. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=pattern_hatch, edge_mode=none, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/duotone-stencil-overprint`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (misregistered spot-ink plates overprint with multiply blending) or `rule` (`2px` dashed cut-line with `3px` offset shadow). Difference = `distinct` (contrasting spot-ink plates). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = grainy paper ground and overlapping ink plates. Depth order = multiply-blended plates overlap with deliberate misregistration offset. Echo, Balance: Not specified. |
 
