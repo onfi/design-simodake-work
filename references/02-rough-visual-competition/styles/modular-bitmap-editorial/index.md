@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$105$ | `75` | Minimum luminance contrast for bitmap glyphs and matrix rules |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (pixel-aligned `0px` corners) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` (`partition_mode=modular` quantized to integer multiples of base pixel quantum $q$): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; column structure via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`. Visibility: `visible rule` (`1px` pixel-step borders) and `gap`. |
+| **Fill** | Dominant face is `pattern` (dot-matrix backdrop) or `void`; supporting faces are `type only` (stepped bitmap letterforms) and `photo` (pixel-art sprites). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=pattern_hatch, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` pixel-step border) or `gap`; Difference = `shared` (blocks sit on a unified dot-matrix ground); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = dot-matrix ground by area; Echo = integer pixel-quantum snapping repeats across glyphs, sprites, and rules; Balance, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 All glyph sizes, spacing, and strokes snap to integer multiples of the base pixel quantum $q$:
 $$x, y, w, h \in \{k \cdot q \mid k \in \mathbb{Z}^+\}, \quad q \in \{2\text{ px}, 4\text{ px}, 8\text{ px}\}$$

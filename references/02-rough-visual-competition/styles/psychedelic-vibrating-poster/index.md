@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$95$ | `65` | Contrast floor for legible event metadata and navigation controls |
 | `radius_scale` | multiplier | $0.5$–$1.5$ | `1.0` | Organic contour curvature multiplier |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `curve` + `polar`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=curve, partition_mode=dominant)` using sinuous organic framing (`24px` organic contours) and `polar` radial symmetry, paired with a `strip` band for accessible event metadata; Visibility = `color-field edge` (borderless iso-luminant boundaries). Ratios via `@references/04-page-and-asset-production/layouts/mandala-radial-editorial-spread`. |
+| **Fill** | Dominant organic frame and space-filling melted lettering carry iso-luminant complementary `solid field` pairs; supporting metadata strip carries high-contrast `solid field` and `type only` event text. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=none, adjacency_mode=strict_distinct)` and `@references/03-detailed-style-definition/color-systems/vibrating-complementary-psyche`. `gradient`, `photo`, `pattern`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `field edge` (no border, no shadow; complementary hues meet directly at near-equal lightness). Difference = `distinct` by complementary hue ($\Delta H \in [160^\circ, 200^\circ]$) at iso-luminance ($|L^*_1 - L^*_2| \le 0.05$). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = space-filling melted display lettering (`0.88` fill ratio) and organic frame dominate by area, while the accessible metadata band carries functional legibility. Echo: Not specified. Balance = `radial` symmetry. Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Chromatic vibration occurs when opposing hues $H_1, H_2$ ($|H_1 - H_2| \approx 180^\circ$) share near-equal lightness $\Delta L^* \le 0.05$, while functional metadata enforces `contrast_floor`:
 $$\Delta H \in [160^\circ, 200^\circ], \quad |L^*_1 - L^*_2| \le 0.05, \quad |L^c|_{\text{metadata}} \ge \text{contrast\_floor}$$

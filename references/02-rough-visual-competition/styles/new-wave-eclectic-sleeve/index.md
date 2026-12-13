@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$100$ | `72` | Minimum luminance contrast for tilted display and tracklist text |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `0.5` | Corner radius multiplier (square sleeve cuts default near `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `strip` + `diag` (square jacket band partitions combined with tilted crops and stepped-baseline type): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=strip, partition_mode=dominant)`; band partitions via `@references/03-detailed-style-definition/spacing-and-grid-systems/square-jacket-band-partition-grid`. Visibility: `visible rule` (`2px` solid borders and diagonal rule bands). |
+| **Fill** | Dominant face is `solid field` (chalky off-white or matte charcoal ground); supporting faces are `photo` (tilted photographic crops), `solid field` (electric cyan/lime/magenta spot bands), and `type only` (stepped-baseline display lettering). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/pastel-postmodern-clash`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (tilted crops and stepped tokens crossing bands) or `rule`; Difference = `distinct` (discordant spot-color accents against matte ground); Alternation = stepped-baseline tokens alternate vertical offset on even/odd steps; Junction: Not specified. *Non-adjacent*: Dominance = square sleeve ground by area; Echo = tilt angle repeats across photographic crop and stepped-baseline tokens; Balance = `asymmetric counterweight`; Depth order = tilted photo crops and stepped type sit above band partitions with hard shadows. |
+
 ## Formula & Procedural Algorithm
 Stepped baseline offset $(x_i, y_i)$ for token $i$ with tilt angle $\theta \in [-12^\circ, 12^\circ]$ and vertical step $\Delta y$:
 $$x_i = x_0 + i \cdot \Delta x \cos\theta, \quad y_i = y_0 + (-1)^i \Delta y + i \cdot \Delta x \sin\theta$$

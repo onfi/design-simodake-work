@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$105$ | `70` | Minimum luminance contrast for packed lineup and venue metadata |
 | `radius_scale` | multiplier | $0.0$–$1.5$ | `1.0` | Corner radius multiplier for pill badges and flyer frames |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `polar` + `strip` (radial starburst center paired with packed stacked lineup micro-bands and footer strip): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=polar, partition_mode=dominant)`. Visibility: `visible rule` (`2px` neon-glow borders and pill frames). |
+| **Fill** | Dominant face is `void` (deep blacklight void); supporting faces are `pattern` (radial starburst vectors and tribal star ornaments), `solid field` (neon pill badges and venue footer strip), and `type only` (inflated chrome/3D bubble display and packed lineup metadata). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (chrome bubble title and packed lineup tiers over radial starbursts); Difference = `distinct` (high-chroma neon fills against deep void); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = deep void ground with central radial starburst focal anchor; Echo = neon glow and high-chroma accents recur across lineup tiers; Balance = `radial`; Depth order = chrome bubble title and lineup tiers sit above the radial starburst backdrop. |
+
 ## Formula & Procedural Algorithm
 Information packing density $\rho_{\text{info}}$ arranges $M$ lineup tiers radially or in stacked micro-bands over a deep void canvas ($L^* \le 0.12$):
 $$L^*_{\text{canvas}} \le 0.12, \quad C^*_{\text{neon}} \ge 0.28, \quad |L^c|_{\text{lineup}} \ge \text{contrast\_floor}$$

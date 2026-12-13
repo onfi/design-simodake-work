@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$105$ | `75` | Minimum luminance contrast across all discourse voices |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (editorial columns stay `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` (parallel vertical columns for primary text, commentary, and marginalia): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; column allocation via `@references/04-page-and-asset-production/layouts/hyper-annotated-marginalia-spread` and `@references/03-detailed-style-definition/spacing-and-grid-systems/hyper-dense-annotated-margin-grid`. Visibility: `visible rule` (`1px` hairline separators) or `gap`. |
+| **Fill** | Dominant face is `void`; supporting faces are `type only` (three distinct typographic voices across columns). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` hairline) or `gap`; Difference = `shared` (all columns share the same ground, separated by scale, weight, and column position); Alternation: Not specified; Junction = `through` (vertical column boundaries run full height). *Non-adjacent*: Dominance = primary narrative column outranks commentary and marginalia by area and type scale; Echo, Balance, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Three-voice typographic separation enforces distinct optical signatures $(S_v, W_v, C_v)$ for voice $v \in \{\text{primary}, \text{commentary}, \text{marginalia}\}$:
 $$S_{\text{primary}} > S_{\text{commentary}} > S_{\text{marginalia}}, \quad |L^c|_v \ge \text{contrast\_floor}$$

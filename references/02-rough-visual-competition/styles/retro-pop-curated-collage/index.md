@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$100$ | `72` | Minimum luminance contrast for espresso ink on warm cream/mustard |
 | `radius_scale` | multiplier | $0.0$–$1.8$ | `1.0` | Corner radius multiplier for cutout cards and retro badges |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest` (rotated cutout cards layered over a warm paper ground): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`. Visibility: `visible rule` (`2px` solid card borders with `4px` hard offset shadows). |
+| **Fill** | Dominant face is `solid field` (warm cream paper with subtle grain); supporting faces are `photo` (halftone cutouts) and `pattern` (halftone dot screens and geometric squiggle/confetti accents). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/warm-vintage-teak-mustard`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` or `gap` (tilted cutout cards layered over the paper ground); Difference = `distinct` (espresso ink and warm vintage hues against cream paper); Alternation = card tilt angles alternate sign on successive items; Junction: Not specified. *Non-adjacent*: Dominance = warm paper ground by area; Echo = halftone and squiggle motifs recur across cards; Balance: Not specified; Depth order = cutout cards with hard drop shadows sit above the paper ground. |
+
 ## Formula & Procedural Algorithm
 Layered cutout depth $z_k$ with alternating rotation $\phi_k \in [-4^\circ, +4^\circ]$ and hard-edge offset shadow $(s_x, s_y) = (4\text{ px}, 4\text{ px})$:
 $$T_k(x, y) = R(\phi_k)\begin{bmatrix} x \\ y \end{bmatrix} + \begin{bmatrix} \Delta x_k \\ \Delta y_k \end{bmatrix}$$

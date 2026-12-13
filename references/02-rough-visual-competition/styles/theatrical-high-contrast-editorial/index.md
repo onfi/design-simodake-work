@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $70$–$105$ | `82` | Minimum luminance contrast for editorial display and body copy |
 | `radius_scale` | multiplier | $0.0$–$0.5$ | `0.0` | Corner radius multiplier (razor-sharp `0px` stage framing) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`, often `undivided` (single stage void with asymmetric subject framing): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)`; framing offsets via Phase 4 layouts. Visibility: `invisible` (chiaroscuro figure-ground separation with sharp `0px` edges, plus a short accent rule). |
+| **Fill** | Dominant face is `void` (deep stage obsidian) or `photo` (chiaroscuro plate); supporting faces are `type only` (monumental serif/grotesque headlines and tracked captions) and `solid field` (single crimson/vermilion spotlight accent). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=none, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (monumental headline overlaps the chiaroscuro plate) or `field edge`; Difference = `distinct` (high-contrast chiaroscuro separation); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = stage void and chiaroscuro plate by area, with the crimson accent as sole chromatic signal; Balance = `asymmetric counterweight`; Echo: Not specified; Depth order = headline sits above photographic plate. |
+
 ## Formula & Procedural Algorithm
 Chiaroscuro luminance ratio $R_{\text{stage}}$ between subject highlight $L_{\text{hi}}$ and stage void $L_{\text{lo}}$ with golden-ratio typographic scale $r = 1.618$:
 $$R_{\text{stage}} = \frac{L_{\text{hi}} + 0.05}{L_{\text{lo}} + 0.05} \ge 12.0, \quad S_k = S_0 \cdot (1.618)^k$$

@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | `65–95` | `78` | Minimum floating-control luminance contrast floor |
 | `radius_scale` | multiplier | `0.5–1.5` | `1.0` | Multiplier applied to floating control drawer corners |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)` with an undivided full-bleed generative stage and a `nest`ed floating parameter drawer (`10px` corners, `16px` safe-area inset); Visibility = `visible rule` (`1px` drawer border) and `gap` (`16px` inset from viewport edge). Ratios via `@references/03-detailed-style-definition/spacing-and-grid-systems/full-bleed-breakout-container` or the Phase 4 partition catalog. |
+| **Fill** | Dominant face is an adaptive dark or light `solid field` studio ground carrying live procedural `pattern` / generative canvas visuals; floating drawer carries high-contrast `solid field` surface with `type only` geometric sans labels and monospace seed readouts. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=strict_distinct)`. `gradient`, `photo`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (floating parameter drawer over full-bleed generative canvas) and `rule` (`1px` drawer border). Difference = `distinct` (high-contrast floating drawer against generative stage). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = full-bleed generative canvas by area; floating drawer is compact secondary control surface. Echo, Balance: Not specified. Depth order = floating parameter drawer sits above the full-bleed generative canvas. |
+
 ## Formula & Procedural Algorithm
 - **Frame-Budgeted Generative Loop**: Target frame time $\Delta t \le 16.6\text{ ms}$ ($60\text{ fps}$); pause or degrade particle density automatically when `prefers-reduced-motion` is active.
 ```text

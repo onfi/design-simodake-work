@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$100$ | `75` | Minimum luminance contrast for overlaid typographic blocks |
 | `radius_scale` | multiplier | $0.0$–$1.5$ | `0.5` | Corner radius multiplier for geometric punch-out badges |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest` (modular grid punctured by rotated overlay blocks): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; base grid via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular` and `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`. Visibility: `visible rule` (`2px` solid rules) and `gap`. |
+| **Fill** | Dominant face is `solid field` (bright archival paper); supporting faces are `solid field` (saturated primary/secondary color blocks) and `type only` (tabular neo-grotesque columns and diagonal interventions). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/constructivist-red-black-white`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (rotated primary color blocks over grid modules) or `gap`; Difference = `distinct` (saturated primary/secondary punches against archival paper); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = archival paper ground by area; Echo = primary color blocks and diagonal angles recur across disrupted cells; Balance = `asymmetric counterweight`; Depth order = rotated color blocks sit above the base typographic grid. |
+
 ## Formula & Procedural Algorithm
 Systematic grid with controlled disruption ratio $\rho \in [0.15, 0.30]$ where $\rho$ fraction of modules receive an angular/color intervention $\theta_k \in \{-15^\circ, +15^\circ\}$:
 $$N_{\text{disrupt}} = \lfloor \rho \cdot N_{\text{modules}} \rfloor$$

@@ -16,6 +16,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with `nest`ed rectangular cards (`0px`–`4px` corners); Visibility = `visible rule` (`2px`–`4px` thick solid ink borders). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
+| **Fill** | Dominant ground is stark off-white or pastel `solid field`; supporting cards carry hyper-vibrant clashing `solid field` accents paired with pure black ink. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=thick_ink, adjacency_mode=strict_distinct)`. `gradient`, `photo`, `pattern`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`2px`–`4px` solid ink border) and `gap` between cards, with `overlap` where cards cast hard `(4px, 4px, 0px)` ink shadows onto the ground. Difference = `distinct` (high-chroma clashing card fills against off-white/pastel ground). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = stark off-white or pastel ground by area; high-chroma blocks act as focal accents. Echo, Balance: Not specified. Depth order = bordered cards sit above their hard `0px`-blur ink shadow, which sits above the ground. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_brutalist_card(x, y, w, h, fill_oklch, is_pressed = false):

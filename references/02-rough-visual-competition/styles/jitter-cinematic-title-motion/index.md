@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $70$–$105$ | `82` | Minimum luminance contrast for scratched titles over dark film grain |
 | `radius_scale` | multiplier | $0.0$–$0.5$ | `0.0` | Corner radius multiplier (widescreen `0px` frame gate) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)` inside a razor-sharp `0px`-radius widescreen frame gate; Visibility = `invisible` (undivided widescreen gate, `0px` border). Ratios via the Phase 4 partition catalog. |
+| **Fill** | Dominant face is an oxidized silver-nitrate dark `solid field` overlaid with aged celluloid sepia `pattern` (film grain); foreground carries `type only` hand-scratched title lettering in bleached bone ink with dried-ochre accents. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=none, adjacency_mode=strict_distinct)` and `@references/03-detailed-style-definition/color-systems/sepia-oxidized-nocturnal`. `gradient`, `photo`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (jittered title ink over film-grain backdrop; no internal cut lines). Difference = `distinct` (bleached bone title ink over dark oxidized shadow). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = nocturnal film-grain void by area; scratched title type carries sole focal weight. Echo, Balance: Not specified. Depth order = hand-scratched title ink sits above the sepia film-grain layer and dark substrate. |
+
 ## Formula & Procedural Algorithm
 Discrete stepped frame jitter $(\Delta x_n, \Delta y_n, \Delta \theta_n)$ sampled at $12\text{ fps}$ gate cadence with bounded displacement $\epsilon_p = 1.5\text{ px}$:
 $$\Delta x_n = \epsilon_p \cdot \text{hash}(n, 1), \quad \Delta y_n = \epsilon_p \cdot \text{hash}(n, 2), \quad \Delta \theta_n = 0.6^\circ \cdot \text{hash}(n, 3)$$

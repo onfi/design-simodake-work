@@ -16,6 +16,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; crisp rectangular graphic and image regions (`4px` radius, `1px` border) arranged on an orthogonal layout. Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `photo` (luminance-mapped duotone imagery between shadow pole $L \le 0.22$ and highlight pole $L \ge 0.78$); supporting faces = `solid field` regions (solid shadow/highlight pole fills) carrying bold display `type only`. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=hairline, adjacency_mode=strict_distinct)`. |
+| **Face Relations** | *Adjacent*: Boundary = `field edge` or `rule` (`1px` border), with `overlap` where display headlines are set over solid or low-frequency duotone regions. Difference = `distinct` (high tonal contrast between shadow and highlight poles). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = duotone imagery and solid graphic blocks. Depth order = display typography sits above solid or low-frequency duotone regions. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_duotone_image(pixels, shadow_oklch, highlight_oklch):

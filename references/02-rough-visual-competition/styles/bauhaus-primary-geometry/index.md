@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$105$ | `75` | Minimum luminance contrast for primary-colored blocks and text |
 | `radius_scale` | multiplier | $0.0$–$1.5$ | `1.0` | Corner radius multiplier (circles use `50%`, blocks `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; orthogonal modules (`0px` radius) anchored by bold `2px` black structural `visible rule` lines, with elemental geometric primitives (circles, triangles, squares) nested inside. Grid ratios via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`. |
+| **Fill** | Dominant face = `void` (warm off-white paper ground); supporting faces = `solid field` geometric primitives in the primary triad (red, yellow, blue) and black rules, paired with geometric sans `type only`. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=strict_distinct)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`2px` black structural rule) or `field edge` where geometric shapes meet the paper ground. Difference = `distinct` (primary triad hues against warm off-white paper). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = warm off-white paper ground by area, with primary-colored geometric primitives as focal anchors. Echo, Balance, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Primary triad hue allocation $H \in \{25^\circ, 90^\circ, 260^\circ\}$ in OKLCH with strict structural rule weight $b = 2\text{ px}$:
 $$C_{\text{primary}} = \text{oklch}(L_i, 0.22, H_i), \quad r_{\text{block}} = 0\text{ px}, \quad r_{\text{disc}} = 50\%$$

@@ -16,6 +16,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)`; undivided continuous canvas with `invisible` cuts, optionally carrying rounded containers with a `1px` translucent `visible rule`. Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `gradient` (deep or off-white canvas layered with diffused radial emitters in analogous OKLCH hues and subtle film-grain noise); supporting faces = `type only` or translucent `solid field` surfaces with soft glow. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=gradient_directed, edge_mode=none, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (radial gradient emitters blend continuously with `invisible` boundaries; overlaid containers use a translucent `rule` or `gap`). Difference = `shared` (continuous analogous hue field) or `step` for overlaid surfaces. Alternation, Junction: Not specified. *Non-adjacent*: Dominance = continuous aurora mesh ground by area. Depth order = foreground type and translucent containers sit above the diffused mesh. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_aurora_mesh(W, H, h0, emitters = 4, blur_sigma = 80):

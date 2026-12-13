@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $65$–$100$ | `76` | Minimum luminance contrast for text over grained aurora fields |
 | `radius_scale` | multiplier | $0.5$–$1.8$ | `1.2` | Corner radius multiplier for soft tactile cards and pills |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; soft rounded cards and pills (`16px` radius) nested over an undivided continuous aurora field, with subtle `visible rule` borders or `invisible` mesh transitions. Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `gradient` (inverse-distance weighted OKLCH aurora mesh overlaid with zero-mean monochrome film grain); supporting faces = translucent `solid field` scrim cards (`alpha` 0.18, backdrop blur) carrying editorial `type only`. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=gradient_directed, edge_mode=hairline, adjacency_mode=tonal_step)`, `@references/03-detailed-style-definition/color-systems/grainy-film-gradient`, `@references/03-detailed-style-definition/color-systems/atmospheric-mesh-gradient-stops`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (scrim cards sit over the grained aurora mesh, with `invisible` continuous transitions between mesh nodes). Difference = `step` (frosted scrim over the luminous grained field). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = grained aurora mesh ground by area. Depth order = scrim-backed cards and typography sit above the grained aurora backdrop. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 Inverse-distance weighted OKLCH mesh interpolation $M(x, y)$ combined with zero-mean tactile film grain $\eta(x, y) \in [-g, +g]$ ($g = 0.045$):
 $$C_{\text{tactile}}(x, y) = \frac{\sum_{i=1}^K w_i(x, y)\, C_i}{\sum_{i=1}^K w_i(x, y)} + \eta(x, y), \quad w_i(x, y) = \frac{1}{\|(x, y) - \vec{p}_i\|^2 + \epsilon}$$

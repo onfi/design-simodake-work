@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$105$ | `75` | Minimum luminance contrast for warped display and body copy |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (flyer frames favor `0px` sharp edges) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest` on `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=undivided)` inside a sharp `0px`-radius flyer frame (`2px` solid border), with `curve`d warped typographic meshes and tribal ornaments overlaid; Visibility = `visible rule` (`2px` flyer frame border) and `color-field edge` for warped glyph silhouettes. Ratios via the Phase 4 partition catalog. |
+| **Fill** | Dominant face is a near-black `solid field` backdrop; foreground carries high-chroma neon `solid field` warped display glyphs and `pattern` / tribal vector ornaments (`screen` blend). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=thick_ink, adjacency_mode=strict_distinct)` and `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`. `gradient`, `photo`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (`screen`-blended tribal ornaments over warped glyph meshes) and `rule` (`2px` outer flyer border). Difference = `distinct` (neon-chroma foreground against near-black backdrop). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = near-black substrate by area; warped neon glyphs carry primary focal weight. Echo, Balance: Not specified. Depth order = `screen`-blended tribal ornaments and warped neon display type sit above the near-black backdrop. |
+
 ## Formula & Procedural Algorithm
 Sinusoidal vertical-displacement warp applied to glyph outlines with frequency $\omega$ and amplitude $A_{\text{warp}}$:
 $$y'(x, y) = y + A_{\text{warp}} \sin(\omega x + \phi), \quad C_{\text{chroma}} \ge 0.28$$

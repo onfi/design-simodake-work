@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$105$ | `75` | Minimum luminance contrast for overprinted ink layers |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (cut-paper zines favor `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; cut-and-paste rectangular collage plates (`0px` radius) with `2px` dashed `visible rule` borders or cut-paper `color-field edge`s, offset in misaligned spot-ink layers. Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `void` (grainy paper ground); supporting faces = `pattern` (halftone grain) and `solid field` or `photo` plates rendered in misaligned CMYK/spot-ink multiply overprint layers with distressed stencil `type only`. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=pattern_hatch, edge_mode=none, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/duotone-stencil-overprint`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (misregistered spot-ink plates overprint with multiply blending) or `rule` (`2px` dashed cut-line with `3px` offset shadow). Difference = `distinct` (contrasting spot-ink plates). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = grainy paper ground and overlapping ink plates. Depth order = multiply-blended plates overlap with deliberate misregistration offset. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 Misregistered spot-ink offset $(\Delta x, \Delta y)$ with multiply blend mode between ink plates $I_1, I_2$:
 $$C_{\text{overprint}} = I_1(x, y) \times I_2(x + \Delta x, y + \Delta y)$$

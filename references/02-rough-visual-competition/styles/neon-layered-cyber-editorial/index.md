@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $70$–$100$ | `78` | Minimum luminance contrast for neon-on-obsidian editorial copy |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `0.2` | Corner radius multiplier (sharp editorial blocks with slight trim) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` combining multi-column magazine cuts with `nest`ed overlapping discourse sidebars (`2px` corners); Visibility = `visible rule` (`1px` glowing borders) and `gap`. Ratios via `@references/04-page-and-asset-production/layouts/expressive-spatial-layered` or the Phase 4 partition catalog. |
+| **Fill** | Dominant face is a pitch-black CRT void `solid field` overlaid with `pattern` (scanline texture); overlapping columns and sidebars carry `type only` multi-layer discourse typography and wireframe fragments in fluorescent magenta, electric cyan, and acid chartreuse with additive `gradient` phosphor bloom halos. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=strict_distinct)` and `@references/03-detailed-style-definition/color-systems/neon-emissive-cyber`. `photo`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (overlapping editorial columns and discourse sidebars) and `rule` (`1px` glowing borders). Difference = `distinct` (high-chroma magenta/cyan/chartreuse neon layers against pitch-black CRT void). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = pitch-black CRT void by area; emissive neon columns and pull-quotes carry editorial hierarchy. Echo = recurring neon glow halo and scanline pitch across columns. Balance: Not specified. Depth order = overlapping discourse sidebars and emissive neon text sit above the scanline-textured CRT void. |
+
 ## Formula & Procedural Algorithm
 Additive RGB phosphor bloom halo $B(r)$ around emissive stroke of luminance $L_e$ at distance $r$:
 $$B(r) = L_e \cdot \exp\left(-\frac{r^2}{2\sigma^2}\right), \quad \sigma = 6\text{ px}$$

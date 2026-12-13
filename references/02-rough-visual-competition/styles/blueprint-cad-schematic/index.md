@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | `65–100` | `80` | Minimum body/schematic line luminance contrast floor |
 | `radius_scale` | multiplier | `0.0–0.5` | `0.0` | Multiplier applied to corner radius (locked sharp by default) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` (`partition_mode=modular` on a two-tier exposed drafting grid with `1px` crosshair registration marks): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; grid structure via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`. Visibility: `visible rule` (`1px` hairline borders, minor/major grid lines, and dimension leaders). |
+| **Fill** | Dominant face is `solid field` (deep cyan-navy drafting ground or crisp vellum-white); supporting faces are `pattern` (exposed minor/major ortho-grid with crosshairs), `type only` (technical monospace, tabular numerals, and dimension callouts), and `solid field` (single technical-amber callout). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` hairline and dimension leader lines); Difference = `shared` (schematic regions share the drafting ground, separated by hairline boundaries); Alternation: Not specified; Junction = `through` (minor/major ortho-grid lines cross at crosshair vertices). *Non-adjacent*: Dominance = drafting ground by area, with technical-amber as sole chromatic callout; Echo = `1px` crosshair registration marks repeat at every major grid vertex; Balance, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 - **Grid & Registration**: Major grid pitch $G_{\text{major}} = 8 \times G_{\text{minor}}$ with $G_{\text{minor}} = 8\text{ px}$; crosshair tick length $\ell = 4\text{ px}$ at every $(i \cdot G_{\text{major}}, j \cdot G_{\text{major}})$ vertex.
 ```text

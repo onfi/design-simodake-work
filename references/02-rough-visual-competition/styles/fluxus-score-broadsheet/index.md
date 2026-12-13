@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $65$–$105$ | `80` | Minimum luminance contrast for hairline rules and score instructions |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (broadsheet cells remain sharp `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` (`partition_mode=modular`, tabular hairline broadsheet cells): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; layout proportions via `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill` and `@references/03-detailed-style-definition/spacing-and-grid-systems/specimen-index-callout-grid`. Visibility: `visible rule` (`1px` hairline cell rules). |
+| **Fill** | Dominant face is `void` (unadorned newsprint stock with subtle grain); supporting faces are `type only` (terse imperative directives and index stamps). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` hairline partitions); Difference = `shared` (all cells share the same newsprint ground); Alternation: Not specified; Junction = `through` (tabular row and column rules cross cleanly). *Non-adjacent*: Dominance = uniform modular cells with generous internal newsprint breathing room; Echo = repeated index-stamp and imperative-text cell structure; Balance = `symmetric` (regular column grid); Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Broadsheet cell allocation balances terse score directives $T_i$ against generous newsprint breathing room $W_{\text{cell}}$:
 $$W_{\text{cell}} = 1 - \frac{\text{Area}(T_i)}{\text{Area}(\text{Cell}_i)} \ge 0.30, \quad |L^c|_{\text{ink}} \ge \text{contrast\_floor}$$

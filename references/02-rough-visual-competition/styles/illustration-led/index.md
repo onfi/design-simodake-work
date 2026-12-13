@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with `nest`ed spot-illustration frames (`12px` corners) and `curve`d geometric vector contours; Visibility = `gap` (generous whitespace) and `visible rule` (`1px` container borders, `2px` illustration keylines). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
+| **Fill** | Dominant face is a clean `solid field` ground; supporting frames carry vector `solid field` spot fills (offset `(4, 4)` beneath `2px` ink contours) and `type only` concise microcopy. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=tonal_step)`. `gradient`, `photo`, `pattern`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `gap` (whitespace separating microcopy and spot illustrations) and `rule` (`1px` border and `2px` round-capped illustration keyline), with local `overlap` between contour strokes and offset spot fills. Difference = `step` or `distinct` between ground and shared 6-role palette spot fills. Alternation, Junction: Not specified. *Non-adjacent*: Dominance = clean ground by area; spot illustrations and `primary_container` fills carry focal weight. Echo = shared `2px` stroke weight, corner roundness, and 6-role palette across illustrations. Balance: Not specified. Depth order = `2px` ink contours sit above offset spot fills. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_spot_illustration(viewBox = 240, stroke_w = 2.0, palette_tokens):

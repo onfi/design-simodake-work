@@ -12,6 +12,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$1.5$ | `1.0` | Corner radius multiplier (restrained `0`–`4px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; orthogonal layout with restrained `0`–`4px` corners, `1px` lattice `visible rule`s or `invisible` cuts separating vertical-writing (`vertical-rl`) display columns from horizontal body blocks and generous *Ma* (active negative space). Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `void` (generous *Ma* negative space); supporting faces = `type only` (Mincho/serif vertical headlines and horizontal body copy) and `photo` or `solid field` accents in traditional pigments (Sumi, Shu, Ai, Kaki). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=hairline, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `gap` (generous *Ma* negative space) or `rule` (`1px` lattice border). Difference = `shared` (typography sits on one ground field, accented by traditional pigments). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = active negative space (*Ma*) by area, with vertical Mincho display columns as focal anchor. Echo, Balance, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Vertical display measure cap ($N_{\text{chars}} \le 18$ per vertical column) with horizontal body fallback on narrow viewports:
 $$N_{\text{vert\_chars}} \le 18, \quad W_{\text{horiz\_body}} \in [30, 40]\text{ CJK chars}$$

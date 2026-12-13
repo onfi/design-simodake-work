@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$105$ | `75` | Minimum luminance contrast for stepped type and rule bars |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (orthogonal bars stay `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` with `strip` (modular grid units with stepped horizontal indents and heavy geometric rule bars): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; column rhythm via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`. Visibility: `visible rule` (heavy stepped rule bars of varying thickness) and `gap` (open modular grid space). |
+| **Fill** | Dominant face is `void`; supporting faces are `type only` (stepped-baseline letterspaced display lines) and `solid field` (heavy geometric rule bars). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_heavy, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (heavy geometric rule bars) or `gap`; Difference = `shared` (text and rules sit on a unified ground); Alternation = line weight alternates between bold and regular across stepped lines; Junction: Not specified. *Non-adjacent*: Dominance = open ground by area; Echo = stepped indents and rule bars repeat rhythmically down the column; Balance, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Stepped baseline progression shifts each line $i$ by horizontal indent $\Delta x_i$ and tracking $\tau_i$ locked to a modular grid unit $u$:
 $$\Delta x_i = (i \bmod M) \cdot 2u, \quad \tau_i \in [0.05\text{ em}, 0.25\text{ em}]$$

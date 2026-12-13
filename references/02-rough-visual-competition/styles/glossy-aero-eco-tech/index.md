@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$95$ | `72` | Minimum luminance contrast on glossy translucent panels |
 | `radius_scale` | multiplier | $0.8$–$2.0$ | `1.5` | Corner radius multiplier for pill buttons and aqua containers |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; generously rounded pill and aqua containers (`20px`+ radius) nested over a sky-and-meadow backdrop, bounded by a `visible rule` (`1px` specular inner rim highlight) and top-hemisphere gloss arc. Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `gradient` (cerulean sky to chlorophyll green backdrop); supporting faces = translucent `solid field` frosted white specular panels (`alpha` 0.72, backdrop blur) with top-hemisphere gloss highlight. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=tonal_step)`, `@references/03-detailed-style-definition/color-systems/glossy-aero-sky-botanical`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (frosted specular panels sit over the sky-and-meadow gradient, edged by a `1px` specular `rule`). Difference = `distinct` (high-value frosted white panels over saturated sky/botanical gradient). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = sky-and-botanical gradient backdrop by area. Depth order = frosted specular panels and water-droplet orbs sit above the sky-and-meadow backdrop. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 Top-hemisphere specular gloss highlight $G(y)$ over normalized element height $y \in [0, 1]$ with reflection cutoff $y_c = 0.48$:
 $$G(y) = \begin{cases} \alpha_{\max} \left(1 - \frac{y}{y_c}\right)^{0.6} & y \le y_c \\ 0 & y > y_c \end{cases}$$

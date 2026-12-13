@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$100$ | `70` | Minimum luminance contrast for cutout text strips against collage layers |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (torn or sharp scissor-cut edges favored) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest` with `diag` (free-angle scissor-cut and torn clippings overlapping in an anti-hierarchical field): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; collision placement via `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`. Visibility: `visible rule` (`1px` dashed clipping borders with `2px` hard shadow). |
+| **Fill** | Dominant face is `photo` (photomontage clippings) and `type only` (disparate mixed-face ransom-note strips) over a `solid field` ground. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (fragments collide and layer across arbitrary angles); Difference = `distinct` (adjacent clippings deliberately switch typeface family and scale); Alternation = successive fragments enforce distinct font families; Junction: Not specified. *Non-adjacent*: Dominance, Echo, Balance: Not specified (deliberately anti-hierarchical); Depth order = sequential z-index stacking of overlapping clippings. |
+
 ## Formula & Procedural Algorithm
 Controlled stochastic collision perturbs each fragment $k$ in angle $\delta\theta_k \in [-18^\circ, +18^\circ]$, z-index overlap, and font family $F_k$:
 $$F_k \neq F_{k-1}, \quad \delta\theta_k = \text{seeded\_rand}(-18^\circ, +18^\circ), \quad \text{scale}_k \in [0.85, 2.40]$$

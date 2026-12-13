@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$105$ | `70` | Minimum luminance contrast for gold/brass text on dark grounds |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (stepped chamfered corners favored) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; bilaterally symmetric concentric stepped ziggurat frames with chamfered corners, bounded by `visible rule` (`1.5px` double metallic gold/brass hairlines). Frame rules via `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`. |
+| **Fill** | Dominant face = `solid field` (deep obsidian or dark emerald ground); supporting faces = `solid field` framed interior carrying centered uppercase serif `type only` and metallic gold sunburst/ziggurat linework. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`1.5px` double metallic gold/brass stepped ziggurat frame) with `gap` between concentric inset frames. Difference = `shared` (obsidian or emerald ground shared inside and outside the gilded rules). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = dark obsidian/emerald ground by area, with metallic gold linework and centered display type as focal ornament. Balance = `symmetric` (bilateral symmetry). Echo = stepped corner chamfers repeat across nested frames. Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Stepped ziggurat corner chamfer $c_k$ across $n$ concentric frames with metallic gold chroma $C_{\text{gold}} = 0.12$:
 $$c_k = c_0 + k \cdot \Delta c, \quad \text{Gold} = \text{oklch}(0.78, 0.12, 85)$$

@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $68$–$105$ | `78` | Minimum luminance contrast for neon stencil ink on blacklight void |
 | `radius_scale` | multiplier | $0.0$–$0.8$ | `0.0` | Corner radius multiplier (torn-paper `0px` edges by default) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest` + `strip` (torn ransom-cutout tiles and diagonal hazard-stripe bands over a blacklight void): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`. Visibility: `visible rule` (`2px` dashed borders and hazard-stripe framing). |
+| **Fill** | Dominant face is `void` (deep UV blacklight void); supporting faces are `solid field` (ultra-high-chroma neon lime, acid pink, and electric violet tiles), `pattern` (diagonal hazard stripes and stencil spray grain), and `type only` (ransom cutout and stencil caps). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (ransom glyphs and stencil masks layered over blacklight void and hazard strips); Difference = `distinct` (fluorescent neon foregrounds against deep UV void); Alternation = hazard stripes alternate neon and void bands, while ransom glyphs vary tilt and neon fill; Junction: Not specified. *Non-adjacent*: Dominance = deep UV void by area; Echo = fluorescent neon accents and stencil grain recur across the canvas; Balance: Not specified; Depth order = stencil grain and ransom tiles sit above the blacklight void. |
+
 ## Formula & Procedural Algorithm
 Blacklight contrast boost factor $K_{\text{uv}}$ mapping fluorescent foreground luminance $L_f \ge 0.72$ against void $L_b \le 0.12$ with per-glyph ransom scale jitter $s_i \in [0.88, 1.18]$:
 $$h_i = H_{\text{base}} \cdot s_i, \quad \theta_i \in [-6^\circ, +6^\circ]$$

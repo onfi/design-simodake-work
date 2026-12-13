@@ -12,6 +12,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum luminance contrast over media backdrops |
 | `radius_scale` | multiplier | $0.5$–$2.0$ | `1.0` | Corner radius multiplier for media frames |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with full-bleed scene bands and `nest`ed sticky focal media frames (`12px` corners, `0px` borders); Visibility = `color-field edge` and `gap` (generous whitespace). Ratios via the Phase 4 partition catalog. |
+| **Fill** | Dominant face carries `photo` or motion-media backdrops; supporting sticky frames carry `photo` or `solid field` / `gradient` scrims for `type only` narrative captions. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=none, adjacency_mode=strict_distinct)`. `pattern`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `field edge` (borderless `0px`-border media scenes) and `overlap` (sticky narrative captions and `16px`-shadowed focal frames over media backdrops). Difference = `distinct` (high-contrast narrative typography over darkened or scrimmed media backdrops). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = full-bleed media backdrop by area; sticky focal frame leads narrative attention. Echo, Balance: Not specified. Depth order = sticky focal frames (`16px` shadow) and narrative captions sit above the scrolling media backdrop. |
+
 ## Formula & Procedural Algorithm
 Normalized scroll progress $t \in [0, 1]$ mapped to damped scene state:
 $$t = \text{clamp}\left(0,\ \frac{y_{\text{scroll}} - y_{\text{start}}}{y_{\text{end}} - y_{\text{start}}},\ 1\right)$$

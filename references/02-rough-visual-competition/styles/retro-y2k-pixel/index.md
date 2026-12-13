@@ -14,6 +14,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` with `nest`ed rectangular application windows (`0px`–`4px` corners) and a top titlebar strip; Visibility = `visible rule` (`2px` beveled/solid window borders). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
+| **Fill** | Dominant ground and window interiors carry `solid field` or dithered `gradient` fills; supporting surfaces carry `pattern` (subtle CRT scanline or paper-grain overlays) and `type only` monospace/bitmap display accents. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=bevel, adjacency_mode=strict_distinct)`. `photo`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`2px` beveled/solid border) and `overlap` (hard `4px` offset shadow or stacked windows). Difference = `distinct` between window titlebar/chrome and light window body. Alternation, Junction: Not specified. *Non-adjacent*: Dominance = light window body or ground by area; titlebar and beveled chrome mark interactive frames. Echo, Balance: Not specified. Depth order = foreground windows and `4px` hard offset shadows sit above the desktop ground. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_retro_window(x, y, w, h, title, body_text):

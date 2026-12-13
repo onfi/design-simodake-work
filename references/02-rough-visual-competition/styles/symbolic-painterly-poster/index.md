@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$100$ | `72` | Minimum luminance contrast for monumental display lettering against sky/sea planes |
 | `radius_scale` | multiplier | $0.0$–$1.2$ | `1.0` | Corner radius multiplier (broad geometric arcs and crisp poster edges) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `curve`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; broad poster field (`2px` radius, `0px` border) divided by simplified geometric planes and monumental curved silhouettes, with `color-field edge`s and no drawn rules. Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `gradient` (simplified 3-stop lithographic airbrush gradient planes with fine stipple grain); supporting faces = `solid field` monumental silhouettes and integrated architectural display `type only` in top/bottom bands. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=gradient_directed, edge_mode=none, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/grainy-film-gradient`, `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`. |
+| **Face Relations** | *Adjacent*: Boundary = `field edge` (simplified geometric planes and silhouettes meet cleanly without strokes) or `overlap` (monumental silhouette and display type over the gradient plane). Difference = `distinct` (dark monumental silhouette against luminous stippled gradient planes). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = stippled gradient sky/sea plane and monumental silhouette by area. Depth order = monumental silhouette and display lettering sit above the background gradient plane, unified by a lithograph paper-grain overlay. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 Monumental silhouette planes use simplified 3-stop lithographic gradients with fine stipple grain $\sigma_{\text{grain}} \in [0.06, 0.14]$ and integrated top/bottom display bands:
 $$G(t) = \text{oklch}\big(L_0 + t(L_1 - L_0),\; C_0,\; H_0\big) + \mathcal{N}(0, \sigma_{\text{grain}}^2)$$

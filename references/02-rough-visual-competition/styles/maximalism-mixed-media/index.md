@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)` placing multiple mixed-media layers (`8px` corners, `2px` borders) over one dominant background ground; Visibility = `visible rule` (`2px` borders) and `color-field edge`. Ratios via the Phase 4 partition catalog. |
+| **Fill** | Dominant face is a single anchoring `solid field` ground; supporting layers mix `photo`, `pattern`, `solid field` (triadic/tetradic high-chroma accents), and `type only` display type, with isolated high-contrast `solid field` CTA containers. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=thick_ink, adjacency_mode=strict_distinct)`. `gradient`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (multi-layer Z-stacking) and `rule` (`2px` borders on containers). Difference = `distinct` (triadic/tetradic high-chroma fills and mixed media against the anchoring ground). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = single background ground anchors the canvas while high-contrast CTA containers and large display type establish hierarchy. Echo, Balance: Not specified. Depth order = isolated primary CTAs and top Z-layers (`16px` shadow) sit above dense media layers and the background ground. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_maximalist_canvas(W, H, layers, cta):

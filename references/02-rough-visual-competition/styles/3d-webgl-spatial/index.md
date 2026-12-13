@@ -16,6 +16,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.0$–$2.0$ | `1.0` | Multiplier applied to the style's base corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)` splitting the hero into a `nest`ed spatial WebGL centerpiece viewport (`12px` corners, `1px` border) and an adjacent negative-space copy column; Visibility = `gap` (negative space separating centerpiece and copy) and `visible rule` (`1px` frame border). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
+| **Fill** | Dominant ground is a clean `solid field` matching light/dark polarity; centerpiece viewport carries a rendered 3D PBR spatial scene with `gradient` 3-point lighting falloff, paired with `type only` copy in the negative-space zone. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=strict_distinct)`. `pattern`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `gap` (negative space between 3D centerpiece and copy tuple) and `rule` (`1px` viewport border). Difference = `distinct` (lit 3D spatial viewport against clean negative-space ground). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = 3D spatial centerpiece dominates by visual weight; clean negative space balances it. Echo: Not specified. Balance = `asymmetric counterweight` (centerpiece on one side, copy tuple on the other). Depth order = 3D centerpiece (`28px` shadow) sits above the page ground. |
+
 ## Formula & Procedural Algorithm
 ```text
 function render_spatial_hero(W, H, object_bounds, is_reduced_motion):

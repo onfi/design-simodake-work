@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$105$ | `75` | Minimum luminance contrast between sumi/carbon ink and paper ground |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (book and journal covers favor `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=undivided)`; an undivided cover canvas with `invisible` cuts, placing gestural display lettering and a baseline-aligned colophon footer in generous negative space. Cover proportions via `@references/04-page-and-asset-production/layouts/centered-product-showcase-hero`. |
+| **Fill** | Dominant face = `void` (warm uncoated paper ground with subtle tactile grain), carrying `type only` (gestural dry-brush calligraphic display strokes and colophon text). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=none, adjacency_mode=shared_unified)`, `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`, `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`. |
+| **Face Relations** | *Adjacent*: Boundary = `gap` (generous negative space separating calligraphic strokes and colophon footer; optional `1px` hairline `rule`). Difference = `shared` (ink and type sit on the single paper ground). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = paper ground by area, with gestural display lettering as focal mass. Balance, Echo, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 Variable brush-stroke width $w(t)$ governed by stroke velocity $v(t)$ and bristle pressure $p(t)$:
 $$w(t) = w_{\min} + (w_{\max} - w_{\min}) \cdot \frac{p(t)}{1 + k_v \|v(t)\|}$$

@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $60$–$100$ | `70` | Minimum luminance contrast for readable body columns beneath distress |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (raw torn/cropped frames use `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` + `nest` (fractured column baselines with overlapping distressed frames): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; fractured grid via `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid` and `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`. Visibility: `visible rule` (`1px` distressed borders) or `invisible`. |
+| **Fill** | Dominant face is `photo` / `pattern` (scratched celluloid/darkroom ground); supporting faces are `type only` (distressed display lettering and clean readable body columns). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (typographic collisions over fractured columns and darkroom textures); Difference = `distinct` (body columns cap scratch occlusion to preserve contrast); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = celluloid/darkroom ground by area; Echo, Balance: Not specified; Depth order = clean body columns and jittered display titles sit above background scratches. |
+
 ## Formula & Procedural Algorithm
 Controlled legibility decay limits texture occlusion $\Omega_{\text{scratch}}$ over body text while allowing high distortion on display titles:
 $$\Omega_{\text{scratch, body}} \le 0.08, \quad \Omega_{\text{scratch, display}} \le 0.35, \quad |L^c|_{\text{body}} \ge \text{contrast\_floor}$$

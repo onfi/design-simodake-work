@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | `75–105` | `85` | Minimum prose and code-block luminance contrast floor |
 | `radius_scale` | multiplier | `0.0–1.0` | `0.5` | Multiplier applied to code-block and callout corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho` (3-zone documentation shell: sticky nav rail, centered prose column, right-hand TOC): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; zone widths via `@references/04-page-and-asset-production/layouts/documentation-three-column-layout`. Visibility: `visible rule` (`1px` crisp structural hairline borders). |
+| **Fill** | Dominant face is `void` (dual-polarity neutral ground); supporting faces are `type only` (neo-grotesque prose and monospace code/flags) and `solid field` (subtle code-block/callout surfaces with single semantic syntax accent). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` hairline separators between nav rail, prose, and TOC); Difference = `shared` (all zones share the neutral ground, with code blocks as subtle tonal steps); Alternation: Not specified; Junction = `through` (full-height column separators). *Non-adjacent*: Dominance = centered prose column by area and reading focus; Echo, Balance, Depth order: Not specified. |
+
 ## Formula & Procedural Algorithm
 - **Three-Zone Shell**: Left rail $W_{\text{nav}} = 240\text{ px}$, center prose $W_{\text{main}} \le 720\text{ px}$, right TOC $W_{\text{toc}} = 200\text{ px}$ when viewport $W \ge 1200\text{ px}$.
 ```text

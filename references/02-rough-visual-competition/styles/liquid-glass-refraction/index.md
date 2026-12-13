@@ -12,6 +12,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $45$–$105$ | `75` | Minimum body/UI luminance contrast floor |
 | `radius_scale` | multiplier | $0.5$–$2.0$ | `1.0` | Multiplier applied to the `24px` pill/card radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; generously rounded pill and card planes nested over a vivid backdrop, bounded by a `visible rule` (`1px` specular refractive rim). Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `gradient` or `photo` (vivid underlying backdrop); supporting faces = translucent `solid field` planes with backdrop blur and specular rim highlight. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=tonal_step)`. |
+| **Face Relations** | *Adjacent*: Boundary = `overlap` (refractive glass planes sit over the vivid backdrop, edged by a specular `rule`). Difference = `step` (translucent scrim and blur step over the backdrop). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = vivid backdrop by area, with up to three simultaneous refractive layers carrying foreground UI. Depth order = liquid-glass planes sit above the backdrop. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 Refractive edge highlight and backdrop blur cap ($\sigma \in [14, 28]\text{ px}$, $\le 3$ simultaneous layers for GPU budget):
 $$\sigma_{\text{blur}} \in [14, 28]\text{ px}, \quad \alpha_{\text{scrim}} \ge 0.52 \text{ s.t. } |L^c| \ge 75$$

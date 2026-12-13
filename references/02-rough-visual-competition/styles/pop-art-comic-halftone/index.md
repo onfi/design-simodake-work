@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | `75–105` | `85` | Minimum ink-on-panel luminance contrast floor |
 | `radius_scale` | multiplier | `0.0–0.5` | `0.0` | Multiplier applied to panel corners (sharp by default) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; sharp rectangular comic panels (`0px` radius) separated by `gap` (panel gutters) and bounded by heavy `visible rule`s (`3px–4px` black ink outlines) with hard offset ink shadows. Grid ratios via `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`. |
+| **Fill** | Dominant face = `solid field` (stark white or CMYK primary panels) overlaid with `pattern` (45° Ben-Day halftone dot matrices via `@references/04-page-and-asset-production/vectors/halftone-dot-gradient-pattern`); supporting faces = speech-bubble and caption-box containers carrying bold display `type only`. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=pattern_hatch, edge_mode=hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`. |
+| **Face Relations** | *Adjacent*: Boundary = `gap` (asymmetric comic-panel gutters) and `rule` (`3px–4px` black ink outlines); `overlap` where speech bubbles or captions sit over panels. Difference = `distinct` (high-impact CMYK primaries and stark white). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = stark white ground and primary-filled panels. Depth order = speech bubbles and caption boxes sit above halftone-filled panels, lifted by hard offset ink shadows. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 - **Halftone Dot Matrix**: Dot grid pitch $p = 8\text{ px}$ rotated at $\theta = 45^\circ$; dot radius $r(x,y) = r_{\max} \cdot \sqrt{1 - L(x,y)}$ modulated by local luminance $L$.
 ```text

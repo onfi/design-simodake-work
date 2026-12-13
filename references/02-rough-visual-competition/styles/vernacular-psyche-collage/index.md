@@ -13,6 +13,13 @@
 | `contrast_floor` | APCA $\|L^c\|$ | $60$–$105$ | `75` | Minimum luminance contrast for overlaid display text |
 | `radius_scale` | multiplier | $0.0$–$1.0$ | `1.0` | Corner radius multiplier (cut-paper collage favors `0px`) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `polar` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=polar, partition_mode=dominant)`; radial sunburst rays behind freely placed, inverted (`180°` rotated) cut-paper collage plates (`0px` radius) with `2px` solid `visible rule` borders and `4px` offset shadows. Layout and sunburst geometry via `@references/04-page-and-asset-production/layouts/upside-down-vernacular-poster-layout` and `@references/04-page-and-asset-production/vectors/radial-sunburst-and-concentric-rings`. |
+| **Fill** | Dominant face = `pattern` (vibrating complementary radial sunburst); supporting faces = `photo` (cut-and-paste found imagery), `solid field` high-contrast backing plates, and mixed-scale vernacular `type only` stamps. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=pattern_hatch, edge_mode=hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/vibrating-complementary-psyche`. |
+| **Face Relations** | *Adjacent*: Boundary = `field edge` (between alternating sunburst rays) and `overlap` (cut-paper cutouts and backing plates layered over the sunburst, edged by `2px` solid `rule`s and `4px` offset shadows). Difference = `distinct` (complementary hue opposition $\Delta h \approx 180^\circ$). Alternation = complementary hues swap on every other sunburst ray around the radial center. Junction: Not specified. *Non-adjacent*: Dominance = dense radial sunburst and focal inverted cutout. Depth order = text backing plates and vernacular stamps sit above the focal cutout, which sits above the radial sunburst. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 Complementary hue opposition $\Delta h \approx 180^\circ$ with radial sunburst ray density $N_{\text{rays}}$ and inverted focal rotation $\theta = 180^\circ$:
 $$h_2 = (h_1 + 180^\circ) \bmod 360^\circ, \quad \theta_{\text{ray}}(i) = \frac{2\pi i}{N_{\text{rays}}}$$

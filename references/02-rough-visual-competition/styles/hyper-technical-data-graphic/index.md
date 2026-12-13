@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | $70$–$105$ | `80` | Minimum luminance contrast for micro-annotations and axis ticks |
 | `radius_scale` | multiplier | $0.0$–$0.5$ | `0.0` | Corner radius multiplier (strictly orthogonal `0px` by default) |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)` on a fine subdivision grid with `diag` (`45deg` elbow) callout leader lines routing from schematic anchors to margin annotations; Visibility = `visible rule` (`0.5px`–`1px` grid lines, `1px` solid borders, and leader polylines). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` and `@references/03-detailed-style-definition/spacing-and-grid-systems/hyper-dense-annotated-margin-grid`. |
+| **Fill** | Dominant face is sterile alabaster or dark instrument slate `solid field`; supporting cells carry `type only` micro-tabular indices and schematic vectors with categorical ink accents. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=shared_unified)` and `@references/03-detailed-style-definition/color-systems/data-categorical-colorblind-safe`. `gradient`, `photo`, `pattern`: Not specified. |
+| **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` solid borders and `0.5px` subdivision grid). Difference = `shared` (uniform drafting ground across cells, separated by rules) with `distinct` colorblind-safe categorical ink accents. Alternation, Junction: Not specified. *Non-adjacent*: Dominance = uniform drafting ground by area; categorical ink accents mark data series. Echo = repeated micro-tabular callouts and axis ticks across the grid. Balance: Not specified. Depth order = leader lines and callout labels sit above the subdivision grid. |
+
 ## Formula & Procedural Algorithm
 Orthogonal callout leader path from anchor $(x_a, y_a)$ to margin annotation $(x_m, y_m)$ via $45^\circ$ elbow $(x_e, y_e)$:
 $$x_e = x_a + \text{sgn}(x_m - x_a) \cdot |y_m - y_a|, \quad y_e = y_m$$

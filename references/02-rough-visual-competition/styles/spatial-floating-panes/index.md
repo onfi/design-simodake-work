@@ -15,6 +15,13 @@
 | `contrast_floor` | APCA $|L^c|$ | `60–95` | `75` | Minimum text-on-pane luminance contrast floor |
 | `radius_scale` | multiplier | `0.5–2.0` | `1.25` | Multiplier applied to base pane corner radius |
 
+## Layout Composition
+| Row | Rule |
+| :--- | :--- |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; rounded rectangular floating panes nested over an ambient backdrop, separated by `gap` (inter-pane breathing room) and bounded by a `visible rule` (`1px` top-edge specular rim) with concentric inner corner radii. Partition ratios via Phase 4 layouts. |
+| **Fill** | Dominant face = `solid field` (neutral dark or light ambient backdrop); supporting faces = translucent `solid field` elevated panes (`alpha` 0.72–0.85) with multi-layered depth shadows and specular top-edge rim. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=tonal_step)`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-layer-ambient-shadow`, `@references/03-detailed-style-definition/surfaces-and-elevation/concentric-corner-radius-nesting`. |
+| **Face Relations** | *Adjacent*: Boundary = `gap` (inter-pane breathing room between sibling panes) and `overlap` (panes float over the ambient backdrop, edged by a top-edge specular `rule`). Difference = `step` (luminance and elevation step across depth tiers $z_0 < z_1 < z_2$). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = ambient backdrop by area, with elevated panes carrying focal content. Depth order = higher depth-tier panes ($z_2$) sit above lower panes ($z_1$) and the backdrop ($z_0$), reinforced by blur and shadow spread. Echo, Balance: Not specified. |
+
 ## Formula & Procedural Algorithm
 - **Concentric Radius & Elevation**: For a pane at depth tier $k \in \{1, 2, 3\}$, blur radius $\sigma_k = 12 \cdot k\text{ px}$ and shadow spread $s_k = 8 \cdot 2^{k-1}\text{ px}$.
 ```text
