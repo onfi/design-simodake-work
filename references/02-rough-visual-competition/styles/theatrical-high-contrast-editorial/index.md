@@ -9,6 +9,8 @@
 - **Typography**: Monumental *Editorial Serif Contrast* or *Compressed Gothic* headlines at golden-ratio scale ($1.618$) against whisper-quiet tracked captions.
 - **Companion Techniques**: `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/typography/oversized-display-poster`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d42228`, `sub=#cfa242`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

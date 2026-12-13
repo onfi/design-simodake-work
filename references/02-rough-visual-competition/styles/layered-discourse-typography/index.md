@@ -7,6 +7,8 @@
 - Multi-voice critical editorial system where primary narrative text, secondary commentary, and tertiary marginalia coexist simultaneously via distinct typographic scales, weights, opacities, and indented margin columns. Ideal for academic design journals, exhibition catalogs, and annotated longform essays.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/multi-layer-discourse-annotated-type`, `@references/03-detailed-style-definition/spacing-and-grid-systems/hyper-dense-annotated-margin-grid`, `@references/04-page-and-asset-production/layouts/hyper-annotated-marginalia-spread`, `@references/03-detailed-style-definition/typography/micro-label-and-overline-metadata`, `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d42c24`, `sub=#eab308`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -9,6 +9,8 @@
 - **Typography**: *Ransom Cutout Mixed Font* and *Brutalist Experimental Display* colliding with bold stencil caps and warning-strip tickers.
 - **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/surfaces-and-elevation/silkscreen-rough-ink-bleed-surface`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`, `@references/04-page-and-asset-production/vectors/barcode-and-warning-hazard-stripes`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ff2a9d`, `sub=#00e5ff`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

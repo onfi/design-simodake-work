@@ -9,6 +9,8 @@
 - **Typography**: *Stepped and Tilted Baseline* display lettering paired with tracked-out uppercase sans-serif micro-captions and diagonal rule bands.
 - **Companion Techniques**: `@references/03-detailed-style-definition/typography/stepped-and-tilted-baseline-type`, `@references/03-detailed-style-definition/spacing-and-grid-systems/square-jacket-band-partition-grid`, `@references/03-detailed-style-definition/color-systems/pastel-postmodern-clash`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/layouts/sleeve-square-obi-band-layout`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#0038a8`, `sub=#ec008c`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

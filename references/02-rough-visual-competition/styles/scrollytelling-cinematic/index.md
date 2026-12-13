@@ -7,6 +7,8 @@
 - Turns scrolling into a choreographed narrative timeline ($t \in [0, 1]$) featuring **"One Signature Moment"**—synchronized scene transitions, sticky focal frames, and 60fps progress-driven reveals with full `prefers-reduced-motion` static fallback. Ideal for flagship product launches and interactive brand stories.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/kinetic-animated-typography`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-layer-ambient-shadow`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/sticky-scrollytelling-chapter`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#e5a93c`, `sub=#64748b`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

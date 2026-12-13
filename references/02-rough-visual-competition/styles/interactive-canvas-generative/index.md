@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Full-bleed interactive viewport (`100vw × 100vh`) with minimal docked parameter drawer (`260px–300px`) and `16px` safe-area insets.
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/full-bleed-breakout-container`, `@references/03-detailed-style-definition/components/range-slider-and-stepper-input`, `@references/04-page-and-asset-production/motion-and-interaction/reduced-motion-graceful-fallback`, `@references/03-detailed-style-definition/color-systems/adaptive-light-dark-inversion`, `@references/03-detailed-style-definition/typography/technical-developer-mono`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/full-bleed-interactive-canvas`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#14b8a6`, `sub=#fb7185`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

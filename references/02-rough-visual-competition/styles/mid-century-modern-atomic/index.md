@@ -7,6 +7,8 @@
 - Playful 1950s–60s optimism combining organic boomerang and kidney curves, starburst accents, warm teak and mustard-teal-coral palettes, and clean humanist sans-serif typography.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/warm-vintage-teak-mustard`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/motion-and-interaction/spring-physics-micro-interaction`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#e04502`, `sub=#e6a11c`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

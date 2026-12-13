@@ -7,6 +7,8 @@
 - Intentional structural subversion: asymmetric overlapping blocks, exposed raw grid lines, oversized colliding typography, and playable unconventional hero canvases—while keeping core navigation accessible. Ideal as the **1–2 bold/edgy options** in Phase 2 for indie studios, music/fashion, and challenger brands.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/complementary-split`, `@references/03-detailed-style-definition/typography/brutalist-experimental-display`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#0000ee`, `sub=#ff0000`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

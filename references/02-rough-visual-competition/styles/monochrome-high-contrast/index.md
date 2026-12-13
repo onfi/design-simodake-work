@@ -7,6 +7,8 @@
 - Strict adherence to pure black, white, and neutral grays ($C = 0$) for ground, type and icons, with photographs either greyscale or left in colour, punctuated by dramatic typographic scale jumps and subtle surface grain. Ideal for architecture, luxury fashion, photography portfolios, and stark minimalist statements.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochromatic-achromatic`, `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/oversized-display-poster`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/kinetic-type-poster-hero`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ffffff`, `sub=#7f7f7f`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

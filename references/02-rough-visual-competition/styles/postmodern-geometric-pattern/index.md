@@ -7,6 +7,8 @@
 - Playful anti-functionalist aesthetic combining pastel-and-primary color clashes, terrazzo/confetti surface patterns, squiggle ornaments, and asymmetrical geometric framing with hard offset shadows. Ideal for creative agencies, lifestyle brands, and interactive editorial features.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/pastel-postmodern-clash`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`, `@references/04-page-and-asset-production/vectors/memphis-squiggle-confetti-pattern`, `@references/04-page-and-asset-production/vectors/geometric-grids-and-tessellations`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#0cb2c0`, `sub=#f725a0`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

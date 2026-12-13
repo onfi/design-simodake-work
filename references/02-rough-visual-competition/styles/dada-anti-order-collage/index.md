@@ -7,6 +7,8 @@
 - Deliberately anti-hierarchical photomontage and ransom-note typographic collisions combining disparate typefaces, rotated clippings, rough paper edges, and absurdist spatial juxtaposition.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`, `@references/04-page-and-asset-production/motion-and-interaction/jitter-frame-title-sequence`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#141414`, `sub=#c92a2a`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

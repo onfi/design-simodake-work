@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: 3-zone documentation shell (sticky nav rail, `68ch` centered prose, right-hand anchor TOC) with `1px` hairline separators.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/adaptive-light-dark-inversion`, `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/typography/technical-developer-mono`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/documentation-three-column-layout`, `@references/04-page-and-asset-production/ui-recipes/keyboard-shortcut-cheat-sheet`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#5e6ad2`, `sub=#27a644`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

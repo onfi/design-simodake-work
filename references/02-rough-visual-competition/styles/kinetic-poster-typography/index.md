@@ -7,6 +7,8 @@
 - High-impact typographic poster compositions where oversized variable display type acts as the primary architectural and visual element, driven by scroll-linked or pointer-reactive shear, weight, and tracking shifts.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/variable-font-axis-choreography`, `@references/04-page-and-asset-production/motion-and-interaction/kinetic-text-split-line-reveal`, `@references/04-page-and-asset-production/motion-and-interaction/infinite-kinetic-marquee`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/kinetic-type-poster-hero`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#e63928`, `sub=#111111`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

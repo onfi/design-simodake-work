@@ -7,6 +7,8 @@
 - Same-hue soft extruded and inset surfaces sculpted by dual opposing shadows (light top-left, soft dark bottom-right), paired with a mandatory `1px` contrast-guard border and crisp focus ring so interactive controls never fail WCAG 2.2. Ideal for audio/hardware controls, calm utilities, and tactile dashboards.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochromatic-achromatic`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/surfaces-and-elevation/neumorphic-extruded-relief`, `@references/03-detailed-style-definition/surfaces-and-elevation/concentric-corner-radius-nesting`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#6c63ff`, `sub=#a3b1c6`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

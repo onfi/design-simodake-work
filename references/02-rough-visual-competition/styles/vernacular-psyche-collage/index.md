@@ -7,6 +7,8 @@
 - Eclectic, anti-hierarchical collage style combining inverted/upside-down vernacular poster framing, vibrating complementary color clashes, radial sunbursts, and cut-and-paste found imagery.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/layouts/upside-down-vernacular-poster-layout`, `@references/03-detailed-style-definition/color-systems/vibrating-complementary-psyche`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/vectors/radial-sunburst-and-concentric-rings`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ff3b8e`, `sub=#1982d8`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

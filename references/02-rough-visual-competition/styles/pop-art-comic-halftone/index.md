@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Asymmetric comic-panel gutters (`8px–12px`), hard offset ink shadows (`6px 6px 0`), and Ben-Day halftone dot matrices in background fills.
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/04-page-and-asset-production/vectors/halftone-dot-gradient-pattern`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/03-detailed-style-definition/color-systems/print-cmyk-spot`, `@references/03-detailed-style-definition/typography/uppercase-italic-polemic-banner`, `@references/04-page-and-asset-production/layouts/comic-panel-asymmetric-gutter`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ee3123`, `sub=#ffd700`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

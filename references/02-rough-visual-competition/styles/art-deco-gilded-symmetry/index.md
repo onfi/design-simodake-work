@@ -7,6 +7,8 @@
 - Bilateral symmetry, stepped ziggurat borders, sunburst motifs, and metallic gold-on-obsidian or emerald-and-brass palettes evoking 1920s architectural ornamentation and luxury hospitality.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/metallic-iridescent-sheen`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/04-page-and-asset-production/layouts/centered-product-showcase-hero`, `@references/04-page-and-asset-production/emphasis/radial-spotlight-hover-glow`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d4a64a`, `sub=#1a3352`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

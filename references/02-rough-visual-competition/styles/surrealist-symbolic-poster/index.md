@@ -7,6 +7,8 @@
 - Dreamlike spatial paradoxes, impossible horizon lines, floating architectural silhouettes, and uncanny scale juxtapositions framed by restrained, enigmatic display typography.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/spacing-and-grid-systems/symmetric-perspective-horizon-grid`, `@references/03-detailed-style-definition/color-systems/complementary-split`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/surrealist-one-point-perspective-stage`, `@references/04-page-and-asset-production/vectors/classic-column-and-arch-silhouette`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#8c1d2c`, `sub=#4a8cc7`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

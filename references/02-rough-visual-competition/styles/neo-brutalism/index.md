@@ -11,6 +11,8 @@
 - **Contrast Guard**: Set text inside bright yellow/lime/pink blocks in pure black (`oklch(0.12 0 0)`) so APCA $|L^c| \ge 75$ holds.
 - **Recommended Phase 3/4 Companions**: `color-systems/pastel-postmodern-clash`, `color-systems/high-contrast-apca-accessible`, `typography/brutalist-experimental-display`, `surfaces-and-elevation/hard-offset-brutalist-shadow`, `layouts/orthogonal-modular-grids`, `layouts/bento-asymmetric-feature-grid`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ffeb3b`, `sub=#ff5252`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

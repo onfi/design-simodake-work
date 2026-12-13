@@ -9,6 +9,8 @@
 - **Typography**: *Multi-Layer Discourse Annotated Type* combining bold condensed headlines, italicized pull-quotes, and monospaced marginalia.
 - **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/neon-emissive-cyber`, `@references/03-detailed-style-definition/typography/multi-layer-discourse-annotated-type`, `@references/04-page-and-asset-production/motion-and-interaction/glitch-slice-horizontal-tear`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ff5e1a`, `sub=#00e5ff`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

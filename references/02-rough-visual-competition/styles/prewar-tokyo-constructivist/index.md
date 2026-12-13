@@ -7,6 +7,8 @@
 - Early twentieth-century East Asian avant-garde synthesis pairing hand-drawn CJK display lettering (set horizontally across the top more often than vertically in the measured sample) and hand-cut geometric woodblock/stencil imagery of machine-age motifs with a small mineral-red accent; diagonal tension is occasional rather than constant.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/japanese-vertical-tategaki`, `@references/03-detailed-style-definition/color-systems/underground-woodblock-mineral-ink`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-plate-misregistered-overprint`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#cc2929`, `sub=#161616`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

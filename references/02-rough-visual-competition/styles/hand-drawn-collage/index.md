@@ -9,6 +9,8 @@
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/03-detailed-style-definition/typography/hand-scratched-jitter-title-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`.
 - Keep all interactive controls (buttons, nav, forms) on clean, predictable hitboxes ($\ge 44\text{ dp}$) even when decorative layers overlap.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d95f43`, `sub=#e5b53a`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

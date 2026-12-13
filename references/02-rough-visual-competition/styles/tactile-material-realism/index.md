@@ -7,6 +7,8 @@
 - Physical, touchable digital surfaces—analog paper grain, soft cloth/leather micro-texture, mechanical switch detents, and directional lighting from one side, on light low-chroma grounds where rendered or photographed objects carry the material. Ideal for craft brands, boutique studios, hardware/audio products, and indie makers.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#8b4513`, `sub=#d2691e`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

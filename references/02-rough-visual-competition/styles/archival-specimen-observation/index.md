@@ -7,6 +7,8 @@
 - Forensic and natural-history specimen dossier aesthetic pairing oxidized sepia paper patina with one centred specimen standing unclipped on open ground, a plate number in a top corner, and tabular taxonomy metadata on separate labels; a hairline plate frame and a calibrated tick scale along one side edge are optional additions rather than constants.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/micro-label-and-overline-metadata`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#c96a2b`, `sub=#3a648c`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

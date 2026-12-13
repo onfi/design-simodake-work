@@ -11,6 +11,8 @@
 - **Print**: Enforce $\text{PPI}_{\text{eff}} \ge 300\text{ ppi}$ and $3\text{ mm}$ bleed on full-bleed photos.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#9c7a4c`, `sub=#1c1b18`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

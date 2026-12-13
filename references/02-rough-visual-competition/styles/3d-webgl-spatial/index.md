@@ -11,6 +11,8 @@
 - Pre-allocate exact viewport dimensions ($\text{CLS} = 0$), defer heavy WebGL initialization until after LCP, and provide a crisp static fallback image.
 - Respect `reduced-motion` by disabling continuous camera rotation.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#38bdf8`, `sub=#8b5cf6`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

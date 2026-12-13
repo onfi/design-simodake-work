@@ -7,6 +7,8 @@
 - Crisp low-resolution grid aesthetic built around custom stepped bitmap letterforms, visible pixel-matrix structures, dot-matrix backdrops, and disciplined modular editorial columns. Ideal for electronic music labels, digital-craft publications, and retro-computing showcases.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/modular-bitmap-pixel-typeface`, `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/illustrations/pixel-art-retro-sprites`, `@references/04-page-and-asset-production/vectors/dot-matrix-and-crosshair-backdrop`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#f2d024`, `sub=#e03c31`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -7,6 +7,8 @@
 - Museum-like catalog index grids built from one repeated module (equal image tiles with the caption beneath, or equal full-width rows) pairing grotesque or editorial serif headings with small-caps or monospace timestamps, catalog numbers, and marginalia. Ideal for cultural institutions, design studios, fashion lookbooks, and research archives.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/swiss-objective`, `@references/03-detailed-style-definition/typography/micro-label-and-overline-metadata`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d9381e`, `sub=#1b365d`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Multi-column broadsheet (`4–6` columns on desktop) separated by `1px` vertical column rules and `2px–4px` horizontal section bars.
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/vertical-baseline-rhythm`, `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/newspaper-broadsheet-column-grid`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#1c1a17`, `sub=#c0392b`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

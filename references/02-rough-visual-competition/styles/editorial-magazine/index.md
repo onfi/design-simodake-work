@@ -11,6 +11,8 @@
 - **Print**: *Van de Graaf Canon* margins ($2:3:4:6$) and baseline grid lock across facing pages.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/editorial-serif-contrast`
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ee2536`, `sub=#1b1b1b`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

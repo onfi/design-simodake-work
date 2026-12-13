@@ -7,6 +7,8 @@
 - Ultra-refined nocturnal aesthetic built on deep obsidian grounds (`L < 0.14`), subtle specular rim-lighting, whisper-thin champagne or silver hairlines, and restrained serif-plus-sans typography.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/surfaces-and-elevation/liquid-glass-specular-refraction`, `@references/03-detailed-style-definition/color-systems/dark-first-luminance`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/04-page-and-asset-production/layouts/centered-product-showcase-hero`, `@references/04-page-and-asset-production/motion-and-interaction/smooth-inertia-scroll-damping`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d4af6a`, `sub=#26262b`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

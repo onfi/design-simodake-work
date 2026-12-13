@@ -7,6 +7,8 @@
 - Pure non-objective geometric forms—rotated squares, crosses, circles, and thin bars—suspended in asymmetric dynamic equilibrium across expansive off-white spatial voids.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/spacing-and-grid-systems/diagonal-axis-constructivist-grid`, `@references/04-page-and-asset-production/emphasis/whitespace-isolation-pedestal`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/suprematist-floating-plane-layout`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#1b3d8f`, `sub=#d42b23`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -7,6 +7,8 @@
 - Minimalist instructional broadsheet and mail-art aesthetic driven by concise event-score imperatives, tabular hairline partitions, rubber-stamp metadata, and unadorned monospaced or grotesque typography on newsprint stock. Ideal for conceptual exhibitions, festival schedules, and participatory editorial platforms.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/concrete-spatial-pattern-poetry`, `@references/03-detailed-style-definition/spacing-and-grid-systems/specimen-index-callout-grid`, `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill`, `@references/04-page-and-asset-production/vectors/rubber-stamp-and-seal-motif`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#141414`, `sub=#d9483b`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

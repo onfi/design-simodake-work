@@ -11,6 +11,8 @@
 - Anchor the grid with 1–2 `2x2` hero cells; keep `1x1` cells $\le 3$ data points each to prevent uniform visual noise.
 - Collapse multi-span cells cleanly to $1$-column stack on mobile ($W < 640\text{ px}$).
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#007aff`, `sub=#34c759`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

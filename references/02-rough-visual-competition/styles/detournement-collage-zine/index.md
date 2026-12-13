@@ -7,6 +7,8 @@
 - Subversive cut-and-paste zine aesthetic built on recontextualized mass-media imagery, polemic speech-bubble captions, high-contrast photocopied grain, and sharp editorial juxtaposition. Ideal for cultural commentary, independent publishing, and activist/critical-design campaigns.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/typography/uppercase-italic-polemic-banner`, `@references/03-detailed-style-definition/surfaces-and-elevation/photocopy-xerox-high-contrast-grain`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`, `@references/04-page-and-asset-production/illustrations/found-object-everyday-assemblage`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#f06424`, `sub=#1d63b8`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

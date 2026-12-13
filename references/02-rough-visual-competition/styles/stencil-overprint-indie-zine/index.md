@@ -7,6 +7,8 @@
 - Raw stencil duplicator and photocopied indie zine aesthetic featuring halftone grain, misaligned CMYK/spot-ink overprint layers, cut-and-paste collage edges, and distressed stencil or typewriter typography.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/fractal-noise-paper-grain-filter`, `@references/03-detailed-style-definition/color-systems/duotone-stencil-overprint`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-plate-misregistered-overprint`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`, `@references/04-page-and-asset-production/motion-and-interaction/staggered-cascade-entrance`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ff48b0`, `sub=#0078bf`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

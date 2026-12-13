@@ -7,6 +7,8 @@
 - Dense, high-impact avant-garde theatrical broadsheet style combining silkscreen ink bleed, saturated mineral pigments, vertical and diagonal display typography, and dramatic crowd-bill saturation.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill`, `@references/03-detailed-style-definition/color-systems/underground-woodblock-mineral-ink`, `@references/03-detailed-style-definition/surfaces-and-elevation/silkscreen-rough-ink-bleed-surface`, `@references/03-detailed-style-definition/typography/japanese-vertical-tategaki`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#b81d24`, `sub=#e8c824`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

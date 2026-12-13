@@ -7,6 +7,8 @@
 - Concentric, radially symmetric editorial system inspired by cosmological diagrams and sacred geometry, pairing orbital typographic rings with fine-line guilloche curves and dense encyclopedic captions.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/generative-lissajous-and-guilloche`, `@references/03-detailed-style-definition/typography/words-in-freedom-radial-scatter`, `@references/03-detailed-style-definition/color-systems/triadic-tetradic`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#1c3f8c`, `sub=#d6a738`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

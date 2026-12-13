@@ -7,6 +7,8 @@
 - Functionalist asymmetric hierarchy driven by sans-serif clarity, high-contrast typographic scale jumps, and text groups hung from off-centre axes; thin rules and thick directional rule bars are optional (half of the measured works use none). The structure is axis-aligned, or the whole text set is tilted; a photograph may carry the type, and at most one chromatic hue joins the neutrals.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`, `@references/04-page-and-asset-production/vectors/thick-geometric-rule-dividers`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d62828`, `sub=#111111`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

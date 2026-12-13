@@ -7,6 +7,8 @@
 - Fuses Japanese vertical writing (`vertical-rl`) for display headlines/navigation with generous *Ma* (active negative space), Mincho/serif typography, and traditional pigments (Sumi, Shu, Ai, Kaki). Ideal for hospitality, crafts, food, and cultural/editorial Japanese brands.
 - **Recommended Phase 3/4 Companions**: `color-systems/japanese-traditional-wairo`, `typography/japanese-vertical-tategaki`, `surfaces-and-elevation/flat-hairline-border-system`, `layouts/orthogonal-modular-grids`
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#1e4ca1`, `sub=#d92e28`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

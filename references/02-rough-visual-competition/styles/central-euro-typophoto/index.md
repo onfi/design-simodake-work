@@ -7,6 +7,8 @@
 - Synthesis of objective photography, halftone-screened cutouts, and geometric sans-serif typography unified by type set on horizontal lines directly over the photograph and photogram-inspired negative/positive contrast; drawn rules are the exception.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/universal-lowercase-geometric-sans`, `@references/04-page-and-asset-production/vectors/halftone-dot-gradient-pattern`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d12c24`, `sub=#141414`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

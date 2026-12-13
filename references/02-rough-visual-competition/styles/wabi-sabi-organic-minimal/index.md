@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Intentional *Ma* (negative space) exceeding `60%` of viewport area; asymmetric organic placement with subtle imperfect hand-crafted radii.
 - **Companion Techniques**: `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`, `@references/03-detailed-style-definition/surfaces-and-elevation/concentric-corner-radius-nesting`, `@references/03-detailed-style-definition/color-systems/earth-mineral-organic`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#7a9033`, `sub=#c2643a`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

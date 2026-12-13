@@ -7,6 +7,8 @@
 - Early desktop-publishing spatial hybrid merging bitmapped icons, translucent overlapping planes, diagonal typographic vectors, and multi-plate digital compositing in a depth-stacked Z-space. Ideal for media-art retrospectives, digital design studios, and experimental web publications.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/retro-os-pixel-icon-16px`, `@references/03-detailed-style-definition/color-systems/duotone-halftone-overprint-ink`, `@references/03-detailed-style-definition/typography/stepped-and-tilted-baseline-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-plate-misregistered-overprint`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ff3b9a`, `sub=#00b8e6`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

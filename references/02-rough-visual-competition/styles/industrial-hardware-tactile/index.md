@@ -7,6 +7,8 @@
 - Physical hardware-inspired interface language featuring anodized aluminum or matte polycarbonate surfaces, recessed LCD/OLED readouts, knurled rotary controls, tactile mechanical switches, and safety-orange or amber status indicators.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/surfaces-and-elevation/neumorphic-extruded-relief`, `@references/03-detailed-style-definition/typography/technical-developer-mono`, `@references/04-page-and-asset-production/motion-and-interaction/spring-physics-micro-interaction`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#f26200`, `sub=#00d5f4`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -7,6 +7,8 @@
 - Precision optical-illusion and impossible-geometry style rooted in Japanese geometric constructivism, combining interlocking isometric tessellations, compass-drawn emblems, and traditional mineral (*wairo*) color harmonies.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/logos/japanese-kamon-compass-construction`, `@references/03-detailed-style-definition/color-systems/japanese-traditional-wairo`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/full-bleed-interactive-canvas`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#f5d018`, `sub=#111111`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

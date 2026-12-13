@@ -9,6 +9,8 @@
 - **Typography**: *Chrome Inflated 3D Bubble Type* and *Liquid Melted Distorted Display* paired with clean micro-grotesque metadata labels.
 - **Companion Techniques**: `@references/03-detailed-style-definition/typography/chrome-inflated-3d-bubble-type`, `@references/03-detailed-style-definition/color-systems/metallic-iridescent-sheen`, `@references/04-page-and-asset-production/layouts/kinetic-type-poster-hero`, `@references/04-page-and-asset-production/vectors/acid-chrome-tribal-star-ornament`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#00f0ff`, `sub=#ff2a85`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

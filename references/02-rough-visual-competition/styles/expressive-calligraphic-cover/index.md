@@ -7,6 +7,8 @@
 - Editorial cover system centered on gestural, dry-brush calligraphic display lettering balanced against warm uncoated paper grain, generous negative space, and disciplined colophon typography.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/calligraphic-brush-cover-lettering`, `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`, `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#c94a29`, `sub=#141414`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

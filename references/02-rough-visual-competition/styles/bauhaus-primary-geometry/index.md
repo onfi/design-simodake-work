@@ -7,6 +7,8 @@
 - Constructivist layouts built from elemental geometric primitives—circles, triangles, and squares—anchored by bold black structural rules and primary red, yellow, and blue accents on warm off-white paper grounds.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/neoclassical-triadic-primary`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`, `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/motion-and-interaction/spring-physics-micro-interaction`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d42c24`, `sub=#1c4ea8`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

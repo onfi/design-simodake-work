@@ -7,6 +7,8 @@
 - Anti-grid expressive editorial style characterized by fractured column baselines, distressed/scratched display lettering, overlapping typographic collisions, and raw celluloid/darkroom textures. Ideal for alternative music publications, underground culture portals, and expressive portfolios.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/sepia-oxidized-nocturnal`, `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/03-detailed-style-definition/typography/hand-scratched-jitter-title-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#8a4b2a`, `sub=#e2d828`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

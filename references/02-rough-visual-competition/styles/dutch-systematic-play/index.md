@@ -10,6 +10,8 @@
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/twelve-column-swiss-modular`, `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/03-detailed-style-definition/color-systems/constructivist-red-black-white`.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/typography/condensed-compressed-headline`, `@references/03-detailed-style-definition/color-systems/neoclassical-triadic-primary`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#e64818`, `sub=#1e40af`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

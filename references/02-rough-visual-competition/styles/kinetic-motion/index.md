@@ -9,6 +9,8 @@
 - **Mandatory Reduced-Motion Fallback**: Under `prefers-reduced-motion: reduce`, replace all spatial translations/rotations with $\le 150\text{ ms}$ opacity cross-fades.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/high-contrast-apca-accessible`, `@references/03-detailed-style-definition/typography/kinetic-animated-typography`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/kinetic-type-poster-hero`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#4f46e5`, `sub=#a3e635`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

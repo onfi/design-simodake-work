@@ -9,6 +9,8 @@
 - **Typography**: *Hand-Scratched Jitter Title Type* with irregular baseline wobble, distressed ligatures, and wide-tracked uppercase credits.
 - **Companion Techniques**: `@references/03-detailed-style-definition/typography/hand-scratched-jitter-title-type`, `@references/04-page-and-asset-production/motion-and-interaction/jitter-frame-title-sequence`, `@references/03-detailed-style-definition/color-systems/sepia-oxidized-nocturnal`, `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#c91f24`, `sub=#e6e3dc`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

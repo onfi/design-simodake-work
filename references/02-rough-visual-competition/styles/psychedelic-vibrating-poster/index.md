@@ -7,6 +7,8 @@
 - Optical-vibration poster aesthetic pairing melted, space-filling hand-drawn display lettering with iso-luminant complementary color pairs, sinuous organic framing, and radial symmetry. Ideal for music festivals, cultural events, and expressive visual storytelling.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/vibrating-complementary-psyche`, `@references/03-detailed-style-definition/typography/liquid-melted-distorted-display`, `@references/04-page-and-asset-production/vectors/psychedelic-art-nouveau-frame`, `@references/04-page-and-asset-production/layouts/mandala-radial-editorial-spread`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#e20263`, `sub=#7eaa01`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

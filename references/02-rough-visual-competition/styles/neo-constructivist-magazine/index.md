@@ -7,6 +7,8 @@
 - Bold geometric editorial system uniting stark red-black-white palettes, heavy structural rule bars, diagonal constructivist axes, and disciplined condensed sans-serif display typography. Ideal for cultural magazines, music press, and high-impact editorial launches.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/constructivist-red-black-white`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`, `@references/03-detailed-style-definition/spacing-and-grid-systems/diagonal-axis-constructivist-grid`, `@references/03-detailed-style-definition/surfaces-and-elevation/thick-structural-bar-rule-framing`, `@references/04-page-and-asset-production/layouts/diagonal-poster-agitation-layout`, `@references/04-page-and-asset-production/vectors/constructivist-wedge-and-circle`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d92626`, `sub=#f5c518`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -7,6 +7,8 @@
 - Modernist travel-and-exhibition poster aesthetic built from simplified geometric planes, airbrushed tonal gradients, bold monumental silhouettes, and integrated architectural display lettering.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/oversized-display-poster`, `@references/03-detailed-style-definition/color-systems/grainy-film-gradient`, `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d63026`, `sub=#1b3b7a`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

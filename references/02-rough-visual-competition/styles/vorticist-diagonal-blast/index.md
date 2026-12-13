@@ -7,6 +7,8 @@
 - Sharp, angular compositions built from many crossing diagonals at several different angles, whose angular polygonal shards overlap and pack toward the centre of the plane, with heavy uppercase polemic banners set on a diagonal. Tones are close and muted; strong black-against-light is kept for two-tone print work.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/earth-mineral-organic`, `@references/03-detailed-style-definition/typography/uppercase-italic-polemic-banner`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/diagonal-poster-agitation-layout`, `@references/04-page-and-asset-production/vectors/vorticist-razor-diagonal-rays`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#e04882`, `sub=#111111`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

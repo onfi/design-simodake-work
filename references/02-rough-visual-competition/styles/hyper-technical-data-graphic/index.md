@@ -9,6 +9,8 @@
 - **Typography**: *Dense Tabular Numeric UI* and *Technical Developer Monospace* with strict `0.06em` micro-labels and `0px` corner precision.
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/hyper-dense-annotated-margin-grid`, `@references/03-detailed-style-definition/typography/dense-tabular-numeric-ui`, `@references/03-detailed-style-definition/color-systems/data-categorical-colorblind-safe`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#215caf`, `sub=#e65100`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

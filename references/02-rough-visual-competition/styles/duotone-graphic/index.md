@@ -11,6 +11,8 @@
 - Pair duotone imagery with bold display sans or condensed grotesque headings set cleanly over solid/duotone regions.
 - Never apply duotone to e-commerce product photos where true-to-life color accuracy is required.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#0078bf`, `sub=#ff48b0`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -7,6 +7,8 @@
 - Confrontational cut-and-paste street aesthetic featuring mismatched ransom-note glyph blocks, high-contrast black-and-white halftone portraits, fluorescent spot accents, and torn-paper/safety-pin framing. Ideal for music releases, rebellious youth campaigns, and DIY cultural archives.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/typography/ransom-cutout-mixed-font`, `@references/03-detailed-style-definition/surfaces-and-elevation/photocopy-xerox-high-contrast-grain`, `@references/03-detailed-style-definition/surfaces-and-elevation/cutout-sticker-die-cut-edge`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#f81596`, `sub=#fff200`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

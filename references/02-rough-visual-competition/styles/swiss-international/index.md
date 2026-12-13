@@ -5,12 +5,14 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.45, Radius: 0px, Border: 0px, Shadow: 0, Chroma: 0.22, TypeRatio: 1.333, Media: 0.20, Motion: 0.10)`
 - **Geometry**: Strict $12$-column grid of two perpendicular directions used as an undrawn guide: fields meet as colour-field edges or are held apart by bands of ground, never by hairline rules; sharp `0px` corners everywhere. Asymmetric column splits (`8:4`, `61.8:38.2`). The whole grid may rotate as one block; angles are never mixed.
-- **Color**: Two or three flat fields carry over $90\%$ of the area: a ground (off-white paper `oklch(0.985 0.004 90)`, deep ink `oklch(0.15 0.01 250)`, or the single chromatic hue itself, e.g. vermilion `oklch(0.58 0.23 28)`) plus one or two contrasting fields. At most one chromatic hue per sheet; any further colour stays under $1\%$ of the area.
+- **Color**: Two or three flat fields carry over $90\%$ of the area: a stark ground (pure white `#ffffff` / `oklch(1.00 0.00 0)`, deep solid black `#0e0e0e` / `oklch(0.16 0.00 0)`, or the single chromatic hue itself, e.g. vermilion `#d92b2b` / `oklch(0.58 0.22 28)`) plus one or two high-contrast fields. At most one chromatic hue per sheet; any further colour stays under $1\%$ of the area.
 - **Typography**: *Swiss Objective*—tight-tracked bold grotesque (`-0.03em`, leading `1.08–1.15`) paired with tabular monospace indices (`01 / ...`).
 
 - **Alignment**: Strict flush-left, rag-right; align every text baseline and field edge to the underlying grid.
 - **Print**: ISO 216 A-series ($1:\sqrt{2}$) with $3\text{ mm}$ bleed and flush-left colophons.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/typography/swiss-objective`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`.
+
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d92b2b`, `sub=#ffffff`, `polarity=dark`
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |

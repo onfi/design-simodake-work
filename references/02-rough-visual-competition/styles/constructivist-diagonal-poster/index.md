@@ -7,6 +7,8 @@
 - Structural poster geometry anchored by one dominant diagonal axis (measured between about $10^\circ$ and $70^\circ$ off the horizontal; some works stay axis-aligned), stark vermilion-black-bone triad, heavy geometric rule bars, and bold constructivist sans-serif wedges.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/constructivist-wedge-and-circle`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#d42b23`, `sub=#111111`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

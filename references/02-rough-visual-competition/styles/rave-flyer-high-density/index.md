@@ -7,6 +7,8 @@
 - Hyper-dense nocturnal club flyer aesthetic combining blacklight neon-on-void contrast, inflated chrome/3D bubble display lettering, radial starburst vectors, and packed multi-tier lineup metadata. Ideal for electronic music events, nightlife ticketing, and high-energy youth releases.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/neon-rave-blacklight-contrast`, `@references/03-detailed-style-definition/typography/chrome-inflated-3d-bubble-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/neon-glow-border-emission`, `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill`, `@references/04-page-and-asset-production/vectors/acid-chrome-tribal-star-ornament`, `@references/04-page-and-asset-production/motion-and-interaction/poster-radial-kinetic-burst`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#ff2eb8`, `sub=#39ff14`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

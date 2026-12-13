@@ -9,6 +9,8 @@
 - **Typography**: Clean *Humanist Warm* sans-serif with soft rounded terminals, crisp drop-shadowed headers on translucent surfaces, and high-legibility dark slate body ink.
 - **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/glossy-aero-sky-botanical`, `@references/03-detailed-style-definition/surfaces-and-elevation/glossy-specular-bevel-aero-surface`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`, `@references/04-page-and-asset-production/vectors/glossy-aero-water-droplet-orb`, `@references/04-page-and-asset-production/motion-and-interaction/glossy-aero-ripple-hover`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#00bfff`, `sub=#32cd32`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

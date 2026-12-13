@@ -7,6 +7,8 @@
 - Multi-layered, densely cross-referenced editorial system featuring wide marginalia rails, dotted leader callouts, multi-voice discourse annotations, and crisp hairline grid subdivisions.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/layouts/hyper-annotated-marginalia-spread`, `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/multi-layer-discourse-annotated-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/vectors/dotted-leader-and-calligraphic-arrow`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#cc2626`, `sub=#141414`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

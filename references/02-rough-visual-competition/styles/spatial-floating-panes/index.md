@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Panes float with $16\text{–}24\text{ px}$ inter-pane breathing room; nested inner radii follow $R_{\text{inner}} = \max(0, R_{\text{outer}} - p_{\text{pad}})$.
 - **Companion Techniques**: `@references/03-detailed-style-definition/surfaces-and-elevation/multi-layer-ambient-shadow`, `@references/03-detailed-style-definition/surfaces-and-elevation/concentric-corner-radius-nesting`, `@references/03-detailed-style-definition/surfaces-and-elevation/liquid-glass-specular-refraction`, `@references/03-detailed-style-definition/color-systems/adaptive-light-dark-inversion`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/04-page-and-asset-production/layouts/multi-window-desktop-canvas`, `@references/04-page-and-asset-production/layouts/bento-asymmetric-feature-grid`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#0a84ff`, `sub=#ff9f0a`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

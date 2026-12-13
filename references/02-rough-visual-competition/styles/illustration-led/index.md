@@ -9,6 +9,8 @@
 - Pair spot illustrations cleanly with concise microcopy and empty/onboarding states; normalize SVG `viewBox` and use `currentColor` where theme-adaptive.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/semantic-token-architecture`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#eb5e40`, `sub=#1c8c82`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

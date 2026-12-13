@@ -10,6 +10,8 @@
 - Slow ambient phase drift ($T \in [10, 20]\text{ s}$) on GPU `transform` only; instant freeze under `reduced-motion`.
 - Enforce local luminance contrast $|L^c| \ge 75$ over every mesh region.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#0070f3`, `sub=#10b981`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

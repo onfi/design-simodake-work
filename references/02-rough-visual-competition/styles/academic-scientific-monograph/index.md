@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: One prose column per page. When sidenotes or figures accompany the text, a wide outer margin column (`25%–30%` width) holds them level with the passage they belong to; otherwise figures sit inside the column at full column width or alone on a plate page with the caption beneath. Text, margin, and figures are separated by white space, not by rules or frames.
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/editorial-multi-column-flow`, `@references/03-detailed-style-definition/typography/dense-tabular-numeric-ui`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#215caf`, `sub=#007894`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

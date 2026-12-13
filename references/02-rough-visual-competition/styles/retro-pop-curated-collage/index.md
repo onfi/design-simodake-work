@@ -9,6 +9,8 @@
 - **Typography**: Playful *Humanist Warm* display serifs or rounded pop sans-serifs paired with clean editorial captions and stamped archival tags.
 - **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/warm-vintage-teak-mustard`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`, `@references/04-page-and-asset-production/vectors/halftone-dot-gradient-pattern`, `@references/04-page-and-asset-production/vectors/memphis-squiggle-confetti-pattern`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#f5681e`, `sub=#2ab7e8`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

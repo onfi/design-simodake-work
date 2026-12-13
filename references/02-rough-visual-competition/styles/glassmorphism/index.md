@@ -11,6 +11,8 @@
 - Keep glass surface opacity high enough (or add a local scrim) so overlaid text maintains APCA $|L^c| \ge 75$ regardless of what scrolls behind it.
 - Limit simultaneous blurred layers to $\le 3$ per viewport for GPU frame-rate stability.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#7928ca`, `sub=#00dfd8`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

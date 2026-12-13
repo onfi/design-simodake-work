@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Generous editorial margins; the opening screen stacks a thin navigation band over one full-width media band, followed by asymmetrical 2-column showcase grids, and subtle `1px` warm-taupe dividers (`alpha = 0.18`).
 - **Companion Techniques**: `@references/03-detailed-style-definition/spacing-and-grid-systems/asymmetric-golden-silver-grid`, `@references/03-detailed-style-definition/surfaces-and-elevation/paper-grain-and-tactile-noise`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/03-detailed-style-definition/color-systems/earth-mineral-organic`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#a0522d`, `sub=#637545`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Chamfered `45deg` corner-bracketed viewports, live-updating sparkline/gauge clusters, and `1px` low-alpha reticle overlays.
 - **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/neon-emissive-cyber`, `@references/03-detailed-style-definition/spacing-and-grid-systems/high-density-dashboard-grid`, `@references/04-page-and-asset-production/vectors/decorative-corner-brackets-and-ticks`, `@references/03-detailed-style-definition/typography/dense-tabular-numeric-ui`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#00d4ff`, `sub=#ff9f0a`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

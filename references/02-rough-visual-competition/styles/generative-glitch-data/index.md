@@ -7,6 +7,8 @@
 - Algorithmic signal-corruption aesthetic featuring horizontal slice tearing, RGB channel bit-shifts, CRT scanline modulation, and deterministic monospace telemetry overlays.
 - **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/motion-and-interaction/glitch-slice-horizontal-tear`, `@references/04-page-and-asset-production/motion-and-interaction/crt-scanline-flicker-pulse`, `@references/03-detailed-style-definition/typography/technical-developer-mono`, `@references/03-detailed-style-definition/color-systems/neon-emissive-cyber`, `@references/04-page-and-asset-production/layouts/full-bleed-interactive-canvas`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#00f0ff`, `sub=#ff0055`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

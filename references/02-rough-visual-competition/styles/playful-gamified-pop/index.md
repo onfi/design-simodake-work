@@ -9,6 +9,8 @@
 - **Spatial Rhythm**: Tactile pill buttons and chunky cards with `2px–3px` solid borders and hard offset drop-shadows (`0 4px 0`) that depress on active press.
 - **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/triadic-tetradic`, `@references/03-detailed-style-definition/typography/retro-rounded-kawaii-pop-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, `@references/04-page-and-asset-production/motion-and-interaction/spring-physics-micro-interaction`, `@references/00-layout-primitives/cluster`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#1cb0f6`, `sub=#ffc800`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

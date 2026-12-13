@@ -9,6 +9,8 @@
 - **Typography**: Balanced *Editorial Serif Contrast* or *Neo-Grotesque System* with generous tracking and clean scrim-backed readability.
 - **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/grainy-film-gradient`, `@references/03-detailed-style-definition/color-systems/atmospheric-mesh-gradient-stops`, `@references/03-detailed-style-definition/surfaces-and-elevation/frosted-glassmorphism-surface`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/04-page-and-asset-production/layouts/full-bleed-editorial-hero`, `@references/04-page-and-asset-production/layouts/bento-asymmetric-feature-grid`, `@references/04-page-and-asset-production/vectors/fractal-noise-paper-grain-filter`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#f43f5e`, `sub=#6366f1`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

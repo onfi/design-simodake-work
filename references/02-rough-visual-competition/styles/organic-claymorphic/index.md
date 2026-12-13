@@ -10,6 +10,8 @@
 - Pair soft clay containers with high-contrast primary CTAs (APCA $|L^c| \ge 75$) so hierarchy never turns mushy.
 - Use underdamped spring motion ($\zeta \in [0.70, 0.85]$) for tactile bounce.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#fdbcb4`, `sub=#add8e6`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

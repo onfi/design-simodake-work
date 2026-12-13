@@ -166,9 +166,9 @@ function loadState(statePath) {
   return {};
 }
 
-function drawOklchSeed() {
-  const res = drawCatalogPalette();
-  return `${res.sourcePaletteId} (${res.polarity} | surface=${res.tokens.surface.hex}, ink=${res.tokens.ink.hex}, primary=${res.tokens.primary.hex}, secondary=${res.tokens.secondary.hex})`;
+function drawOklchSeed(styleSlug = null) {
+  const res = drawCatalogPalette(styleSlug ? { style: styleSlug } : {});
+  return `${res.sourcePaletteId} [${res.mode}] (${res.polarity} | surface=${res.tokens.surface.hex}, ink=${res.tokens.ink.hex}, primary=${res.tokens.primary.hex}, secondary=${res.tokens.secondary.hex})`;
 }
 
 function drawContainment() {
@@ -277,9 +277,9 @@ function runPhase2(args, state) {
       item: p4Style ? `${p4Style.name} [${p4Style.slug}]` : null,
     },
     color: {
-      mode: "Mode 4 (Mode B OKLCH Lottery)",
-      family: "OKLCH Procedural",
-      item: drawOklchSeed(),
+      mode: "Mode 4 (Style-Linked Color Lottery)",
+      family: p4Style ? `Style-Linked (${p4Style.slug})` : "Catalog Procedural",
+      item: drawOklchSeed(p4Style ? p4Style.slug : null),
     },
     skeleton: {
       mode: "Mode 4 (Style-Bounded Lottery)",
@@ -349,7 +349,11 @@ function runPhase3(args, state) {
   const p4Type = choice(typographies.filter((t) => !p3Type || t.name !== p3Type.name));
   const p4 = {
     proposal: "Proposal 4",
-    color: { mode: "Mode 4 (Mode B OKLCH Lottery)", family: "OKLCH Procedural", item: drawOklchSeed() },
+    color: {
+      mode: "Mode 4 (Style-Linked Color Lottery)",
+      family: args.lockedStyle ? `Style-Linked (${args.lockedStyle})` : "Catalog Procedural",
+      item: drawOklchSeed(args.lockedStyle || null),
+    },
     faceFillEdge: {
       mode: "Mode 4 (Full-Lottery)",
       result: `fill_mode=${choice(fillModes)}, edge_mode=${choice(edgeModes)}, line_style=${choice(lineStyles)}, adjacency_mode=${choice(adjacencyModes)}`,

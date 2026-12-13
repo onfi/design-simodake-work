@@ -9,6 +9,8 @@
 - **Typography**: Straight-faced *Neo-Grotesque* and *Typewriter Monospace* mixed with unpretentious display sans, tabular price/index columns, and deadpan parenthetical subheads.
 - **Companion Techniques**: `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/04-page-and-asset-production/vectors/rubber-stamp-and-seal-motif`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#e02b20`, `sub=#ffd600`, `polarity=light`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

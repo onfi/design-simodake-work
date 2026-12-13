@@ -7,6 +7,8 @@
 - Evolves frosted glassmorphism into fluid specular highlights, subtle refractive edge distortion, and dynamic light caustics over vivid backdrops. Ideal for flagship tech/OS showcases and spatial product launches.
 - **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/atmospheric-mesh-gradient-stops`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/surfaces-and-elevation/liquid-glass-specular-refraction`, `@references/04-page-and-asset-production/layouts/centered-product-showcase-hero`.
 
+- **Signature Colors (Main / Sub / Polarity)**: `main=#0a84ff`, `sub=#32d74b`, `polarity=dark`
+
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
