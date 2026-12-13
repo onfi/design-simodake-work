@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.30, Radius: 4px, Border: 1px solid, Shadow: 0px, Chroma: 0.16, TypeRatio: 1.414, Media: 0.60, Motion: 0.35)`
 - Dreamlike spatial paradoxes, impossible horizon lines, floating architectural silhouettes, and uncanny scale juxtapositions framed by restrained, enigmatic display typography.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/spacing-and-grid-systems/symmetric-perspective-horizon-grid`, `@references/03-detailed-style-definition/color-systems/complementary-split`, `@references/04-page-and-asset-production/vectors/classic-column-and-arch-silhouette`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/spacing-and-grid-systems/symmetric-perspective-horizon-grid`, `@references/03-detailed-style-definition/color-systems/complementary-split`, `@references/03-detailed-style-definition/typography/editorial-serif-contrast`, `@references/03-detailed-style-definition/surfaces-and-elevation/flat-hairline-border-system`, `@references/04-page-and-asset-production/layouts/surrealist-one-point-perspective-stage`, `@references/04-page-and-asset-production/vectors/classic-column-and-arch-silhouette`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -16,7 +16,7 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; one-point perspective horizon cut dividing sky and ground planes with `color-field edge`, plus softly framed plates (`4px` radius, `1px` solid `visible rule`) and floating arch silhouettes. Horizon and perspective grid via `@references/03-detailed-style-definition/spacing-and-grid-systems/symmetric-perspective-horizon-grid`. |
+| **Cut** | `ortho` + `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=dominant)`; one-point perspective horizon cut dividing sky and ground planes with `color-field edge`, plus softly framed plates (`4px` radius, `1px` solid `visible rule`) and floating arch silhouettes. Horizon and perspective grid via `@references/03-detailed-style-definition/spacing-and-grid-systems/symmetric-perspective-horizon-grid` and `@references/04-page-and-asset-production/layouts/surrealist-one-point-perspective-stage`. |
 | **Fill** | Dominant face = `gradient` (atmospheric twilight sky above the horizon) and perspective ground plane; supporting faces = `solid field` floating paradox silhouettes with elongated cast shadows and restrained `type only` in the lower margin. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=gradient_directed, edge_mode=hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/complementary-split`. |
 | **Face Relations** | *Adjacent*: Boundary = `field edge` (at the horizon line) and `overlap` (floating paradox silhouettes and cast shadows over sky/ground planes), with optional `1px` solid `rule` framing plates. Difference = `distinct` (complementary-split sky and ground against dark silhouettes). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = atmospheric sky and perspective ground planes by area, with oversized foreground symbol ($S_{\text{paradox}} \ge 3.5\times$) as focal paradox. Depth order = floating silhouettes sit above the sky/ground perspective planes. Echo, Balance: Not specified. |
 

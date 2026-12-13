@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.55, Radius: 0px, Border: 0px, Shadow: 0px, Chroma: 0.20, TypeRatio: 1.414, Media: 0.15, Motion: 0.35)`
 - Pure non-objective geometric forms—rotated squares, crosses, circles, and thin bars—suspended in asymmetric dynamic equilibrium across expansive off-white spatial voids.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/spacing-and-grid-systems/diagonal-axis-constructivist-grid`, `@references/04-page-and-asset-production/emphasis/whitespace-isolation-pedestal`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/spacing-and-grid-systems/diagonal-axis-constructivist-grid`, `@references/04-page-and-asset-production/emphasis/whitespace-isolation-pedestal`, `@references/03-detailed-style-definition/typography/geometric-sans-constructivist`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/suprematist-floating-plane-layout`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
