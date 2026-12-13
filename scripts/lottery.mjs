@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { drawCatalogPalette } from "./color-lottery.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -166,10 +167,8 @@ function loadState(statePath) {
 }
 
 function drawOklchSeed() {
-  const h0 = randInt(360);
-  const polarity = choice(["Light", "Dark"]);
-  const harmony = choice(["complementary", "split_complementary", "triadic", "analogous"]);
-  return `Mode B OKLCH抽選 (h0=${h0}°, polarity=${polarity}, harmony=${harmony})`;
+  const res = drawCatalogPalette();
+  return `${res.sourcePaletteId} (${res.polarity} | surface=${res.tokens.surface.hex}, ink=${res.tokens.ink.hex}, primary=${res.tokens.primary.hex}, secondary=${res.tokens.secondary.hex})`;
 }
 
 function drawContainment() {
