@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.34, Radius: 0px, Border: 1px hairline rule, Shadow: 0px, Chroma: 0.04, TypeRatio: 1.333, Media: 0.20, Motion: 0.15)`
 - Minimalist instructional broadsheet and mail-art aesthetic driven by concise event-score imperatives, tabular hairline partitions, rubber-stamp metadata, and unadorned monospaced or grotesque typography on newsprint stock. Ideal for conceptual exhibitions, festival schedules, and participatory editorial platforms.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/concrete-spatial-pattern-poetry`, `@references/03-detailed-style-definition/spacing-and-grid-systems/specimen-index-callout-grid`, `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill`, `@references/04-page-and-asset-production/vectors/rubber-stamp-and-seal-motif`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`, `@references/03-detailed-style-definition/typography/concrete-spatial-pattern-poetry`, `@references/03-detailed-style-definition/spacing-and-grid-systems/specimen-index-callout-grid`, `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill`, `@references/04-page-and-asset-production/vectors/rubber-stamp-and-seal-motif`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -17,7 +17,7 @@
 | Row | Rule |
 | :--- | :--- |
 | **Cut** | `ortho` (`partition_mode=modular`, tabular hairline broadsheet cells): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=ortho, partition_mode=modular)`; layout proportions via `@references/04-page-and-asset-production/layouts/theatrical-broadsheet-dense-bill` and `@references/03-detailed-style-definition/spacing-and-grid-systems/specimen-index-callout-grid`. Visibility: `visible rule` (`1px` hairline cell rules). |
-| **Fill** | Dominant face is `void` (unadorned newsprint stock with subtle grain); supporting faces are `type only` (terse imperative directives and index stamps). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=shared_unified)`. |
+| **Fill** | Dominant face is `void` (unadorned newsprint stock with subtle grain); supporting faces are `type only` (terse imperative directives and index stamps). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=rule_hairline, adjacency_mode=shared_unified)` and `@references/03-detailed-style-definition/color-systems/editorial-warm-paper-ink`. |
 | **Face Relations** | *Adjacent*: Boundary = `rule` (`1px` hairline partitions); Difference = `shared` (all cells share the same newsprint ground); Alternation: Not specified; Junction = `through` (tabular row and column rules cross cleanly). *Non-adjacent*: Dominance = uniform modular cells with generous internal newsprint breathing room; Echo = repeated index-stamp and imperative-text cell structure; Balance = `symmetric` (regular column grid); Depth order: Not specified. |
 
 ## Formula & Procedural Algorithm

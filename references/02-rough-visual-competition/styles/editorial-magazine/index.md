@@ -9,6 +9,7 @@
 
 - Collapse multi-column editorial spreads cleanly to single-column rhythm on mobile without losing pull-quote hierarchy.
 - **Print**: *Van de Graaf Canon* margins ($2:3:4:6$) and baseline grid lock across facing pages.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/editorial-serif-contrast`
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
