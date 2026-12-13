@@ -12,7 +12,7 @@ description: >
 
 ## Execution Protocol (5-Phase Gates)
 
-- **Phases**: **Phase 1: Concept (コンセプト)** $\rightarrow$ **Phase 2: Rough Visuals (ラフビジュアル: 3–5 proposals)** $\rightarrow$ **Phase 3: Style (スタイル)** $\rightarrow$ **Phase 4: Page Design (ページデザイン)** $\rightarrow$ **Phase 5: Export**.
+- **Phases**: **Phase 1: Concept (コンセプト)** $\rightarrow$ **Phase 2: Rough Visuals (ラフビジュアル: 3–5 proposals)** $\rightarrow$ **Phase 3: Style (スタイル: 4 proposals)** $\rightarrow$ **Phase 4: Page Design (ページデザイン)** $\rightarrow$ **Phase 5: Export**.
 - **Copyright & Trademark Hygiene**: Define and pitch every visual direction, surface, typography, and component using **generalized design terminology**—never use commercial brand names or "Brand-X style / 〇〇風" phrasing.
 - **Frameless-First Containment**: Separate content groups by whitespace, typography, and full-bleed tonal bands by default; avoid wrapping every section in card borders.
 - **Default Conventions (Never Ask—Apply Automatically)**:
@@ -117,7 +117,8 @@ Reading order for any layout decision: the selected style's `## Layout Compositi
 - [phase-2-evaluation-rubric.md](references/02-rough-visual-competition/phase-2-evaluation-rubric.md) — Silent internal gate rubric (Phase 2)
 
 ### Phase 3: Detailed Style Definition (`03-detailed-style-definition/`)
-*When to use: Turning the selected rough direction into a precise, site/publication-wide visual style (6-role color, typography scale, spacing rhythm, tone/copy, global shell, logo, UI component states, and motion physics).*
+*When to use: Locking the Phase 2 Visual Style and diverging into **4 detailed style-sheet proposals** (via sequential top-to-bottom Mode 1–4 evaluation across Color, Sliced-Face Fill, Typography, and Logo/UI) for user selection.*
+- [phase-3-divergence-protocol.md](references/03-detailed-style-definition/phase-3-divergence-protocol.md) — 4-proposal sequential Mode 1–4 matrix for Phase 3 finishing layers (`Color` $\rightarrow$ `Face Fill` $\rightarrow$ `Typography` $\rightarrow$ `Logo & UI`)
 - [global-shell-and-framing.md](references/03-detailed-style-definition/global-shell-and-framing.md) — Web Header/Footer archetypes & Print Master Page framing
 - [spatial-rhythm-and-whitespace.md](references/03-detailed-style-definition/spatial-rhythm-and-whitespace.md) — Index to Spacing & Grid Systems (`spacing-and-grid-systems/*/index.md`), 4/8pt sub-grid, dual-tier scale, Fibonacci/Modulor, containment invariant
 - [surfaces-and-elevation-archetypes.md](references/03-detailed-style-definition/surfaces-and-elevation-archetypes.md) — Index to Surfaces & Elevation (`surfaces-and-elevation/*/index.md`), hairlines, shadows, glass, tactile grain, concentric radii

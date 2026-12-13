@@ -4,17 +4,46 @@ Grounded in **Double Diamond (Develop)**, **Design Sprint (Crazy Eights)**, and 
 
 ---
 
-## 1. Progressive Randomness Ramp (1 Round: 3–5 Proposals)
+## 1. Four Family/Item Selection Modes & Sequential Top-to-Bottom Algorithm
 
-Never let the LLM pick all candidates purely from memory—that collapses onto the same defaults. Across the **6 composition layers** (`Style`, `Containment [70% Frameless]`, `Spatial Density`, `Color`, `Layout Skeleton`, `Typography`), ramp up mechanical lottery from Proposal 1 to Proposal 5:
+Every catalog in this skill is structured as **Families × Items**. Rather than ad-hoc mixing, every layer in Proposals 1–4 is assigned one of **4 explicit selection modes**:
 
-| Proposal | Random Ratio | Curated vs. Mechanical Lottery | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Proposal 1** | **0% Random** | **All 6 layers LLM-curated** to best fit the Phase 1 brief | Direct, high-confidence anchor |
-| **Proposal 2** | **~25% Random** | **1–2 layers mechanically drawn**; remaining layers LLM-curated | Fresh twist on a fitting direction |
-| **Proposal 3** | **~50% Random** | **3 layers mechanically drawn**; remaining layers LLM-harmonized | Balanced cross-domain exploration |
-| **Proposal 4** | **~75% Random** | **4–5 layers mechanically drawn**; LLM ensures legibility/UX coherence | Bold departure from assumptions |
-| **Proposal 5** *(if 5)* | **100% Random** | **All 6 layers mechanically drawn** (still meets APCA/WCAG baselines) | Pure serendipity wildcard |
+| Mode | Family Selection | Item Selection |
+| :--- | :--- | :--- |
+| **Mode 1: `Curated`** | LLM selects conditioned on prior layers | LLM selects conditioned on prior layers |
+| **Mode 2: `Family-Curated / Item-Lottery`** | LLM selects Family conditioned on prior layers | Host runtime (`shuf` / `random`) draws Item within that Family |
+| **Mode 3: `Family-Lottery / Item-Curated`** | Host runtime draws Family (excluding used Families) | LLM selects best-fit Item within that Family given prior layers |
+| **Mode 4: `Full-Lottery`** | Ignored (cross-family) | Host runtime draws directly across all Items (subject to hard invariants) |
+
+### Phase 2 Layer × Proposal Mode Matrix (Evaluated Top-to-Bottom)
+Because any `Curated` decision (`Mode 1`, `Mode 2` Family, or `Mode 3` Item) depends on earlier layers, **evaluate layers strictly in top-to-bottom order**:
+
+| Order & Layer | Proposal 1 | Proposal 2 | Proposal 3 | Proposal 4 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Style** (12 Families × 8) | `Mode 1` | `Mode 3` | `Mode 3` | `Mode 4` |
+| **2. Color** (8 Families × 6 / OKLCH) | `Mode 1` | `Mode 2` | `Mode 3` | `Mode 4` (Mode B OKLCH) |
+| **3. Partition / Skeleton** (8 Families × 6 / × 4) | `Mode 1` | `Mode 1` | `Mode 2` | `Mode 4` (Style-bounded) |
+| **4. Containment** (`70%` Frameless / `30%` Framed) | `Mode 1` | `Mode 1` | `Mode 4` | `Mode 4` |
+| **5. Spatial Density** (`40/40/20` weighted) | `Mode 1` | `Mode 1` | `Mode 4` | `Mode 4` |
+| **6. Typography** (Class × Scale) | `Mode 1` | `Mode 1` | `Mode 2` | `Mode 4` |
+
+```text
+function resolve_layers_sequentially(schedule_for_proposal, brief, shown, initial_context = {}):
+  context = copy(initial_context)
+  for (layer, mode) in schedule_for_proposal:   // strictly top-to-bottom
+    if mode == "Mode 1":
+      val = llm_select(layer, brief, prior = context)
+    elif mode == "Mode 2":
+      fam = llm_select_family(layer, brief, prior = context)
+      val = host_runtime_lottery(fam.items - shown[layer])
+    elif mode == "Mode 3":
+      fam = host_runtime_lottery(layer.families - context.used_families[layer])
+      val = llm_select_item(fam, brief, prior = context)
+    elif mode == "Mode 4":
+      val = host_runtime_lottery(layer.all_items - shown[layer], constraints = context.hard_constraints)
+    context[layer] = val
+  return context
+```
 
 ---
 
