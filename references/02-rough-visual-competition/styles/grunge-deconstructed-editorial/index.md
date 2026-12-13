@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.16, Radius: 0px, Border: 1px distressed, Shadow: 0px, Chroma: 0.12, TypeRatio: 1.618, Media: 0.50, Motion: 0.30)`
 - Anti-grid expressive editorial style characterized by fractured column baselines, distressed/scratched display lettering, overlapping typographic collisions, and raw celluloid/darkroom textures. Ideal for alternative music publications, underground culture portals, and expressive portfolios.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/03-detailed-style-definition/typography/hand-scratched-jitter-title-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/sepia-oxidized-nocturnal`, `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`, `@references/03-detailed-style-definition/typography/hand-scratched-jitter-title-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`, `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -17,7 +17,7 @@
 | Row | Rule |
 | :--- | :--- |
 | **Cut** | `ortho` + `nest` (fractured column baselines with overlapping distressed frames): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; fractured grid via `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid` and `@references/04-page-and-asset-production/layouts/dada-anti-grid-cutout-layout`. Visibility: `visible rule` (`1px` distressed borders) or `invisible`. |
-| **Fill** | Dominant face is `photo` / `pattern` (scratched celluloid/darkroom ground); supporting faces are `type only` (distressed display lettering and clean readable body columns). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`. |
+| **Fill** | Dominant face is `photo` / `pattern` (scratched celluloid/darkroom ground); supporting faces are `type only` (distressed display lettering and clean readable body columns). `@references/03-detailed-style-definition/color-systems/sepia-oxidized-nocturnal`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/surfaces-and-elevation/scratched-celluloid-film-surface`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (typographic collisions over fractured columns and darkroom textures); Difference = `distinct` (body columns cap scratch occlusion to preserve contrast); Alternation, Junction: Not specified. *Non-adjacent*: Dominance = celluloid/darkroom ground by area; Echo, Balance: Not specified; Depth order = clean body columns and jittered display titles sit above background scratches. |
 
 ## Formula & Procedural Algorithm

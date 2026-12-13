@@ -7,7 +7,7 @@
 - **Concept & Tone**: Optimistic mid-2000s glossy eco-technological aesthetic combining translucent water-droplet glass panels, specular pill highlights, sky-and-meadow gradients, and organic botanical motifs.
 - **Color & Polarity**: Luminous cerulean sky (`oklch(0.78 0.14 225)`) and fresh chlorophyll green (`oklch(0.76 0.19 142)`) layered behind frosted white specular cards (`oklch(0.99 0.005 220 / 0.72)`).
 - **Typography**: Clean *Humanist Warm* sans-serif with soft rounded terminals, crisp drop-shadowed headers on translucent surfaces, and high-legibility dark slate body ink.
-- **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/glossy-aero-sky-botanical`, `@references/04-page-and-asset-production/vectors/glossy-aero-water-droplet-orb`, `@references/04-page-and-asset-production/motion-and-interaction/glossy-aero-ripple-hover`.
+- **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/glossy-aero-sky-botanical`, `@references/03-detailed-style-definition/surfaces-and-elevation/glossy-specular-bevel-aero-surface`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`, `@references/04-page-and-asset-production/vectors/glossy-aero-water-droplet-orb`, `@references/04-page-and-asset-production/motion-and-interaction/glossy-aero-ripple-hover`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -18,7 +18,7 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; generously rounded pill and aqua containers (`20px`+ radius) nested over a sky-and-meadow backdrop, bounded by a `visible rule` (`1px` specular inner rim highlight) and top-hemisphere gloss arc. Partition ratios via Phase 4 layouts. |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; generously rounded pill and aqua containers (`20px`+ radius) nested over a sky-and-meadow backdrop, bounded by a `visible rule` (`1px` specular inner rim highlight) and top-hemisphere gloss arc. Partition ratios via `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`. |
 | **Fill** | Dominant face = `gradient` (cerulean sky to chlorophyll green backdrop); supporting faces = translucent `solid field` frosted white specular panels (`alpha` 0.72, backdrop blur) with top-hemisphere gloss highlight. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=tonal_step)`, `@references/03-detailed-style-definition/color-systems/glossy-aero-sky-botanical`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (frosted specular panels sit over the sky-and-meadow gradient, edged by a `1px` specular `rule`). Difference = `distinct` (high-value frosted white panels over saturated sky/botanical gradient). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = sky-and-botanical gradient backdrop by area. Depth order = frosted specular panels and water-droplet orbs sit above the sky-and-meadow backdrop. Echo, Balance: Not specified. |
 
