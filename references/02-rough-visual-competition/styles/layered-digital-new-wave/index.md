@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.18, Radius: 0px, Border: 1px stepped pixel, Shadow: 4px layered, Chroma: 0.26, TypeRatio: 1.500, Media: 0.55, Motion: 0.55)`
 - Early desktop-publishing spatial hybrid merging bitmapped icons, translucent overlapping planes, diagonal typographic vectors, and multi-plate digital compositing in a depth-stacked Z-space. Ideal for media-art retrospectives, digital design studios, and experimental web publications.
-- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/retro-os-pixel-icon-16px`.
+- **Recommended Phase 3/4 Companions**: `@references/04-page-and-asset-production/vectors/retro-os-pixel-icon-16px`, `@references/03-detailed-style-definition/color-systems/duotone-halftone-overprint-ink`, `@references/03-detailed-style-definition/typography/stepped-and-tilted-baseline-type`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-plate-misregistered-overprint`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -17,7 +17,7 @@
 | Row | Rule |
 | :--- | :--- |
 | **Cut** | `nest` with `diag`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest)`; planes float off any regular grid, type and plane edges may run at non-right angles, and stepped (stair-shaped) edges and cut-outs are allowed. Offsets and overlap ratios via `@references/04-page-and-asset-production/layouts/expressive-spatial-layered` and `@references/03-detailed-style-definition/spacing-and-grid-systems/broken-deconstructed-overlap-grid`. Cut visibility: Not specified. |
-| **Fill** | Planes carry `photo` (low-resolution video stills, found photographs, bitmapped type treated as image) or `pattern` (halftone dots and screens used as graphic elements); bright and fluorescent `solid field` accents. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip)`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-plate-misregistered-overprint`. |
+| **Fill** | Planes carry `photo` (low-resolution video stills, found photographs, bitmapped type treated as image) or `pattern` (halftone dots and screens used as graphic elements); bright and fluorescent `solid field` accents. `@references/03-detailed-style-definition/color-systems/duotone-halftone-overprint-ink`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip)`, `@references/03-detailed-style-definition/surfaces-and-elevation/multi-plate-misregistered-overprint`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap`; text and graphic planes are stacked and interleaved rather than butted. Difference = `distinct`, by deliberately pairing unlike textures and resolutions on neighbouring planes. Translucent versus opaque overlap: Not specified. *Non-adjacent*: Depth order is made legible by drop shadows that lift planes off the ground; which plane sits above: Not specified. Dominance, Echo, Balance: Not specified. |
 
 ## Formula & Procedural Algorithm

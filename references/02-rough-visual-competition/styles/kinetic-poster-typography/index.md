@@ -5,7 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.25, Radius: 0px, Border: 2px solid, Shadow: 0px, Chroma: 0.22, TypeRatio: 1.618, Media: 0.20, Motion: 0.75)`
 - High-impact typographic poster compositions where oversized variable display type acts as the primary architectural and visual element, driven by scroll-linked or pointer-reactive shear, weight, and tracking shifts.
-- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/variable-font-axis-choreography`, `@references/04-page-and-asset-production/motion-and-interaction/kinetic-text-split-line-reveal`, `@references/04-page-and-asset-production/motion-and-interaction/infinite-kinetic-marquee`.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/typography/variable-font-axis-choreography`, `@references/04-page-and-asset-production/motion-and-interaction/kinetic-text-split-line-reveal`, `@references/04-page-and-asset-production/motion-and-interaction/infinite-kinetic-marquee`, `@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`, `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes`, `@references/04-page-and-asset-production/layouts/kinetic-type-poster-hero`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -16,8 +16,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `strip` on `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=strip, partition_mode=dominant)` dividing the `0px`-corner poster frame into horizontal typographic bands and marquee strips with `diag` shear on kinetic display lines; Visibility = `visible rule` (`2px` solid poster frame borders and band rules). Ratios via `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids` or the Phase 4 partition catalog. |
-| **Fill** | Dominant face is a clean `solid field` poster ground; foreground bands carry oversized `type only` variable display typography (`1.618` scale ratio) with high-chroma `solid field` accents. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=thick_ink, adjacency_mode=shared_unified)`. `gradient`, `photo`, `pattern`: Not specified. |
+| **Cut** | `strip` on `ortho`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=strip, partition_mode=dominant)` dividing the `0px`-corner poster frame into horizontal typographic bands and marquee strips with `diag` shear on kinetic display lines; Visibility = `visible rule` (`2px` solid poster frame borders and band rules). Ratios via `@references/04-page-and-asset-production/layouts/kinetic-type-poster-hero`, `@references/04-page-and-asset-production/layouts/orthogonal-modular-grids`, or the Phase 4 partition catalog. |
+| **Fill** | Dominant face is a clean `solid field` poster ground; foreground bands carry oversized `type only` variable display typography (`1.618` scale ratio) with high-chroma `solid field` accents (`@references/03-detailed-style-definition/color-systems/monochrome-plus-single-signal`). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=void_canvas, edge_mode=thick_ink, adjacency_mode=shared_unified)`. `gradient`, `photo`, `pattern`: Not specified. |
 | **Face Relations** | *Adjacent*: Boundary = `rule` (`2px` solid poster border and band rules) or `gap` between typographic lines. Difference = `shared` (uniform poster ground across bands) with `distinct` high-contrast display glyphs (`contrast_floor=80`). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = oversized variable display typography dominates visually over the poster ground. Echo = repeated marquee and split-line typographic bands. Balance: Not specified. Depth order: Not specified. |
 
 ## Formula & Procedural Algorithm
