@@ -54,11 +54,13 @@ function resolve_layers_sequentially(schedule_for_proposal, brief, shown, initia
 - **Exclude `shown_styles`**: Read `shown_styles` from `.simodake-design/design-state.json` (if present) and exclude all previously proposed styles before drawing, then append the newly selected styles.
 
 ```text
-# POSIX shell example:
-printf '%s\n' "Graphic & Print" "Technical & Data" "Expressive & Culture" | shuf -n 2
+# POSIX shell example (draw 2 distinct families from the 12 families in visual-direction-archetypes.md, then draw/curate styles):
+printf '%s\n' "Minimal & Editorial" "Structural & Grid" "Avant-Garde & Constructivist" "Tactile & Craft" \
+  "Atmospheric & Light" "Graphic & Print" "Japanese & Eastern Modern" "Postmodern & New Wave" \
+  "Punk, Collage & Grunge" "Technical & Data" "Expressive & Culture" "Motion, Media & Spatial" | shuf -n 2
 
 # PowerShell example:
-@("Graphic & Print", "Technical & Data", "Expressive & Culture") | Get-Random -Count 2
+@("Graphic & Print", "Technical & Data", "Expressive & Culture", "Avant-Garde & Constructivist") | Get-Random -Count 2
 ```
 
 ---
