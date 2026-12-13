@@ -5,6 +5,7 @@
 ## Intent & Definition
 - **8D Vector $\vec{V}$**: `(Whitespace: 0.36, Radius: 24px, Border: 1px specular, Shadow: 24px, Chroma: 0.18, TypeRatio: 1.250, Media: 0.40, Motion: 0.55)`
 - Evolves frosted glassmorphism into fluid specular highlights, subtle refractive edge distortion, and dynamic light caustics over vivid backdrops. Ideal for flagship tech/OS showcases and spatial product launches.
+- **Recommended Phase 3/4 Companions**: `@references/03-detailed-style-definition/color-systems/atmospheric-mesh-gradient-stops`, `@references/03-detailed-style-definition/typography/neo-grotesque-system`, `@references/03-detailed-style-definition/surfaces-and-elevation/liquid-glass-specular-refraction`, `@references/04-page-and-asset-production/layouts/centered-product-showcase-hero`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -15,8 +16,8 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; generously rounded pill and card planes nested over a vivid backdrop, bounded by a `visible rule` (`1px` specular refractive rim). Partition ratios via Phase 4 layouts. |
-| **Fill** | Dominant face = `gradient` or `photo` (vivid underlying backdrop); supporting faces = translucent `solid field` planes with backdrop blur and specular rim highlight. `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=tonal_step)`. |
+| **Cut** | `nest`: `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`; generously rounded pill and card planes nested over a vivid backdrop, bounded by a `visible rule` (`1px` specular refractive rim). Partition ratios via Phase 4 layouts such as `@references/04-page-and-asset-production/layouts/centered-product-showcase-hero`. |
+| **Fill** | Dominant face = `gradient` (`@references/03-detailed-style-definition/color-systems/atmospheric-mesh-gradient-stops`) or `photo` (vivid underlying backdrop); supporting faces = translucent `solid field` planes with backdrop blur and specular rim highlight (`@references/03-detailed-style-definition/surfaces-and-elevation/liquid-glass-specular-refraction`). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=solid_tonal, edge_mode=hairline, adjacency_mode=tonal_step)`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` (refractive glass planes sit over the vivid backdrop, edged by a specular `rule`). Difference = `step` (translucent scrim and blur step over the backdrop). Alternation, Junction: Not specified. *Non-adjacent*: Dominance = vivid backdrop by area, with up to three simultaneous refractive layers carrying foreground UI. Depth order = liquid-glass planes sit above the backdrop. Echo, Balance: Not specified. |
 
 ## Formula & Procedural Algorithm
