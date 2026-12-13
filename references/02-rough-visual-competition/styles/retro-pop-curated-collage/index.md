@@ -7,7 +7,7 @@
 - **Concept & Tone**: Mid-century and seventies pop-culture archival collage pairing warm mustard, teak, and avocado palettes with halftone cutouts, geometric squiggle accents, and curated magazine-scrap layering.
 - **Color & Polarity**: Warm cream paper (`oklch(0.94 0.025 85)`) with vintage teak (`oklch(0.42 0.09 55)`), mustard ochre (`oklch(0.76 0.16 82)`), burnt tangerine (`oklch(0.64 0.20 42)`), and espresso ink (`oklch(0.20 0.03 50)`).
 - **Typography**: Playful *Humanist Warm* display serifs or rounded pop sans-serifs paired with clean editorial captions and stamped archival tags.
-- **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/warm-vintage-teak-mustard`, `@references/04-page-and-asset-production/vectors/halftone-dot-gradient-pattern`, `@references/04-page-and-asset-production/vectors/memphis-squiggle-confetti-pattern`.
+- **Companion Techniques**: `@references/03-detailed-style-definition/color-systems/warm-vintage-teak-mustard`, `@references/03-detailed-style-definition/typography/humanist-warm`, `@references/03-detailed-style-definition/surfaces-and-elevation/hard-offset-brutalist-shadow`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`, `@references/04-page-and-asset-production/vectors/halftone-dot-gradient-pattern`, `@references/04-page-and-asset-production/vectors/memphis-squiggle-confetti-pattern`.
 
 ## Parameters
 | Parameter | Type / Unit | Valid Range | Default | Description |
@@ -18,7 +18,7 @@
 ## Layout Composition
 | Row | Rule |
 | :--- | :--- |
-| **Cut** | `nest` (rotated cutout cards layered over a warm paper ground): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`. Visibility: `visible rule` (`2px` solid card borders with `4px` hard offset shadows). |
+| **Cut** | `nest` (rotated cutout cards layered over a warm paper ground): `@references/00-aesthetics/canvas-partition-hierarchy(cut_family=nest, partition_mode=dominant)`, `@references/04-page-and-asset-production/layouts/expressive-spatial-layered`. Visibility: `visible rule` (`2px` solid card borders with `4px` hard offset shadows). |
 | **Fill** | Dominant face is `solid field` (warm cream paper with subtle grain); supporting faces are `photo` (halftone cutouts) and `pattern` (halftone dot screens and geometric squiggle/confetti accents). `@references/03-detailed-style-definition/surfaces-and-elevation/sliced-face-fill-modes(fill_mode=photo_clip, edge_mode=rule_hairline, adjacency_mode=strict_distinct)`, `@references/03-detailed-style-definition/color-systems/warm-vintage-teak-mustard`. |
 | **Face Relations** | *Adjacent*: Boundary = `overlap` or `gap` (tilted cutout cards layered over the paper ground); Difference = `distinct` (espresso ink and warm vintage hues against cream paper); Alternation = card tilt angles alternate sign on successive items; Junction: Not specified. *Non-adjacent*: Dominance = warm paper ground by area; Echo = halftone and squiggle motifs recur across cards; Balance: Not specified; Depth order = cutout cards with hard drop shadows sit above the paper ground. |
 
